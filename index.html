@@ -2345,7 +2345,102 @@ body.printing-parent nav,body.printing-parent button,body.printing-parent .sprea
 </style>
   <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#7c3aed">
-  </head>
+  <style id="v37aurora">
+/* ============ v37 AURORA-LIGHT: futuristic glass theme ============ */
+:root{
+  --g1:#e14fae; --g2:#7c3aed; --g3:#0891b2;
+  --bg:#eef1fa; --sidebar:#f2effc; --card:rgba(255,255,255,.86); --elevated:rgba(248,246,255,.9);
+  --modal:rgba(255,255,255,.94); --input:#f6f7fd; --text:#171a2e; --secondary:#4c5470; --muted:#6b7390;
+  --disabled:#9aa2b8; --border:#e3e6f4; --strong:#8b93ad; --divider:#e8eaf5; --selected:#efe9ff;
+  --inactive:#eef0f8; --track:#e5e8f2; --overlay:#1b1f3366; --skeleton:#e2e6f0;
+  --violet:#7c3aed; --violet-pressed:#6d28d9; --ocean:#2563eb; --ocean-pressed:#1d4ed8;
+  --mint:#0f766e; --mint-pressed:#115e59; --rose:#be185d; --rose-pressed:#9d174d; --sunset:#c2410c; --sunset-pressed:#9a3412;
+  --success:#15803d; --success-bg:#dcfce7; --warning:#a16207; --warning-bg:#fef3c7; --error:#dc2626; --error-bg:#fee2e2;
+  --info:#2563eb; --info-bg:#dbeafe; --now:#e11d48; --xp:#a16207; --streak:#c2410c;
+  --physics:#7c3aed; --chemistry:#2563eb; --biology:#15803d; --hindi:#c2410c; --english:#be185d; --pw:#a16207; --revision:#0f766e;
+  --ice:#087eaa; --bone:#b45309; --personal:#4c5470; --label:#ffffff;
+  --ring:0 0 0 1px rgba(124,58,237,.16),0 10px 30px -14px rgba(76,60,160,.28),0 2px 10px -4px rgba(120,90,220,.10);
+}
+:root[data-mode="Dark"]{ --g1:#f472b6; --g2:#a78bfa; --g3:#22d3ee;
+  --card:rgba(28,32,48,.82); --elevated:rgba(37,42,61,.85); --modal:rgba(28,32,48,.94); --input:#151927;
+  --ring:0 0 0 1px rgba(167,139,250,.22),0 12px 34px -16px rgba(0,0,0,.7),0 0 24px -10px rgba(124,58,237,.35);
+}
+html{scrollbar-color:#c9c0f0 transparent}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:-22%;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(38% 34% at 18% 22%, color-mix(in srgb,var(--g1) 22%,transparent), transparent 70%),
+   radial-gradient(42% 38% at 82% 14%, color-mix(in srgb,var(--g3) 20%,transparent), transparent 72%),
+   radial-gradient(46% 42% at 62% 88%, color-mix(in srgb,var(--g2) 18%,transparent), transparent 72%),
+   radial-gradient(28% 24% at 34% 66%, rgba(250,204,21,.14), transparent 70%);
+  animation:v37aur 26s ease-in-out infinite alternate}
+@keyframes v37aur{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2.5%,2%,0) scale(1.07)}100%{transform:translate3d(-1%,2.5%,0) scale(1.03)}}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(23,26,46,.05) 1px,transparent 1px) 0 0/100% 30px,
+             linear-gradient(90deg,rgba(23,26,46,.05) 1px,transparent 1px) 0 0/30px 100%;
+  -webkit-mask-image:radial-gradient(90% 62% at 50% 0%,#000 26%,transparent 100%);
+  mask-image:radial-gradient(90% 62% at 50% 0%,#000 26%,transparent 100%)}
+:root[data-mode="Dark"] body::before{opacity:.5}
+:root[data-mode="Dark"] body::after{background:linear-gradient(rgba(248,250,252,.05) 1px,transparent 1px) 0 0/100% 30px,linear-gradient(90deg,rgba(248,250,252,.05) 1px,transparent 1px) 0 0/30px 100%}
+#app{position:relative;z-index:1}
+#notice{position:relative;z-index:60}
+/* glass cards + lighting */
+.card,details.ref,.deck>.row[role="tablist"]{background:linear-gradient(165deg,color-mix(in srgb,var(--card) 92%,#fff),var(--card));
+  backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);
+  border:1px solid color-mix(in srgb,var(--g2) 12%,transparent);border-radius:20px;box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.75);
+  transition:transform .22s ease,box-shadow .22s ease}
+:root[data-mode="Dark"] .card,:root[data-mode="Dark"] details.ref{box-shadow:var(--ring),inset 0 1px 0 rgba(255,255,255,.06)}
+.card:hover,details.ref:hover{transform:translateY(-2px);box-shadow:0 0 0 1px color-mix(in srgb,var(--g2) 26%,transparent),0 18px 44px -18px color-mix(in srgb,var(--g1) 34%,transparent),0 4px 14px -6px rgba(120,90,220,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+.card::before,details.ref::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--g1) 70%,transparent),color-mix(in srgb,var(--g3) 70%,transparent),transparent);opacity:.7}
+.card,details.ref{position:relative;overflow:hidden}
+/* gradient headings + tags */
+h1,h2,h3{background:linear-gradient(94deg,var(--g2),var(--g1) 52%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:-.2px}
+h1 svg,h2 svg,h3 svg,.tag svg{color:var(--g2);-webkit-text-fill-color:initial}
+.tag{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(92deg,color-mix(in srgb,var(--g1) 13%,transparent),color-mix(in srgb,var(--g3) 13%,transparent));
+  color:var(--violet-pressed);border-radius:999px;padding:3px 10px;font-weight:650}
+:root[data-mode="Dark"] .tag{color:var(--g2)}
+.tag svg{width:14px;height:14px}
+/* buttons: gradient primary + shine sweep */
+button{border-radius:14px;transition:transform .16s ease,box-shadow .2s ease,background .2s ease}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(100deg,var(--g1),var(--g2) 52%,var(--g3));color:#fff;border:none;position:relative;overflow:hidden;
+  box-shadow:0 8px 22px -8px color-mix(in srgb,var(--g2) 60%,transparent),0 2px 8px -2px color-mix(in srgb,var(--g1) 40%,transparent)}
+.primary::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:44%;transform:skewX(-18deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transition:left .55s ease}
+.primary:hover::after{left:130%}
+.primary:hover{box-shadow:0 12px 30px -8px color-mix(in srgb,var(--g2) 70%,transparent),0 0 0 1px rgba(255,255,255,.35) inset}
+.chip.on{background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 15%,#fff),color-mix(in srgb,var(--g2) 13%,#fff));
+  color:var(--violet-pressed);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--g2) 45%,transparent),0 6px 16px -8px color-mix(in srgb,var(--g2) 55%,transparent)}
+:root[data-mode="Dark"] .chip.on{background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 22%,#1c2030),color-mix(in srgb,var(--g2) 22%,#1c2030));color:var(--g2)}
+button svg{width:17px;height:17px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--g2) 55%,transparent);outline-offset:2px;border-radius:12px}
+::selection{background:color-mix(in srgb,var(--g2) 26%,#fff)}
+/* floating glass nav */
+.bnav,nav{background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid color-mix(in srgb,var(--g2) 14%,transparent);box-shadow:0 14px 40px -18px rgba(76,60,160,.45),inset 0 1px 0 rgba(255,255,255,.85);border-radius:22px}
+:root[data-mode="Dark"] .bnav,:root[data-mode="Dark"] nav{background:rgba(19,22,34,.72)}
+.bnav button.on,nav button.on,nav button.active{color:var(--violet-pressed);background:linear-gradient(120deg,color-mix(in srgb,var(--g1) 14%,#fff),color-mix(in srgb,var(--g3) 14%,#fff));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--g2) 30%,transparent),0 6px 16px -8px color-mix(in srgb,var(--g2) 55%,transparent)}
+:root[data-mode="Dark"] .bnav button.on,:root[data-mode="Dark"] nav button.on,:root[data-mode="Dark"] nav button.active{color:var(--g2);background:linear-gradient(120deg,color-mix(in srgb,var(--g1) 18%,#131622),color-mix(in srgb,var(--g3) 16%,#131622))}
+/* 3D stage = dark holo-pod with neon rim */
+.stage,.cstage .stage{background:radial-gradient(120% 92% at 50% 18%,#262b47,#141731 58%,#0b0d20);border-radius:22px;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--g2) 38%,transparent),0 0 34px -4px color-mix(in srgb,var(--g1) 30%,transparent),0 18px 44px -18px rgba(8,20,40,.65),inset 0 0 70px rgba(8,145,178,.12)}
+/* inputs glow */
+input,select,textarea{border-radius:14px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--g2) 22%,transparent);border-color:color-mix(in srgb,var(--g2) 45%,transparent)}
+/* scrollbars */
+#scroll::-webkit-scrollbar{width:10px}
+#scroll::-webkit-scrollbar-thumb{background:linear-gradient(var(--g2),var(--g1));border-radius:8px;border:3px solid transparent;background-clip:content-box}
+#scroll::-webkit-scrollbar-track{background:transparent}
+/* flat style escape hatch */
+:root[data-style="flat"] .card,:root[data-style="flat"] details.ref{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card);box-shadow:0 1px 2px rgba(20,20,40,.08)}
+:root[data-style="flat"] .card:hover{transform:none}
+:root[data-style="flat"] .primary::after{display:none}
+:root[data-style="flat"] body::before,:root[data-style="flat"] body::after{display:none}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}.primary::after{display:none}.card:hover{transform:none}}
+</style>
+</head>
   <body>
     <!--ISC License
 
@@ -2584,6 +2679,34 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
         />
       </symbol>
+<symbol id="i-quest" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.4M12 17.2h.01"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><path d="M4.5 12.5l4.6 4.6L19.5 6.7"/></symbol>
+<symbol id="i-xmark" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-guru" viewBox="0 0 24 24"><path d="M12 2.5v19M4 7l16 10M20 7L4 17"/><path d="M12 8.2l3.2 1.9v3.8L12 15.8l-3.2-1.9v-3.8z"/></symbol>
+<symbol id="i-skelly" viewBox="0 0 24 24"><path d="M8.2 3.5h7.6l3.2 4.2v5l-2 2v3.8h-2.6v-2h-4.8v2H7v-3.8l-2-2v-5z"/><path d="M9.6 10.2l1.3 1.3-1.3 1.3-1.3-1.3zM14.4 10.2l1.3 1.3-1.3 1.3-1.3-1.3z" fill="currentColor" stroke="none"/><path d="M11 15.4h2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.5 2.8v5.6c0 4.8-3.2 7.8-7.5 9.5-4.3-1.7-7.5-4.7-7.5-9.5V5.6z"/><path d="M8.8 11.6l2.3 2.3 4.1-4.1"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .4 18h1.8a2.6 2.6 0 0 0 1.9-4.4c-.8-.9-.2-2.3 1-2.3H20a1.9 1.9 0 0 0 1.9-2C21.6 7 17.3 3 12 3z"/><path d="M7.8 10.2h.01M11.6 7.4h.01M15.6 9.4h.01"/></symbol>
+<symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 2.8c0 6.4 10 6.4 10 12.8M17 2.8c0 6.4-10 6.4-10 12.8M7 15.6c0 3 1.8 4.6 5 5.6M17 15.6c0 3-1.8 4.6-5 5.6M8.2 6.4h7.6M8.2 13.2h7.6"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9.2" r="5.2"/><path d="M9.4 13.6L7.4 21l4.6-2.6 4.6 2.6-2-7.4M12 6.8v2.6l1.8 1.2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17.5a8.5 8.5 0 1 1 16 0"/><path d="M12 17.5l4.2-5.6"/><circle cx="12" cy="17.5" r="1.4"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="7" width="12" height="14" rx="2.2"/><path d="M8.5 3.8h9a2.6 2.6 0 0 1 2.6 2.6v10.4"/><path d="M7 11h5M7 14.5h5"/></symbol>
+<symbol id="i-drp" viewBox="0 0 24 24"><path d="M12 3.2s5.8 6.8 5.8 10.6a5.8 5.8 0 0 1-11.6 0C6.2 10 12 3.2 12 3.2z"/><path d="M9.4 13.8a2.8 2.8 0 0 0 2 2.8"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.2 6.4a3.8 3.8 0 1 0-5 4.6L4 16.2 3 20l3.8-1 5.2-5.2a3.8 3.8 0 0 0 4.6-5l-2.4 2.4-2-.6-.6-2z"/><path d="M16.5 14.5l4.5 4.5-1.8 1.8-4.5-4.5"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M4.5 10a8 8 0 0 1 13.6-3.4L20.5 9M20.5 4.5V9H16M19.5 14a8 8 0 0 1-13.6 3.4L3.5 15M3.5 19.5V15H8"/></symbol>
+<symbol id="i-rule" viewBox="0 0 24 24"><path d="M3 17.2L17.2 3l3.8 3.8L6.8 21z"/><path d="M7.6 16.4l1.6 1.6M10.6 13.4l1.6 1.6M13.6 10.4l1.6 1.6M16.6 7.4l1.6 1.6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8.4 8.4 0 1 1 9.8 3.8a7 7 0 0 0 10.4 10.4z"/><path d="M17 4.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-hero" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="2.8"/><path d="M5 21c.9-5.8 3.4-8.8 7-8.8s6.1 3 7 8.8M9.4 12.6l-4.6 2.8M14.6 12.6l4.6 2.8M12 12.2v3.4"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M8.2 12.6V5.4a1.5 1.5 0 0 1 3 0v5.4m0-4.6a1.5 1.5 0 0 1 3 0v4.6m0-3.4a1.5 1.5 0 0 1 3 0v5.2c0 4.2-2.6 7-6.2 7-3 0-4.6-1.6-6-4.4l-1.4-2.8a1.5 1.5 0 0 1 2.6-1.4l1 1.8"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.6l2.3 7.1 7.1 2.3-7.1 2.3-2.3 7.1-2.3-7.1-7.1-2.3 7.1-2.3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.4L5.4 13.2h4.8l-1.4 8.4 7.8-10.8h-4.8z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.6 2.8h4.8M10.6 2.8v5.4l-5 8.8a3 3 0 0 0 2.6 4.4h7.6a3 3 0 0 0 2.6-4.4l-5-8.8V2.8M7.6 14.6h8.8"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4v14.4H6z"/><path d="M14 2.8v4h4M9 12h6M9 15.6h6"/></symbol>
+<symbol id="i-user3d" viewBox="0 0 24 24"><path d="M12 2.6l8 4.6v9.6l-8 4.6-8-4.6V7.2z"/><circle cx="12" cy="10" r="2.6"/><path d="M7.8 16.2c.9-2.2 2.4-3.3 4.2-3.3s3.3 1.1 4.2 3.3"/></symbol>
+<symbol id="i-m1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.8h.01M14.8 9.8h.01M9 16.4c1.4-1.6 4.6-1.6 6 0M8.4 7.8l2 .6M15.6 7.8l-2 .6"/></symbol>
+<symbol id="i-m2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.8h.01M14.8 9.8h.01M9 15.4h6"/></symbol>
+<symbol id="i-m3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.8h.01M14.8 9.8h.01M9 14.6c1.4 1.4 4.6 1.4 6 0"/></symbol>
+<symbol id="i-m4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 9.6c.6-.8 1.6-.8 2.2 0M13.4 9.6c.6-.8 1.6-.8 2.2 0M8.6 13.4c1.2 2.4 5.6 2.4 6.8 0"/></symbol>
+<symbol id="i-m5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9 9.2l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6zM15 9.2l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6z" fill="currentColor" stroke="none"/><path d="M8.4 14c1.2 2.6 6 2.6 7.2 0"/></symbol>
     </svg>
     <div id="app"></div>
     <dialog id="pop"></dialog>
@@ -2613,6 +2736,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           .replaceAll(">", "&gt;")
           .replaceAll('"', "&quot;");
       const icon = (n) => '<svg aria-hidden="true"><use href="#i-' + n + '"/></svg>',
+        ric = (m) => esc(m).replace(/\[\[ic:([\w-]+)\]\]/g, (x, n) => icon(n)),
         btn = (a, t, i = "", c = "") =>
           '<button type="button" class="' +
           c +
@@ -2672,7 +2796,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         exam: "March",
         schoolTarget: 6,
         holidayTarget: 10,
-        theme: "Auto",
+        theme: "Light",
         accent: "Violet",
         delay: "5",
       };
@@ -3026,7 +3150,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             const on = passed(x, s);
             return btn(
               "stage:" + x.id + s,
-              (x.kind === "Backlog" ? "Done" : s) + (on ? " ✓" : ""),
+              (x.kind === "Backlog" ? "Done" : s) + (on ? " " + icon("chk") : ""),
               "",
               on ? "good" : "",
             ).replace("type=", 'aria-label="' + words[s] + '" aria-pressed="' + on + '" type=');
@@ -3048,7 +3172,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                   t.day +
                   " " +
                   clock(t.start) +
-                  (done(t) ? " ✓" : "") +
+                  (done(t) ? " " + icon("chk") : "") +
                   "</small>"
               : "";
           })
@@ -5304,7 +5428,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         notice.innerHTML = msg
           ? (back ? '<span id="ring" aria-hidden="true"></span>' : "") +
             "<b>" +
-            esc(msg) +
+            ric(msg) +
             "</b>" +
             (back ? btn("undo", "Undo", "", "flat") : "")
           : "";
@@ -5345,8 +5469,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         el.style.setProperty("--press", "var(--" + a + "-pressed)");
         el.style.setProperty("--tint", "color-mix(in srgb,var(--accent) 10%,var(--card))");
       }
-      let ui = { hex: "", style: "flat", zoom: 1 };
+      let ui = { hex: "", style: "glass", zoom: 1 };
       try { ui = Object.assign(ui, JSON.parse(localStorage.getItem("ss-ui") || "{}")); } catch (e) { }
+      if (!ui.gen37) { ui.gen37 = 1; if (ui.style !== "neon") ui.style = "glass"; try { localStorage.setItem("ss-ui", JSON.stringify(ui)); } catch (e) { } }
       function applyUI() {
         const el = document.documentElement;
         el.dataset.style = ui.style || "flat";
@@ -5363,7 +5488,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           '<div class="spread"><h2>' +
           title +
           "</h2>" +
-          btn("close", "✕") +
+          btn("close", icon("xmark")) +
           "</div>" +
           body +
           '<output class="bad" role="alert"></output>';
@@ -5553,8 +5678,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("My Day", "See timeline", "calendar-days") +
           btn("plan", "Auto Plan", "sparkles") +
-          btn("Guru", "❄ Guru", "sparkles", "") +
-          btn("Skelly", "🦴 Skelly", "list-checks", "") +
+          btn("Guru", icon("guru") + " Guru", "sparkles", "") +
+          btn("Skelly", icon("skelly") + " Skelly", "list-checks", "") +
           btn("pal", "⌘ Khojo", "search", "") +
           '</div></div>' + climbBanner() + weekStrip() + ssGaugeRow() + deckCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
@@ -5611,11 +5736,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("prnt", "Print week", "download") +
           '</div><div class="row">' +
-          btn("prev", "‹") +
+          btn("prev", icon("arrow-left")) +
           '<input aria-label="Date" style="width:auto" id="day" type="date" value="' +
           day +
           '">' +
-          btn("nextDay", "›") +
+          btn("nextDay", icon("arrow-right")) +
           btn("now", "Now", "calendar-clock") +
           btn("plan", "Auto Plan", "sparkles") +
           btn("type", db.days[day] ? "Holiday" : "School day", "school") +
@@ -5871,7 +5996,7 @@ function model3dRow() {
 
       function lookCard() {
         const presets = [["#8b5cf6","Violet"],["#0f6b5b","PacBuck"],["#00b4f0","Cyan"],["#f43f5e","Rose"],["#f59e0b","Sunset"],["#22c55e","Neon Green"]];
-        return '<section class="card"><h3>🎨 Look & feel</h3>' +
+        return '<section class="card"><h3>' + icon("palette") + ' Look & feel</h3>' +
           "<p><small>Custom accent — koi bhi rang:</small></p>" +
           '<div class="swrow">' + presets.map((p) => '<button class="sw' + (ui.hex === p[0] ? " on" : "") + '" data-a="ui:hex:' + p[0] + '" style="background:' + p[0] + '" title="' + p[1] + '" aria-label="' + p[1] + '"></button>').join("") +
           '<input type="color" class="uicol" id="uicol" value="' + (ui.hex || "#8b5cf6") + '" aria-label="Custom accent color">' +
@@ -6197,6 +6322,7 @@ function model3dRow() {
                 const pin = await newPin(v);
                 save((d) => {
                   d.ready = true;
+                  if (!localStorage.getItem("ss-uigen37")) { localStorage.setItem("ss-uigen37", "1"); d.profile.theme = "Light"; }
                   d.pin = pin;
                 });
               } else {
@@ -6309,7 +6435,7 @@ function model3dRow() {
             let pool, label, n = 8;
             if (ci === -3) {
               pool = BANK.filter((b) => db.practice.quiz.slice(-15).some((r) => (r.w || []).some((t) => b[1].slice(0, 60) === t)));
-              if (!pool.length) { toast("Koi galat sawal pending nahi 🎉"); return; }
+              if (!pool.length) { toast("Koi galat sawal pending nahi [[ic:spark]]"); return; }
               pool = pool.slice().sort(() => Math.random() - 0.5);
               label = "Galti Drill"; n = Math.min(12, pool.length);
             } else if (ci === -2) {
@@ -6388,7 +6514,7 @@ function model3dRow() {
             if (f.days.includes(day0)) { toast(day0.slice(5) + " pehle se frozen hai"); return; }
             if (s8.xp < cost) { toast("XP kam hai — " + cost + " chahiye"); return; }
             save((d) => { d.frz.days.push(day0); d.frz.used++; });
-            toast("🛡 " + day0.slice(5) + " freeze — streak safe");
+            toast("[[ic:shield]] " + day0.slice(5) + " freeze — streak safe");
             render(true); return;
           }
           case "sunadd": {
@@ -6404,7 +6530,7 @@ function model3dRow() {
             ].filter(Boolean);
             if (!list.length) { toast("Aaj ka schedule full hai — slot khali karo"); return; }
             save((d) => { list.forEach((t) => d.tasks.push(t)); });
-            toast("4 Sunday tasks ban gaye ✅");
+            toast("[[ic:chk]] 4 Sunday tasks ban gaye");
             render(true); return;
           }
           case "psave": {
@@ -6425,7 +6551,7 @@ function model3dRow() {
             save((d) => {
               add.forEach((h) => d.academic.records.push({ id: crypto.randomUUID(), subject: h[0], kind: "Exam", title: "Half-Yearly " + h[0], day: h[1], time: "", duration: 195, marks: 0, checked: "" }));
             });
-            toast(add.length + " HY exams add hue — countdown chalu 🎯");
+            toast(add.length + " HY exams add hue — countdown chalu [[ic:target]]");
             render(true); return;
           }
           case "guide": openGuide(); return;
@@ -7081,8 +7207,8 @@ const SS3D = (function () {
     level: { armL: { rot: [-2.5, 0, 0.45] }, armR: { rot: [-2.5, 0, -0.45] }, head: { rot: [-0.28, 0, 0] } }
   };
   const LINES = {
-    g: ["Arre! Gudgudi ho rahi hai ❄️", "Dhyaan se padhate hain, chhedte nahi 😄", "Touch karke seekhna? Chalo 3 sawal karte hain.", "Barf pighal jayegi, aaram se!", "Haan haan, main yahin hoon — doubt batao."],
-    s: ["Haddi mat todo bhai 🦴", "Plan pe ungli mat phero, kaam karo 😅", "Manager hoon, khilona nahi!", "Tick kiya task? Pehle woh.", "Hehe, gudgudi ho rahi hai."]
+    g: ["Arre! Gudgudi ho rahi hai!", "Dhyaan se padhate hain, chhedte nahi.", "Touch karke seekhna? Chalo 3 sawal karte hain.", "Barf pighal jayegi, aaram se!", "Haan haan, main yahin hoon — doubt batao."],
+    s: ["Haddi mat todo bhai!", "Plan pe ungli mat phero, kaam karo.", "Manager hoon, khilona nahi!", "Tick kiya task? Pehle woh.", "Hehe, gudgudi ho rahi hai."]
   };
 
   /* ---------- instance ---------- */
@@ -7331,9 +7457,18 @@ const SS3D = (function () {
         if (q.life <= 0) { inst.particles.splice(i, 1); continue; }
         q.x += q.vx; q.y += q.vy; q.vy += 0.16; q.vx *= 0.99;
         ctx.globalAlpha = clamp(q.life * 1.4, 0, 1);
-        ctx.fillStyle = q.c;
-        ctx.font = Math.round(q.s) + "px system-ui, sans-serif";
-        ctx.fillText(q.g, q.x, q.y);
+        ctx.fillStyle = q.c; ctx.strokeStyle = q.c; ctx.lineWidth = 1.7;
+        const ps = q.s; q.r = (q.r || 0) + (q.vr || 0.12);
+        ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.beginPath();
+        if (q.g === "flake") { for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI / 3); ctx.moveTo(-ps / 2, 0); ctx.lineTo(ps / 2, 0); } ctx.stroke(); }
+        else if (q.g === "spark") { ctx.moveTo(0, -ps / 2); ctx.lineTo(ps / 6, 0); ctx.lineTo(0, ps / 2); ctx.lineTo(-ps / 6, 0); ctx.closePath(); ctx.fill(); }
+        else if (q.g === "gem") { ctx.moveTo(0, -ps / 2); ctx.lineTo(ps / 2, -ps / 6); ctx.lineTo(ps / 4, ps / 2); ctx.lineTo(-ps / 4, ps / 2); ctx.lineTo(-ps / 2, -ps / 6); ctx.closePath(); ctx.fill(); }
+        else if (q.g === "bone") { ctx.moveTo(-ps / 3, 0); ctx.lineTo(ps / 3, 0); ctx.stroke(); ctx.beginPath(); ctx.arc(-ps / 3, -ps / 7, ps / 6, 0, 7); ctx.arc(ps / 3, ps / 7, ps / 6, 0, 7); ctx.fill(); }
+        else if (q.g === "cog") { ctx.arc(0, 0, ps / 3, 0, 7); ctx.stroke(); ctx.beginPath(); for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 4); ctx.moveTo(0, -ps / 3); ctx.lineTo(0, -ps / 2); } ctx.stroke(); }
+        else if (q.g === "star") { for (let k = 0; k < 5; k++) { const a1 = (k * 2 * Math.PI) / 5 - Math.PI / 2, a2 = a1 + Math.PI / 5; ctx.lineTo(Math.cos(a1) * ps / 2, Math.sin(a1) * ps / 2); ctx.lineTo(Math.cos(a2) * ps / 5, Math.sin(a2) * ps / 5); } ctx.closePath(); ctx.fill(); }
+        else if (q.g === "burst") { for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.moveTo(ps / 6, 0); ctx.lineTo(ps / 2, 0); } ctx.stroke(); }
+        else { ctx.rect(-ps / 5, -ps / 3, ps / 2.5, ps / 1.6); ctx.fill(); }
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
     }
@@ -7401,7 +7536,7 @@ const SS3D = (function () {
     inst.pokeSquash = 1;
     inst.speak = 1.6;
     inst.jump = Math.max(inst.jump, 0.55);
-    const gl = inst.who === "g" ? ["❄", "✨", "❄", "💠"] : ["🦴", "💥", "✨", "⚙️"];
+    const gl = inst.who === "g" ? ["flake", "spark", "flake", "gem"] : ["bone", "burst", "spark", "cog"];
     const co = inst.who === "g" ? ["#67e8f9", "#a78bfa", "#ffffff"] : ["#fbbf24", "#f8fafc", "#fb923c"];
     for (let i = 0; i < 12; i++) {
       inst.particles.push({
@@ -7415,8 +7550,8 @@ const SS3D = (function () {
   }
 
   function emote(inst, kind) {
-    if (kind === "spin") { inst.spin = 1; inst.jump = 1; inst.speak = 1.4; burst(inst, inst.who === "g" ? ["❄", "✨"] : ["🦴", "✨"], inst.who === "g" ? ["#67e8f9", "#fff"] : ["#fbbf24", "#fff"], 16); }
-    if (kind === "cheer") { inst.jump = 1; inst.speak = 1.2; burst(inst, ["✨", "🎉", "⭐"], ["#34d399", "#fbbf24", "#a78bfa"], 18); }
+    if (kind === "spin") { inst.spin = 1; inst.jump = 1; inst.speak = 1.4; burst(inst, inst.who === "g" ? ["flake", "spark"] : ["bone", "spark"], inst.who === "g" ? ["#67e8f9", "#fff"] : ["#fbbf24", "#fff"], 16); }
+    if (kind === "cheer") { inst.jump = 1; inst.speak = 1.2; burst(inst, ["spark", "confetti", "star"], ["#34d399", "#fbbf24", "#a78bfa"], 18); }
     if (kind === "sad") { inst.pokeSquash = 0.7; }
   }
 
@@ -7450,7 +7585,7 @@ const SS3D = (function () {
     say(inst, ms) { if (inst) inst.speak = (ms || 1800) / 1000; },
     poke(inst) { if (inst) poke(inst, null); },
     emote,
-    burst(inst, n) { if (inst) burst(inst, inst.who === "g" ? ["❄", "✨", "💠"] : ["🦴", "✨", "⭐"], inst.who === "g" ? ["#67e8f9", "#a78bfa"] : ["#fbbf24", "#f8fafc"], n || 14); },
+    burst(inst, n) { if (inst) burst(inst, inst.who === "g" ? ["flake", "spark", "gem"] : ["bone", "spark", "star"], inst.who === "g" ? ["#67e8f9", "#a78bfa"] : ["#fbbf24", "#f8fafc"], n || 14); },
     destroy(inst) { if (inst) inst.alive = false; },
     clear() { instances.forEach((i) => { i.alive = false; }); instances.length = 0; looping = false; },
     list: instances,
@@ -7711,7 +7846,7 @@ function ctxLine(w) {
     return "Chhote chunks: 25 min padho, 5 min bina notes ke recall. " + tod + ", yahi Feynman trick hai.";
   }
   if (!tl.length) return "Aaj ka schedule khaali hai — Auto Plan dabao, main slots laga dunga. Bina plan ke din paani jaisa beh jaata hai.";
-  if (dn === tl.length) return "Saare " + tl.length + " tasks done! Manager main hoon par aaj boss tu laga 😎 Kal ka plan Sunday reset se bana lena.";
+  if (dn === tl.length) return "Saare " + tl.length + " tasks done! Manager main hoon par aaj boss tu laga. Kal ka plan Sunday reset se bana lena.";
   const nxt = tl.find((t) => !done(t));
   return dn + "/" + tl.length + " tasks done · agla: " + (nxt ? nxt.title : "—") + ". Time block todna mat, " + tod + ".";
 }
@@ -7756,7 +7891,7 @@ function heatHTML() {
       const v = day > today() ? -1 : dayScore(day);
       const st = v < 0 ? "" : v < 0.5 ? "" : v < 2 ? "v1" : v < 3.5 ? "v2" : v < 5.5 ? "v3" : "v4";
       const fz = ((db.frz && db.frz.days) || []).includes(day);
-      h += '<i class="' + st + (fz ? " fz" : "") + '"' + (fz ? ' title="❄ frozen"' : "") + "></i>";
+      h += '<i class="' + st + (fz ? " fz" : "") + '"' + (fz ? ' title="frozen"' : "") + "></i>";
     }
   }
   return h + "</div><p class='gsub'>" + start + " → " + today() + " · focus hrs + tasks + habits</p></div>";
@@ -7788,7 +7923,7 @@ function parentCard() {
   const qs = db.practice.quiz;
   const acc = qs.length ? Math.round(100 * qs.reduce((a, q) => a + q.score, 0) / qs.reduce((a, q) => a + q.total, 0)) : null;
   const cons = wd.filter((d0) => dayScore(d0) >= 1).length;
-  return '<div class="card" id="parentsum"><span class="tag">Parents ke liye 📄</span><h3>Weekly report</h3>' +
+  return '<div class="card" id="parentsum"><span class="tag">Parents ke liye ' + icon("doc") + '</span><h3>Weekly report</h3>' +
     "<p>Is week ki report — focus <b class='tnum'>" + hrs.toFixed(1) + " ghante</b>, <b class='tnum'>" + tsk + "</b> tasks complete, padhai <b class='tnum'>" + cons + "/7</b> din consistent" +
     (acc == null ? "" : ", quiz accuracy <b class='tnum'>" + acc + "%</b>") +
     ", level <b class='tnum'>" + s6.level + "</b> (XP " + s6.xp + "), streak <b class='tnum'>" + (s6.runs[8] ? s6.runs[8].current : 0) + " din</b>.</p>" +
@@ -7799,7 +7934,7 @@ function frzCard() {
   const f = db.frz, s6 = stats(), cur = s6.runs[8] ? s6.runs[8].current : 0;
   const cost = 25 + 15 * f.used, can = s6.xp >= cost;
   const miss = addDays(today(), -1);
-  return '<div class="card"><span class="tag">Streak shield 🛡</span><h3>Freeze token</h3><p>Current streak <b class="tnum">' + cur + '</b> din · tokens used <b class="tnum">' + f.used + '</b> · XP <b class="tnum">' + s6.xp + '</b></p>' +
+  return '<div class="card"><span class="tag">Streak shield ' + icon("shield") + '</span><h3>Freeze token</h3><p>Current streak <b class="tnum">' + cur + '</b> din · tokens used <b class="tnum">' + f.used + '</b> · XP <b class="tnum">' + s6.xp + '</b></p>' +
     (f.days.length ? "<p><small>Frozen days: " + f.days.slice(-3).join(", ") + "</small></p>" : "") +
     "<p>Kal ya usse pehle padhai miss hui? " + cost + " XP de kar us din ko freeze karo — streak nahi tootegi.</p>" +
     '<div class="row">' + btn("frz:" + miss, "Freeze " + miss.slice(5) + " · " + cost + " XP", can ? "shield" : "lock", can ? "primary" : "flat") + "</div></div>";
@@ -7808,7 +7943,7 @@ const FORMULAS = {
  "Maths": [["Sets","n(A∪B)=n(A)+n(B)−n(A∩B)"],["Trig","sin²+cos²=1 · sin2θ=2sinθcosθ · cos2θ=cos²−sin² · tan=sin/cos"],["Values","sin30=½ · cos60=½ · tan45=1 · 180°=π rad"],["Complex","i²=−1 · |a+bi|=√(a²+b²) · z·z̄=|z|²"],["AP/GP","aₙ=a+(n−1)d · Sₙ=n/2[2a+(n−1)d] · GP: arⁿ⁻¹, S∞=a/(1−r)"],["Limits","lim sinx/x=1 · d/dx xⁿ=nxⁿ⁻¹ · d/dx sinx=cosx"],["Lines","y=mx+c · m₁m₂=−1 (⊥) · d=√(Δx²+Δy²)"]],"Physics": [["Kinematics", "v=u+at · s=ut+½at² · v²=u²+2as"], ["Projectile", "R=u²sin2θ/g · T=2u sinθ/g · H=u²sin²θ/2g"], ["Newton", "F=ma · J=FΔt=Δp · f≤μN"], ["WEP", "W=Fs cosθ · KE=½mv² · PE=mgh · P=Fv"], ["Rotation", "τ=rF sinθ · L=Iω · I ring=MR², disc=½MR², sphere=⅖MR²"], ["Gravitation", "F=Gm₁m₂/r² · g=GM/R² · v_esc=√(2gR) · T²∝r³"], ["Bulk Matter", "Y=F L/(A ΔL) · P=F/A · F_b=ρVg · v_t jab W=drag+buoyancy"], ["Thermo", "ΔU=Q−W · η=1−Tc/Th · ΔG=ΔH−TΔS"], ["Kinetic Theory", "PV=nRT · v_rms=√(3RT/M) · KE=3/2 kT"], ["Waves", "T=2π√(L/g) · v=fλ · beats=|f₁−f₂|"]], "Chemistry": [["Mole", "n=m/M · V=22.4L/mol STP · N=n×6.022×10²³"], ["Atom", "Eₙ=−13.6/n² eV · mvr=nh/2π · 2n² max e⁻"], ["Periodicity", "radius↓ period, ↑group · EN: F max · IE↑ period"], ["Bonding", "VSEPR shapes · μ=q×d · sp/sp²/sp³ · H₂O 104.5°"], ["Thermo", "ΔH=ΣH_p−ΣH_r · ΔG=ΔH−TΔS · Hess"], ["Equilibrium", "Kp=Kc(RT)^Δn · pH=−log[H⁺] · buffer, Le Chatelier"], ["Redox", "Ox no rules · OIL RIG · n-factor"], ["Organic", "IUPAC · isomerism · inductive/hyperconjugation · Lassaigne"], ["Hydrocarbons", "CₙH₂ₙ₊₂/₂ₙ/₂ₙ₋₂ · Markovnikov · benzene resonance"]], "Biology": [["Cell", "Fluid mosaic · cristae · Golgi packing · ribosome protein"], ["Division", "Mitosis: PMAT · Meiosis I crossing over (Prophase I)"], ["Photosynthesis", "Light: thylakoid · Calvin: stroma → G3P"], ["Respiration", "Glycolysis cytoplasm · Krebs matrix · ~30-32 ATP"], ["Plant Physio", "Stomata guard-cell turgor · transpiration pull"], ["Human", "Alveoli gas exchange · Hb O₂ · insulin pancreas · diaphragm"], ["Classification", "Monera prokaryote · fungi chitin · virus DNA ya RNA"], ["Diversity", "Bryophyta=amphibians of plants · Pteridophyta first vascular · gymno naked seeds"]]};
 function formulaCard() {
   const f = FORMULAS[rbseSub] || FORMULAS.Physics;
-  return '<div class="card"><span class="tag">Formula sheet ⚡ ' + rbseSub + '</span><div class="row">' + Object.keys(FORMULAS).map((k) => btn("rbse:" + k, k, "", k === rbseSub ? "chip on" : "chip")).join("") + "</div>" +
+  return '<div class="card"><span class="tag">Formula sheet ' + icon("bolt") + ' ' + rbseSub + '</span><div class="row">' + Object.keys(FORMULAS).map((k) => btn("rbse:" + k, k, "", k === rbseSub ? "chip on" : "chip")).join("") + "</div>" +
     f.map((r) => "<p><b>" + r[0] + ":</b> <span class='tnum'>" + esc(r[1]) + "</span></p>").join("") +
     "<p><small>HY se pehle roz 10 min yeh sheet padho — direct formula-based sawal pakde jaate hain.</small></p></div>";
 }
@@ -7823,7 +7958,7 @@ function pcbCard() {
     const acc = tot ? Math.round(100 * right / tot) : null;
     return '<p><b>' + nm + '</b> · ' + pool.length + ' Q bank · ' + tot + ' attempted' + (acc == null ? "" : " · accuracy <b class='tnum'>" + acc + "%</b>") + "</p>" + meter(Math.min(tot, 40), 40);
   });
-  return '<div class="card"><span class="tag">PCB readiness 🧬</span><h3>Subject-wise practice meter</h3>' + rows.join("") + "<p><small>Target: HY tak har subject 40+ attempted Qs, accuracy 75%+. Kamzor subject ka set roz ek maaro.</small></p></div>";
+  return '<div class="card"><span class="tag">PCB readiness ' + icon("dna") + '</span><h3>Subject-wise practice meter</h3>' + rows.join("") + "<p><small>Target: HY tak har subject 40+ attempted Qs, accuracy 75%+. Kamzor subject ka set roz ek maaro.</small></p></div>";
 }
 function badges() {
   const s6 = stats(), pr = db.practice;
@@ -7831,22 +7966,22 @@ function badges() {
   const mock = pr.quiz.filter((q) => q.ch === "PCB Mock");
   const hrs = db.sessions.reduce((a, x) => a + x.ms, 0) / 3600000;
   const B = [
-    ["🔥", "Streak 3", (s6.runs[8] ? s6.runs[8].current : 0) >= 3],
-    ["⚡", "Streak 7", (s6.runs[8] ? s6.runs[8].current : 0) >= 7],
-    ["🏅", "Level 5", s6.level >= 5],
-    ["📚", "Quiz 10", pr.quiz.length >= 10],
-    ["🎯", "Accuracy 80%", pr.quiz.length >= 5 && acc >= 0.8],
-    ["🧪", "First mock", mock.length >= 1],
-    ["💪", "Mock 75%+", mock.some((q) => q.score / q.total >= 0.75)],
+    [icon("flame"), "Streak 3", (s6.runs[8] ? s6.runs[8].current : 0) >= 3],
+    [icon("bolt"), "Streak 7", (s6.runs[8] ? s6.runs[8].current : 0) >= 7],
+    [icon("medal"), "Level 5", s6.level >= 5],
+    [icon("library-big"), "Quiz 10", pr.quiz.length >= 10],
+    [icon("target"), "Accuracy 80%", pr.quiz.length >= 5 && acc >= 0.8],
+    [icon("flask"), "First mock", mock.length >= 1],
+    [icon("gauge"), "Mock 75%+", mock.some((q) => q.score / q.total >= 0.75)],
     ["⏱", "10h focus", hrs >= 10],
-    ["🃏", "Cards 20", pr.cards.length >= 20],
-    ["💧", "Wellness 3 din", Object.values(db.well.days).filter((x) => x.w >= 6).length >= 3],
+    [icon("cards"), "Cards 20", pr.cards.length >= 20],
+    [icon("drp"), "Wellness 3 din", Object.values(db.well.days).filter((x) => x.w >= 6).length >= 3],
   ];
   return B;
 }
 function badgeCard() {
   const B = badges(), got = B.filter((b) => b[2]).length;
-  return '<div class="card"><span class="tag">Badge wall 🏆 ' + got + "/" + B.length + '</span><div class="row">' +
+  return '<div class="card"><span class="tag">Badge wall ' + icon("trophy") + ' ' + got + "/" + B.length + '</span><div class="row">' +
     B.map((b) => '<span class="chip" style="cursor:default;' + (b[2] ? "" : "opacity:.35") + '" title="' + b[1] + '">' + b[0] + " " + b[1] + "</span>").join("") +
     "</div></div>";
 }
@@ -7864,7 +7999,7 @@ function sunCard() {
     "Shaam 50 min: " + (weak[1] || "doosra subject") + " revision + 6 flashcards",
     "Raat 20 min: agle week ke 3 goals likho (My Day me task banao)",
   ];
-  return '<div class="card"><span class="tag">Sunday reset 📅</span><h3>Aaj ka auto-plan</h3>' +
+  return '<div class="card"><span class="tag">Sunday reset ' + icon("calendar-days") + '</span><h3>Aaj ka auto-plan</h3>' +
     "<p>Is week: <b class='tnum'>" + hrs.toFixed(1) + "h</b> focus · level <b class='tnum'>" + s6.level + "</b> · streak <b class='tnum'>" + (s6.runs[8] ? s6.runs[8].current : 0) + "d</b></p>" +
     plan.map((p) => "<p>• " + esc(p) + "</p>").join("") +
     '<div class="row">' + btn("sunadd", "Plan ko tasks banao", "plus", "primary") + "</div></div>";
@@ -7887,23 +8022,23 @@ function analyticsView() {
     '<div class="card">' + gaugeHTML(score, "WEEK SCORE", doneN + "/" + (planned || 0) + " tasks · " + fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h focus") + "</div>" +
     bentoHTML([
       ["Focus is week", fhrs, fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h", "⏱"],
-      ["Tasks done", tdone, doneN + "/" + planned, "✅"],
-      ["Consistency", wd.map((d) => dayScore(d)), Math.round(consP * 100) + "%", "🔥"],
-      ["XP (official)", tdone.map((v, i) => v * 10), xpWeek, "🏆"],
+      ["Tasks done", tdone, doneN + "/" + planned, icon("chk")],
+      ["Consistency", wd.map((d) => dayScore(d)), Math.round(consP * 100) + "%", icon("flame")],
+      ["XP (official)", tdone.map((v, i) => v * 10), xpWeek, icon("trophy")],
     ]) +
-    '<details class="ref"><summary>📊 Subject focus + heatmap</summary>' +
+    '<details class="ref"><summary>' + icon("bar-chart-3") + ' Subject focus + heatmap</summary>' +
     '<div class="card"><h3>Subject-wise focus (hrs)</h3>' + (Object.keys(subj).length ? Object.entries(subj).sort((a, b) => b[1] - a[1]).map(([k, v]) => "<p>" + esc(k) + " · " + v.toFixed(1) + "h</p>" + meter(v * 60, Math.max(...Object.values(subj)) * 60)).join("") : "<p>Is week koi focus session nahi.</p>") + "</div>" +
     '<div class="card"><h3>Consistency heatmap</h3>' + heatHTML() + "</div></details>" +
     '<div class="card"><h3>Readiness predictor</h3>' + gaugeHTML(pr.p, "PREDICTED READINESS", "syllabus " + Math.round(pr.syl * 100) + "% · revision " + Math.round(pr.rv * 100) + "% · streak factor " + Math.round(pr.cons * 100) + "%") + "<p><b>Focus karo:</b> " + pr.weak.map((w) => esc(w[0]) + " (" + w[1] + " pending)").join(", ") + "</p></div>" +
-    '<details class="ref"><summary>🧰 Badges · streak shield · parent report</summary>' + badgeCard() + frzCard() + parentCard() + "</details>" +
+    '<details class="ref"><summary>' + icon("tools") + ' Badges · streak shield · parent report</summary>' + badgeCard() + frzCard() + parentCard() + "</details>" +
     '<div class="card"><h3>Weekly reflection</h3><textarea id="refl" rows="3" style="width:100%" placeholder="Is week kya seekha? Kya atka?">' + esc(refl) + '</textarea><div class="row">' + btn("rfsave", "Save reflection", "pencil") + "</div></div>";
 }
 function quizBody() {
   if (!qz) {
     const best = db.practice.quiz.slice(-6).reverse();
     const wrongQs = BANK.filter((b) => db.practice.quiz.slice(-15).some((r) => (r.w || []).some((t) => b[1].slice(0, 60) === t)));
-    return (wrongQs.length ? '<div class="card"><span class="tag">Galti drill 🔁</span><h3>' + wrongQs.length + ' galat kiye sawal</h3><p>Pichhle attempts me jo sawal galti hue — wahi dobara. Active recall ka sabse tez tarika.</p><div class="row">' + btn("qzs:-3", "Retry galat sawal", "refresh-cw", "") + "</div></div>" : "") +
-      '<div class="card"><span class="tag">Full mock 🧪</span><h3>PCB Mock · 24 sawal</h3><p>Physics + Chemistry + Biology mixed, exam jaisa. Timer chalega — result par time bhi dikhega. HY se pehle har Sunday ek mock maaro.</p><div class="row">' + btn("qzs:-2", "PCB Mock shuru karo", "timer", "primary") + "</div></div>" +
+    return (wrongQs.length ? '<div class="card"><span class="tag">Galti drill ' + icon("loop") + '</span><h3>' + wrongQs.length + ' galat kiye sawal</h3><p>Pichhle attempts me jo sawal galti hue — wahi dobara. Active recall ka sabse tez tarika.</p><div class="row">' + btn("qzs:-3", "Retry galat sawal", "refresh-cw", "") + "</div></div>" : "") +
+      '<div class="card"><span class="tag">Full mock ' + icon("flask") + '</span><h3>PCB Mock · 24 sawal</h3><p>Physics + Chemistry + Biology mixed, exam jaisa. Timer chalega — result par time bhi dikhega. HY se pehle har Sunday ek mock maaro.</p><div class="row">' + btn("qzs:-2", "PCB Mock shuru karo", "timer", "primary") + "</div></div>" +
       '<div class="row">' + btn("qzs:-1", "Mixed set", "sparkles", "chip on") + CHS.map((c, i) => btn("qzs:" + i, c, "", "chip")).join("") + "</div>" +
       '<div class="card"><h3>Recent attempts</h3>' + (best.length ? best.map((q) => "<p>" + esc(q.ch) + " · <b class='tnum'>" + q.score + "/" + q.total + "</b>" + (q.s ? " · <small class='tnum'>" + Math.floor(q.s / 60) + "m" + (q.s % 60) + "s</small>" : "") + " · " + q.day + "</p>").join("") : "<p>Abhi koi attempt nahi — Mixed set se shuru karo.</p>") + "</div>" +
       guruLine();
@@ -7921,19 +8056,19 @@ function cardsBody() {
     return '<div class="card" style="min-height:180px"><span class="tag">' + esc(c.ch) + ' · box ' + (c.box + 1) + "/5</span><h2 style='font-size:20px'>" + esc(qzFlip ? c.back : c.front) + "</h2><p>" + (qzFlip ? esc(c.front) : "<small>Flip karke answer dekho</small>") + '</p><div class="row">' + btn("cflip", qzFlip ? "Front" : "Flip", "refresh-cw") + (qzFlip ? btn("cd:0", "Again", "", "") + btn("cd:1", "Good", "", "primary") + btn("cd:2", "Easy", "", "") : "") + "</div></div>";
   }
   const left = FCARDS.length - db.practice.cseed;
-  return '<div class="card"><h3>Aaj ke cards khatam 🎉</h3><p>' + due.length + " due · " + db.practice.cards.length + " total · " + left + " naye seed me.</p>" + (left > 0 ? btn("cnew", "Naya card add karo", "plus", "primary") : "") + "</div>";
+  return '<div class="card"><h3>' + icon("spark") + ' Aaj ke cards khatam</h3><p>' + due.length + " due · " + db.practice.cards.length + " total · " + left + " naye seed me.</p>" + (left > 0 ? btn("cnew", "Naya card add karo", "plus", "primary") : "") + "</div>";
 }
 function doubtsBody() {
   const ds = db.practice.doubts;
   return '<div class="card"><textarea id="dbq" rows="2" style="width:100%" placeholder="Sawal likho: e.g. Projectile me range 45 par max kyun?"></textarea><div class="row">' + btn("dbadd", "Add doubt", "plus", "primary") + "</div></div>" +
-    (ds.length ? ds.slice().reverse().map((d) => '<div class="card"><p class="' + (d.stat ? "good" : "") + '">' + (d.stat ? "✅" : "❓") + " " + esc(d.q) + '<br><small>' + esc(d.sub) + " · " + d.day + "</small></p><div class='row'>" + btn("dbsolve:" + d.id, d.stat ? "Reopen" : "Solved", "circle-check") + btn("dbdel:" + d.id, "Delete", "trash-2", "flat") + "</div></div>").join("") : "<p>Koi doubt pending nahi — badhiya!</p>");
+    (ds.length ? ds.slice().reverse().map((d) => '<div class="card"><p class="' + (d.stat ? "good" : "") + '">' + (d.stat ? icon("chk") : icon("quest")) + " " + esc(d.q) + '<br><small>' + esc(d.sub) + " · " + d.day + "</small></p><div class='row'>" + btn("dbsolve:" + d.id, d.stat ? "Reopen" : "Solved", "circle-check") + btn("dbdel:" + d.id, "Delete", "trash-2", "flat") + "</div></div>").join("") : "<p>Koi doubt pending nahi — badhiya!</p>");
 }
 function attBody() {
   const wd = weekDays();
   return '<div class="card"><h3>Attendance (is week)</h3>' + wd.map((d) => {
     const a = db.att.days[d] || { s: "-", pw: null };
-    return '<div class="row item"><b style="width:92px">' + d.slice(5) + "</b>" + ["P", "A", "L", "-"].map((v) => btn("att:" + d + "." + v, v, "", a.s === v ? "chip on" : "chip")).join("") + '<span class="grow"></span><small>PW</small>' + btn("att:" + d + ".pw", a.pw ? "✓" : "✗", "", a.pw ? "chip on" : "chip") + "</div>";
-  }).join("") + "<p><small>School 75% se neeche gayi to Skelly warning dega 😄</small></p></div>";
+    return '<div class="row item"><b style="width:92px">' + d.slice(5) + "</b>" + ["P", "A", "L", "-"].map((v) => btn("att:" + d + "." + v, v, "", a.s === v ? "chip on" : "chip")).join("") + '<span class="grow"></span><small>PW</small>' + btn("att:" + d + ".pw", a.pw ? icon("chk") : icon("xmark"), "", a.pw ? "chip on" : "chip") + "</div>";
+  }).join("") + "<p><small>School 75% se neeche gayi to Skelly warning dega</small></p></div>";
 }
 function practiceView() {
   const tabs = ["Quiz", "Cards", "Doubts", "Attendance"];
@@ -7949,7 +8084,7 @@ function ritualCard() {
   const items = ["Bag & admit card", "Uniform / hall docs", "Sleep by 10:30", "Light revision only", "Meals timed", "Phone away 8 PM"];
   const r = db.ritual[nx.id] || (db.ritual[nx.id] = {});
   const dn = items.filter((_, i) => r[i]).length;
-  return '<div class="card"><span class="tag">Exam-day ritual · D-1</span><h3>' + esc(nx.title || "Exam") + "</h3>" + meter(dn, items.length) + items.map((it, i) => '<div class="row item">' + btn("rit:" + nx.id + "." + i, "", r[i] ? "circle-check" : "circle", r[i] ? "flat good" : "flat") + "<span>" + it + "</span></div>").join("") + "<p><small>Sab tick ho to Skelly khush, Guru shaant 😌</small></p></div>";
+  return '<div class="card"><span class="tag">Exam-day ritual · D-1</span><h3>' + esc(nx.title || "Exam") + "</h3>" + meter(dn, items.length) + items.map((it, i) => '<div class="row item">' + btn("rit:" + nx.id + "." + i, "", r[i] ? "circle-check" : "circle", r[i] ? "flat good" : "flat") + "<span>" + it + "</span></div>").join("") + "<p><small>Sab tick ho to Skelly khush, Guru shaant</small></p></div>";
 }
 function soundRow() {
   const k = db.sounds.kind;
@@ -8026,21 +8161,21 @@ const PAL = [
   ["Feature guide", "guide", "help"],
 ];
 const GUIDE = [
-  ["🧍 Live 3D companions", "Guru aur Skelly ab 3D rigged models hain — koi internet ya library nahi, app ke andar hi software 3D renderer (SS3D). Ungli/mouse se ghumaao, pinch ya scroll se zoom, tap = poke (squash + particles + reaction line), double-tap = spin. Saans, blink, jaw-sync bolna aur 9 mood poses (idle/think/teach/good/bad/done/focus/plan/level) sab tere data se chalte hain. Settings → 3D companions se 2D art mode (purane device) par ja sakte ho."],
-  ["❄️ Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
-  ["🦴 Skelly · Manager", "Apna page: schedule health % · pending/overdue/free-time KPI · day-score + habit bars · smart suggestions (backlog, weak chapter, exam ≤7 din, low quiz) · Preview Plan → Apply · Fix Backlog (overdue tasks aaj par) · time-clash detection"],
-  ["📅 Plan", "My Day timeline · Auto Plan (sparkles) · week strip se kisi bhi din jump · Sunday reset card Home par 4 tasks banata hai · Print week (A4)"],
+  [icon("user3d") + " Live 3D companions", "Guru aur Skelly ab 3D rigged models hain — koi internet ya library nahi, app ke andar hi software 3D renderer (SS3D). Ungli/mouse se ghumaao, pinch ya scroll se zoom, tap = poke (squash + particles + reaction line), double-tap = spin. Saans, blink, jaw-sync bolna aur 9 mood poses (idle/think/teach/good/bad/done/focus/plan/level) sab tere data se chalte hain. Settings → 3D companions se 2D art mode (purane device) par ja sakte ho."],
+  [icon("guru") + " Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
+  [icon("skelly") + " Skelly · Manager", "Apna page: schedule health % · pending/overdue/free-time KPI · day-score + habit bars · smart suggestions (backlog, weak chapter, exam ≤7 din, low quiz) · Preview Plan → Apply · Fix Backlog (overdue tasks aaj par) · time-clash detection"],
+  [icon("calendar-days") + " Plan", "My Day timeline · Auto Plan (sparkles) · week strip se kisi bhi din jump · Sunday reset card Home par 4 tasks banata hai · Print week (A4)"],
   ["⏱ Focus", "Pomodoro timer · Focus room me Guru + brown/rain noise · waveform timer ke saath pulse · sessions XP dete hain"],
-  ["📚 Practice", "207 MCQs (Phy/Chem/Bio/Maths) chapter chips se · PCB Mock 24Q timed · Galti Drill (galat sawal retry) · 87 flashcards SRS boxes · doubts log · attendance"],
-  ["📐 Exam prep", "RBSE blueprint 4 subjects unit-marks ke saath · formula sheets · HY exam seeder · exam-day ritual D-1 checklist · countdown"],
-  ["📊 Progress", "Analytics: week score gauge · readiness predictor · heatmap (❄ frozen days) · subject meters · share card PNG · parent report print"],
-  ["🔥 Motivation", "Streaks + freeze shield (25 XP) · badge wall 10 badges · CLIMB banner · level-up overlay · affirmation card"],
-  ["💧 Life", "Wellness counters (paani/neend/mood) + 7-din dots · habits tracker · goals · rewards shop"],
-  ["🎨 Look", "Settings: 5 themes + custom accent picker · Glass/Neon/Flat styles · text zoom · Devanagari nav · Ctrl+K command palette"],
-  ["🔒 Data", "Sab kuch isi device par (localStorage) · PIN lock · export/import JSON backup · offline PWA (install prompt browser se)"],
+  [icon("library-big") + " Practice", "207 MCQs (Phy/Chem/Bio/Maths) chapter chips se · PCB Mock 24Q timed · Galti Drill (galat sawal retry) · 87 flashcards SRS boxes · doubts log · attendance"],
+  [icon("rule") + " Exam prep", "RBSE blueprint 4 subjects unit-marks ke saath · formula sheets · HY exam seeder · exam-day ritual D-1 checklist · countdown"],
+  [icon("bar-chart-3") + " Progress", "Analytics: week score gauge · readiness predictor · heatmap (frozen days) · subject meters · share card PNG · parent report print"],
+  [icon("flame") + " Motivation", "Streaks + freeze shield (25 XP) · badge wall 10 badges · CLIMB banner · level-up overlay · affirmation card"],
+  [icon("drp") + " Life", "Wellness counters (paani/neend/mood) + 7-din dots · habits tracker · goals · rewards shop"],
+  [icon("palette") + " Look", "Settings: 5 accents + custom color picker · Aurora-Glass / Neon / Flat styles · text zoom · Devanagari nav · Ctrl+K command palette"],
+  [icon("lock-keyhole") + " Data", "Sab kuch isi device par (localStorage) · PIN lock · export/import JSON backup · offline PWA (install prompt browser se)"],
 ];
 function openGuide() {
-  modal("📖 Feature guide", GUIDE.map((g) => '<div class="card" style="margin:8px 0"><h3>' + g[0] + "</h3><p><small>" + g[1] + "</small></p></div>").join("") + "<p><small>Ctrl+K = command palette · har feature ek tap door.</small></p>");
+  modal(icon("book-open") + " Feature guide", GUIDE.map((g) => '<div class="card" style="margin:8px 0"><h3>' + g[0] + "</h3><p><small>" + g[1] + "</small></p></div>").join("") + "<p><small>Ctrl+K = command palette · har feature ek tap door.</small></p>");
 }
 function openPal() {
   modal("⌘ Command palette", '<input id="palq" placeholder="Type karo: mock, neon, print, exams…" autocomplete="off"><div class="pal" id="pall"></div>');
@@ -8052,23 +8187,23 @@ function openPal() {
   q.focus();
 }
 const TOUR = [
-  ["👋 Swagat hai!", "Yeh tera personal study OS hai. Neeche <b>floating nav</b> se pages jump karo — Home, My Day, Focus, Practice, Analytics."],
+  [icon("wave") + " Swagat hai!", "Yeh tera personal study OS hai. Neeche <b>floating nav</b> se pages jump karo — Home, My Day, Focus, Practice, Analytics."],
   ["⌘ Command palette", "<b>Ctrl+K</b> (ya Home par ⌘ Khojo button) — koi bhi feature, theme ya test ek search me. Try karo: 'mock', 'neon', 'print'."],
-  ["🃏 Coach deck", "Home par wellness/plan/badges/pep ek hi <b>deck</b> me tabs se — scroll kam, kaam zyada. Practice me blueprint <b>📐 section</b> kholo-band karo."],
-  ["📖 Feature guide", "Palette me 'guide' likho — poora app tour milta hai. Streak 7/14/21 par <b>celebration</b> bhi hai 🔥"],
+  [icon("cards") + " Coach deck", "Home par wellness/plan/badges/pep ek hi <b>deck</b> me tabs se — scroll kam, kaam zyada. Practice me blueprint <b>section</b> kholo-band karo."],
+  [icon("book-open") + " Feature guide", "Palette me 'guide' likho — poora app tour milta hai. Streak 7/14/21 par <b>celebration</b> bhi hai!"],
 ];
 let tourI = 0;
 function tourCard() {
   if (localStorage.getItem("ss-tour")) return "";
   const t = TOUR[tourI];
   return '<div class="tour" role="dialog" aria-label="App tour"><b>' + t[0] + "</b> " + (tourI + 1) + "/" + TOUR.length + "<p style='margin:6px 0 0'><small>" + t[1] + "</small></p>" +
-    '<div class="row">' + (tourI ? btn("tour:prev", "‹ Peeche", "") : "") + (tourI < TOUR.length - 1 ? btn("tour:next", "Aage ›", "arrow-right", "primary") : btn("tour:done", "Shuru karte hain 🚀", "sparkles", "primary")) + btn("tour:skip", "Skip", "", "flat") + "</div></div>";
+    '<div class="row">' + (tourI ? btn("tour:prev", icon("arrow-left") + " Peeche", "") : "") + (tourI < TOUR.length - 1 ? btn("tour:next", "Aage", "arrow-right", "primary") : btn("tour:done", "Shuru karte hain", "spark", "primary")) + btn("tour:skip", "Skip", "", "flat") + "</div></div>";
 }
 function milestoneOverlay(st) {
   ssCheer("cheer");
   const el = document.createElement("div");
   el.className = "lvlup";
-  el.innerHTML = "<div><small>STREAK MILESTONE</small><b>🔥 " + st + " DIN</b><small>tu rukne wala nahi hai</small></div>";
+  el.innerHTML = "<div><small>STREAK MILESTONE</small><b>" + icon("flame") + " " + st + " DIN</b><small>tu rukne wala nahi hai</small></div>";
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2000);
 }
@@ -8076,7 +8211,7 @@ function lvlOverlay(lv) {
   ssCheer("cheer");
   const el = document.createElement("div");
   el.className = "lvlup";
-  el.innerHTML = "<div><small>LEVEL UP</small><b>Lv " + lv + "</b><small>🏆 mehnat rang laayi</small></div>";
+  el.innerHTML = "<div><small>LEVEL UP</small><b>Lv " + lv + "</b><small>" + icon("trophy") + " mehnat rang laayi</small></div>";
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1900);
 }
@@ -8103,7 +8238,7 @@ function climbBanner() {
 }
 function deckCard() {
   const affirm = affirmCard(), rot = rotCard();
-  const tabs = [["well", "💧 Wellness"], ["plan", "📅 Plan"], ["badges", "🏆 Badges"], ["pep", "🦸 Pep"]].filter(([k]) => {
+  const tabs = [["well", icon("drp") + " Wellness"], ["plan", icon("calendar-days") + " Plan"], ["badges", icon("trophy") + " Badges"], ["pep", icon("hero") + " Pep"]].filter(([k]) => {
     if (k === "pep") return affirm || rot;
     return true;
   });
@@ -8115,9 +8250,9 @@ function deckCard() {
 }
 function wellCard() {
   const w0 = db.well.days[today()] || { w: 0, s: 0, m: 0 };
-  const moods = ["😞", "😐", "🙂", "😄", "🤩"];
+  const moods = [icon("m1"), icon("m2"), icon("m3"), icon("m4"), icon("m5")];
   const dots = [6, 5, 4, 3, 2, 1, 0].map((i) => { const d0 = addDays(today(), -i), wx = db.well.days[d0]; const on = wx && (wx.w >= 6 || wx.s >= 6 || wx.m >= 3); return '<i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;background:' + (on ? "var(--accent,#7c3aed)" : "rgba(128,128,160,.25)") + '" title="' + d0.slice(5) + '"></i>'; }).join("");
-  return '<div class="card"><span class="tag">Wellness today</span><div style="margin-bottom:6px">' + dots + " <small>7-din wellness</small></div>" + '<div class="row"><b class="tnum">💧 ' + w0.w + '/8</b>' + btn("wel:w+", "+", "", "") + btn("wel:w-", "−", "", "flat") + '<span class="grow"></span><b class="tnum">😴 ' + w0.s + 'h</b>' + btn("wel:s+", "+", "", "") + btn("wel:s-", "−", "", "flat") + '</div><div class="row" style="margin-top:8px">' + moods.map((m, i) => btn("wel:m" + (i + 1), m, "", w0.m === i + 1 ? "chip on" : "chip")).join("") + '</div></div>';
+  return '<div class="card"><span class="tag">Wellness today</span><div style="margin-bottom:6px">' + dots + " <small>7-din wellness</small></div>" + '<div class="row"><b class="tnum">' + icon("drp") + ' ' + w0.w + '/8</b>' + btn("wel:w+", "+", "", "") + btn("wel:w-", "−", "", "flat") + '<span class="grow"></span><b class="tnum">' + icon("moon") + ' ' + w0.s + 'h</b>' + btn("wel:s+", "+", "", "") + btn("wel:s-", "−", "", "flat") + '</div><div class="row" style="margin-top:8px">' + moods.map((m, i) => btn("wel:m" + (i + 1), m, "", w0.m === i + 1 ? "chip on" : "chip")).join("") + '</div></div>';
 }
 function affirmCard() {
   let best = null, bs = 0;
@@ -8125,7 +8260,7 @@ function affirmCard() {
   if (!best) return "";
   const hrs = db.sessions.filter((s2) => s2.day === best).reduce((a, s2) => a + s2.ms, 0) / 3600000;
   const tk = db.events.filter((e) => date(new Date(e.at)) === best).length;
-  return '<div class="card"><span class="tag">Aaj ka superhero</span><p>🦸 Tera best din tha <b class="tnum">' + best + '</b>: ' + hrs.toFixed(1) + 'h focus + ' + tk + ' tasks. Wo warrior aaj bhi tere andar hai.</p></div>';
+  return '<div class="card"><span class="tag">Aaj ka superhero</span><p>' + icon("hero") + ' Tera best din tha <b class="tnum">' + best + '</b>: ' + hrs.toFixed(1) + 'h focus + ' + tk + ' tasks. Wo warrior aaj bhi tere andar hai.</p></div>';
 }
 function rotCard() {
   const days = [0, 1, 2].map((i) => addDays(today(), -i));
@@ -8143,7 +8278,7 @@ const RBSE = {
   Maths: { hy: "Nov 27 · 2nd shift 1:15–4:30", top: "Algebra (13), Stats & Probability (13), Trig (10)", units: [["Sets & Functions", 11], ["Algebra", 13], ["Trigonometry", 10], ["Coordinate Geometry", 10], ["Vectors & 3D", 7], ["Calculus (Limits)", 6], ["Statistics & Probability", 13]] },
 };
 function refStack() {
-  return '<details class="ref"><summary>📐 RBSE blueprint · formula sheet · readiness</summary>' + rbseCard() + formulaCard() + pcbCard() + "</details>";
+  return '<details class="ref"><summary>' + icon("rule") + ' RBSE blueprint · formula sheet · readiness</summary>' + rbseCard() + formulaCard() + pcbCard() + "</details>";
 }
 function rbseCard() {
   const sub = rbseSub || "Physics", b = RBSE[sub];
@@ -8168,7 +8303,7 @@ try { hi = localStorage.getItem("ss-lang") === "hi"; } catch (e) { }
           if (dayScore(pd) < 0.5) return;
           if (db.frz.used >= 3) return;
           save((d) => { d.frz.days.push(yd); d.frz.used++; });
-          toast("❄ Streak freeze auto-use hua (" + yd.slice(5) + ") — streak safe");
+          toast("[[ic:shield]] Streak freeze auto-use hua (" + yd.slice(5) + ") — streak safe");
         } catch (e) { }
       }, 1500);
 routeHash();
