@@ -5378,7 +5378,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("My Day", "See timeline", "calendar-days") +
           btn("plan", "Auto Plan", "sparkles") +
-          '</div></div>' + ssGaugeRow() + wellCard() + sunCard() + affirmCard() + rotCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
+          '</div></div>' + ssGaugeRow() + wellCard() + sunCard() + badgeCard() + affirmCard() + rotCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
           '</small><b class="stat">' +
           n +
@@ -6553,6 +6553,31 @@ function frzCard() {
     "<p>Kal ya usse pehle padhai miss hui? " + cost + " XP de kar us din ko freeze karo — streak nahi tootegi.</p>" +
     '<div class="row">' + btn("frz:" + miss, "Freeze " + miss.slice(5) + " · " + cost + " XP", can ? "shield" : "lock", can ? "primary" : "flat") + "</div></div>";
 }
+function badges() {
+  const s6 = stats(), pr = db.practice;
+  const acc = pr.quiz.length ? pr.quiz.reduce((a, q) => a + q.score, 0) / pr.quiz.reduce((a, q) => a + q.total, 0) : 0;
+  const mock = pr.quiz.filter((q) => q.ch === "PCB Mock");
+  const hrs = db.sessions.reduce((a, x) => a + x.ms, 0) / 3600000;
+  const B = [
+    ["🔥", "Streak 3", (s6.runs[8] ? s6.runs[8].current : 0) >= 3],
+    ["⚡", "Streak 7", (s6.runs[8] ? s6.runs[8].current : 0) >= 7],
+    ["🏅", "Level 5", s6.level >= 5],
+    ["📚", "Quiz 10", pr.quiz.length >= 10],
+    ["🎯", "Accuracy 80%", pr.quiz.length >= 5 && acc >= 0.8],
+    ["🧪", "First mock", mock.length >= 1],
+    ["💪", "Mock 75%+", mock.some((q) => q.score / q.total >= 0.75)],
+    ["⏱", "10h focus", hrs >= 10],
+    ["🃏", "Cards 20", pr.cards.length >= 20],
+    ["💧", "Wellness 3 din", Object.values(db.well.days).filter((x) => x.w >= 6).length >= 3],
+  ];
+  return B;
+}
+function badgeCard() {
+  const B = badges(), got = B.filter((b) => b[2]).length;
+  return '<div class="card"><span class="tag">Badge wall 🏆 ' + got + "/" + B.length + '</span><div class="row">' +
+    B.map((b) => '<span class="chip" style="cursor:default;' + (b[2] ? "" : "opacity:.35") + '" title="' + b[1] + '">' + b[0] + " " + b[1] + "</span>").join("") +
+    "</div></div>";
+}
 function sunCard() {
   const wd = weekDays(), s6 = stats();
   const fh = wd.map((d0) => db.sessions.filter((x) => x.day === d0).reduce((a, x) => a + x.ms, 0) / 3600000);
@@ -6597,6 +6622,7 @@ function analyticsView() {
     '<div class="card"><h3>Subject-wise focus (hrs)</h3>' + (Object.keys(subj).length ? Object.entries(subj).sort((a, b) => b[1] - a[1]).map(([k, v]) => "<p>" + esc(k) + " · " + v.toFixed(1) + "h</p>" + meter(v * 60, Math.max(...Object.values(subj)) * 60)).join("") : "<p>Is week koi focus session nahi.</p>") + "</div>" +
     '<div class="card"><h3>Consistency heatmap</h3>' + heatHTML() + "</div>" +
     '<div class="card"><h3>Readiness predictor</h3>' + gaugeHTML(pr.p, "PREDICTED READINESS", "syllabus " + Math.round(pr.syl * 100) + "% · revision " + Math.round(pr.rv * 100) + "% · streak factor " + Math.round(pr.cons * 100) + "%") + "<p><b>Focus karo:</b> " + pr.weak.map((w) => esc(w[0]) + " (" + w[1] + " pending)").join(", ") + "</p></div>" +
+    badgeCard() +
     frzCard() +
     parentCard() +
     '<div class="card"><h3>Weekly reflection</h3><textarea id="refl" rows="3" style="width:100%" placeholder="Is week kya seekha? Kya atka?">' + esc(refl) + '</textarea><div class="row">' + btn("rfsave", "Save reflection", "pencil") + "</div></div>";
