@@ -6573,6 +6573,19 @@ function formulaCard() {
     f.map((r) => "<p><b>" + r[0] + ":</b> <span class='tnum'>" + esc(r[1]) + "</span></p>").join("") +
     "<p><small>HY se pehle roz 10 min yeh sheet padho — direct formula-based sawal pakde jaate hain.</small></p></div>";
 }
+function pcbCard() {
+  const S = [["Physics", (c) => c.indexOf("Chem:") && c.indexOf("Bio:")], ["Chemistry", (c) => c.indexOf("Chem:") === 0], ["Bio", (c) => c.indexOf("Bio:") === 0]];
+  const rows = S.map(([nm, f]) => {
+    const pool = BANK.filter((b) => f(b[0]));
+    const seen = new Set();
+    let right = 0, tot = 0;
+    db.practice.quiz.forEach((r) => { if (r.ch === "Mixed" || r.ch === "PCB Mock" || r.ch === "Galti Drill") return; if (f(r.ch)) { tot += r.total; right += r.score; } });
+    const cov = Math.round(100 * db.practice.quiz.filter((r) => f(r.ch)).length / 5);
+    const acc = tot ? Math.round(100 * right / tot) : null;
+    return '<p><b>' + nm + '</b> · ' + pool.length + ' Q bank · ' + tot + ' attempted' + (acc == null ? "" : " · accuracy <b class='tnum'>" + acc + "%</b>") + "</p>" + meter(Math.min(tot, 40), 40);
+  });
+  return '<div class="card"><span class="tag">PCB readiness 🧬</span><h3>Subject-wise practice meter</h3>' + rows.join("") + "<p><small>Target: HY tak har subject 40+ attempted Qs, accuracy 75%+. Kamzor subject ka set roz ek maaro.</small></p></div>";
+}
 function badges() {
   const s6 = stats(), pr = db.practice;
   const acc = pr.quiz.length ? pr.quiz.reduce((a, q) => a + q.score, 0) / pr.quiz.reduce((a, q) => a + q.total, 0) : 0;
@@ -6691,6 +6704,7 @@ function practiceView() {
     '<div class="row">' + tabs.map((t) => btn("pt:" + t, t + (t === "Cards" && dueN ? " ·" + dueN : ""), "", ptab === t ? "chip on" : "chip")).join("") + "</div>" +
     rbseCard() +
     formulaCard() +
+    pcbCard() +
     (ptab === "Quiz" ? quizBody() : ptab === "Cards" ? cardsBody() : ptab === "Doubts" ? doubtsBody() : attBody());
 }
 function ritualCard() {
