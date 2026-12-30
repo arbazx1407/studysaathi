@@ -88,3 +88,10 @@ All live at https://arbazx1407.github.io/studysaathi/ (single index.html, SW cac
 
 **Current live state (v25):** BANK 207 MCQs (Phy 84 / Chem 44 / Bio 53 / Maths 26), FCARDS 87, schema 6, SW cache ss-v25-1, 30 E2E tests green (tests/smoke-v25.js).
 - **v26** (md5 612fe603, LIVE): **UI management overhaul** — Home: 5 coach cards ka dher → ek deck with tabs (💧 Wellness / 📅 Plan / 🏆 Badges / 🦸 Pep); Practice: RBSE blueprint + formula sheet + PCB readiness ek collapsible `<details class="ref">` me; Analytics: subject-focus+heatmap aur badges+freeze+parent grouped collapsibles. 30/30 tests.
+- **v27 PREMIUM UI** (md5 d5ab0fb4, LIVE) — user ke Pinterest refs se design language:
+  - **Floating bottom nav** (mobile <900px): pill bar, active tab = accent-filled rounded button (ref: mobile navigation bar pin)
+  - **Week strip**: Mon–Sun date chips, today = accent tint, past = dim; tap → us din ka My Day (ref: pastel planner)
+  - **CLIMB banner**: skewed gradient banner with 42px week-score % + hatched overlay (ref: anime CLIMB banners)
+  - **Focus waveform**: 28 animated bars jo timer chalne par pulse karte hain (ref: waveform silhouettes)
+  - **Neon stat numbers**: gradient-clipped 32px bold figures (ref: habit-tracker dark widgets)
+  - Card radius 20px unified; 31/31 E2E tests.
