@@ -82,3 +82,8 @@ All live at https://arbazx1407.github.io/studysaathi/ (single index.html, SW cac
 - **v20** (md5 99fc2726, LIVE): +22 Chem/Bio flashcards → **FCARDS 75** (Physics 29 / Chem 24 / Bio 22).
 - **v21** (md5 066d2e74, LIVE): PCB readiness card on Practice — Physics/Chemistry/Bio ke bank size, attempted Qs, accuracy meters.
 - **v22** (md5 d247f218, LIVE): heatmap par ❄ frozen-day marker (blue outline), missed-day par auto streak-freeze (single gap only, cap 3 uses), wellness card me 7-din dots.
+- **v23** (md5 d479ca79, LIVE): +26 **Maths** MCQs (Sets, Trigonometry, Complex Numbers, Sequences, Limits, Straight Lines) → **BANK 207** (Physics 84 / Chem 44 / Bio 53 / Maths 26). Quiz chips me Maths chapters auto-add (CHS BANK se derive hota hai).
+- **v24** (md5 7683ac4d, LIVE): Maths blueprint tab (units: Sets 11, Algebra 13, Trig 10, Coordinate 10, Vectors 7, Calculus 6, Stats 13) + Maths formula sheet.
+- **v25** (md5 11cde770, LIVE): +12 Maths flashcards → **FCARDS 87** (Physics 29 / Chem 24 / Bio 22 / Maths 12).
+
+**Current live state (v25):** BANK 207 MCQs (Phy 84 / Chem 44 / Bio 53 / Maths 26), FCARDS 87, schema 6, SW cache ss-v25-1, 30 E2E tests green (tests/smoke-v25.js).
