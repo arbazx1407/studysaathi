@@ -87,3 +87,4 @@ All live at https://arbazx1407.github.io/studysaathi/ (single index.html, SW cac
 - **v25** (md5 11cde770, LIVE): +12 Maths flashcards → **FCARDS 87** (Physics 29 / Chem 24 / Bio 22 / Maths 12).
 
 **Current live state (v25):** BANK 207 MCQs (Phy 84 / Chem 44 / Bio 53 / Maths 26), FCARDS 87, schema 6, SW cache ss-v25-1, 30 E2E tests green (tests/smoke-v25.js).
+- **v26** (md5 612fe603, LIVE): **UI management overhaul** — Home: 5 coach cards ka dher → ek deck with tabs (💧 Wellness / 📅 Plan / 🏆 Badges / 🦸 Pep); Practice: RBSE blueprint + formula sheet + PCB readiness ek collapsible `<details class="ref">` me; Analytics: subject-focus+heatmap aur badges+freeze+parent grouped collapsibles. 30/30 tests.
