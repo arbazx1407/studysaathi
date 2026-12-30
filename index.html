@@ -2180,6 +2180,13 @@ nav button.active::after{content:"";position:absolute;left:20%;right:20%;bottom:
 @keyframes pillin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.stage img,#cf i,main,nav button.active::after{animation:none!important}}
 .hm i.fz{outline:2px solid #38bdf8;outline-offset:-2px;border-radius:3px}
+details.ref{background:var(--card,#171a26);border:1px solid rgba(128,128,160,.18);border-radius:16px;padding:12px 14px;margin:10px 0}
+details.ref>summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none}
+details.ref>summary::-webkit-details-marker{display:none}
+details.ref[open]>summary{margin-bottom:6px}
+details.ref .card{margin-top:10px}
+.deck>.card{margin-top:10px}
+.deck .row{gap:6px;flex-wrap:wrap}
 @media print{nav,button,#toast,.no-print{display:none!important}main{animation:none}.card{box-shadow:none;break-inside:avoid}
 body.printing-parent nav,body.printing-parent button,body.printing-parent .spread{display:none!important}body.printing-parent .card:not(#parentsum){display:none!important}body.printing-parent #parentsum{display:block!important;break-inside:avoid;border:1px solid #ccc;padding:16px}}
 @media(max-width:560px){.bento{grid-template-columns:1fr 1fr}.gwrap{width:180px;height:180px}.gdisc{width:100px;height:100px}.gdisc b{font-size:23px}}
@@ -5379,7 +5386,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("My Day", "See timeline", "calendar-days") +
           btn("plan", "Auto Plan", "sparkles") +
-          '</div></div>' + ssGaugeRow() + wellCard() + sunCard() + badgeCard() + affirmCard() + rotCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
+          '</div></div>' + ssGaugeRow() + deckCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
           '</small><b class="stat">' +
           n +
@@ -6224,6 +6231,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             toast(add.length + " HY exams add hue — countdown chalu 🎯");
             render(true); return;
           }
+          case "deck": { homeDeck = k; render(true); return; }
           case "lang": { hi = k === "1"; try { localStorage.setItem("ss-lang", hi ? "hi" : "en"); } catch (e) { } render(true); return; }
           case "rbse": { rbseSub = k; render(true); return; }
           case "prnt": window.print && window.print(); return;
@@ -6471,7 +6479,7 @@ const FCARDS = [["Units & Measurement", "v = u + at", "Uniform acceleration velo
 const DIAL = { g: ["Bas abhi ke session pe focus karo — baaki main sambhal loonga.", "Pehle concept, phir DPP — rotation follow karo.", "50 minute do, phone door rakho; break me main bhi rest karta hoon.", "Jo chapter daraaye, wahi pehle khatam karo.", "Revision bina padhai adhoori hai — box 3 din me wapas aana.", "Galat answer notebook me likho — wahi kal ka sawal hai.", "Thak gaye? 10 minute ka break lo, guilt free.", "Chhota session bhi session hai — streak todo mat.", "Active recall: book band karke likh jo yaad hai — wahi asli padhai hai.", "Interleaving: subjects mix kar, dimaag zyada pakadta hai.", "Neend me memory pakki hoti hai — 7 ghante kam nahi.", "Feynman trick: jo seekha wo kal kisi ko samjha ke dekho."], s: ["Report: aaj ke tasks pending hain. Main ginti rakhta hoon.", "Streak zinda hai. Meri tarah haddi ban ke mat giro.", "Backup lena bhoole? Data gaya to main bhi nahi bachaunga.", "Week ka hisaab Analytics me taiyaar hai. Khol ke dekho.", "Attendance 75% se neeche gayi to RBSE khud batayega.", "Doubts khule hain Practice me. Sone se pehle solve karo.", "Auto Plan free slots dhoondh chuka hai. Bas approve karo.", "Main skeleton hoon, isliye time ka value samajhta hoon."] };
 const SRS = [1, 3, 7, 16, 35];
 const CHS = [...new Set(BANK.map((b) => b[0]))];
-let ptab = "Quiz", qz = null, qzFlip = false, curCard = null, cfLast = 0, rbseSub = "Physics";
+let ptab = "Quiz", qz = null, qzFlip = false, curCard = null, cfLast = 0, rbseSub = "Physics", homeDeck = "well";
       let hi = false;
       const HI = {"Home": "होम", "My Day": "मेरा दिन", "Focus": "फोकस", "Studies": "पढ़ाई", "Habits": "आदतें", "Exams": "परीक्षा", "Goals": "लक्ष्य", "Rewards": "इनाम", "Analytics": "रिपोर्ट", "Practice": "अभ्यास", "Settings": "सेटिंग", "More": "और"};
       const L = (s0) => (hi && HI[s0]) || s0;
@@ -6655,12 +6663,11 @@ function analyticsView() {
       ["Consistency", wd.map((d) => dayScore(d)), Math.round(consP * 100) + "%", "🔥"],
       ["XP (official)", tdone.map((v, i) => v * 10), xpWeek, "🏆"],
     ]) +
+    '<details class="ref"><summary>📊 Subject focus + heatmap</summary>' +
     '<div class="card"><h3>Subject-wise focus (hrs)</h3>' + (Object.keys(subj).length ? Object.entries(subj).sort((a, b) => b[1] - a[1]).map(([k, v]) => "<p>" + esc(k) + " · " + v.toFixed(1) + "h</p>" + meter(v * 60, Math.max(...Object.values(subj)) * 60)).join("") : "<p>Is week koi focus session nahi.</p>") + "</div>" +
-    '<div class="card"><h3>Consistency heatmap</h3>' + heatHTML() + "</div>" +
+    '<div class="card"><h3>Consistency heatmap</h3>' + heatHTML() + "</div></details>" +
     '<div class="card"><h3>Readiness predictor</h3>' + gaugeHTML(pr.p, "PREDICTED READINESS", "syllabus " + Math.round(pr.syl * 100) + "% · revision " + Math.round(pr.rv * 100) + "% · streak factor " + Math.round(pr.cons * 100) + "%") + "<p><b>Focus karo:</b> " + pr.weak.map((w) => esc(w[0]) + " (" + w[1] + " pending)").join(", ") + "</p></div>" +
-    badgeCard() +
-    frzCard() +
-    parentCard() +
+    '<details class="ref"><summary>🧰 Badges · streak shield · parent report</summary>' + badgeCard() + frzCard() + parentCard() + "</details>" +
     '<div class="card"><h3>Weekly reflection</h3><textarea id="refl" rows="3" style="width:100%" placeholder="Is week kya seekha? Kya atka?">' + esc(refl) + '</textarea><div class="row">' + btn("rfsave", "Save reflection", "pencil") + "</div></div>";
 }
 function quizBody() {
@@ -6705,9 +6712,7 @@ function practiceView() {
   const dueN = db.practice.cards.filter((c) => c.due <= today()).length;
   return '<div class="spread"><h1>Practice</h1>' + btn("pt:" + (ptab === "Quiz" ? "Cards" : "Quiz"), ptab === "Quiz" ? "Cards" + (dueN ? " (" + dueN + ")" : "") : "Quiz", "graduation-cap") + "</div>" +
     '<div class="row">' + tabs.map((t) => btn("pt:" + t, t + (t === "Cards" && dueN ? " ·" + dueN : ""), "", ptab === t ? "chip on" : "chip")).join("") + "</div>" +
-    rbseCard() +
-    formulaCard() +
-    pcbCard() +
+    refStack() +
     (ptab === "Quiz" ? quizBody() : ptab === "Cards" ? cardsBody() : ptab === "Doubts" ? doubtsBody() : attBody());
 }
 function ritualCard() {
@@ -6778,6 +6783,18 @@ function shareCard() {
   const a = document.createElement("a"); a.download = "studysaathi-week.png"; a.href = cv.toDataURL("image/png"); a.click();
   toast("Share card download ho gayi");
 }
+function deckCard() {
+  const affirm = affirmCard(), rot = rotCard();
+  const tabs = [["well", "💧 Wellness"], ["plan", "📅 Plan"], ["badges", "🏆 Badges"], ["pep", "🦸 Pep"]].filter(([k]) => {
+    if (k === "pep") return affirm || rot;
+    return true;
+  });
+  if (!tabs.some((t) => t[0] === homeDeck)) homeDeck = "well";
+  const body = homeDeck === "well" ? wellCard() : homeDeck === "plan" ? sunCard() : homeDeck === "badges" ? badgeCard() : (affirm || "") + (rot || "");
+  return '<div class="deck">' +
+    '<div class="row" role="tablist">' + tabs.map(([k, l]) => btn("deck:" + k, l, "", homeDeck === k ? "chip on" : "chip")).join("") + "</div>" +
+    body + "</div>";
+}
 function wellCard() {
   const w0 = db.well.days[today()] || { w: 0, s: 0, m: 0 };
   const moods = ["😞", "😐", "🙂", "😄", "🤩"];
@@ -6807,6 +6824,9 @@ const RBSE = {
   Biology: { hy: "Nov 27, 9:30–12:45", top: "Cell (15), Plant Physio (18), Human Physio (18)", units: [["Diversity in Living World", 7], ["Structural Organisation", 12], ["Cell: Structure & Function", 15], ["Plant Physiology", 18], ["Human Physiology", 18]] },
   Maths: { hy: "Nov 27 · 2nd shift 1:15–4:30", top: "Algebra (13), Stats & Probability (13), Trig (10)", units: [["Sets & Functions", 11], ["Algebra", 13], ["Trigonometry", 10], ["Coordinate Geometry", 10], ["Vectors & 3D", 7], ["Calculus (Limits)", 6], ["Statistics & Probability", 13]] },
 };
+function refStack() {
+  return '<details class="ref"><summary>📐 RBSE blueprint · formula sheet · readiness</summary>' + rbseCard() + formulaCard() + pcbCard() + "</details>";
+}
 function rbseCard() {
   const sub = rbseSub || "Physics", b = RBSE[sub];
   return '<div class="card"><span class="tag">RBSE blueprint · Class 11 ' + sub + '</span>' +
