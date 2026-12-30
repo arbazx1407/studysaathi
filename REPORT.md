@@ -1,0 +1,84 @@
+# StudySaathi — Unattended Wave Report (v3 → v4)
+Date: 2026-12-30 · Agent-run milestones while ChatGPT was rate-limited & Arbaz at school.
+
+## Live URLs
+- App: https://arbazx1407.github.io/studysaathi/ (v4, PWA-installable, offline-capable)
+- UI Kit v2 (visual contract): https://arbazx1407.github.io/studysaathi/uikit/
+- Feature backlog: https://arbazx1407.github.io/studysaathi/BACKLOG.md
+- Companions: /assets/guru-tutor.png (Guru · Tutor), /assets/skelly-manager.png (Skelly · Manager)
+- Physics PYQ notes app (linked in Studies): https://arbazx1407.github.io/azz1427/
+- Local session preview: port 8080 panel ("StudySaathi app")
+
+## Waves completed this session
+### Wave A — M4.5 UI Excellence (kit alignment)
+- Segmented radial gauge (52 ticks, glow, center disc): Home READINESS card, Analytics WEEK SCORE, Exams predictor gauge
+- Pixel heatmap (7×18, 5 accent steps, tinted card): Analytics consistency
+- Bento stat cards (sparkline + icon tile): Analytics KPI row
+- Page-transition fade, nav active-pill slide, level-up confetti (18 particles, reduced-motion safe)
+- Companions integrated: Skelly greets on Home with rotating Hinglish manager lines; Guru coaches in Focus room; dialogue arrays 8+8, no immediate repeat
+- Motion/depth/type tokens per kit; typography already embedded (v3 pull-forward)
+
+### Wave B — M5 Analytics + Backlog MUST F1–F8
+- F1 Paper Practice: 56-question RBSE Class 11 PYQ-style bank (7 chapters, Hinglish, answers + explanations) embedded offline; Mixed/chapter sets, 8Q rounds, result gauge, attempt history
+- F2 Flashcards: 29 formula seeds, SRS boxes 1/3/7/16/35 days, due badge, flip + Again/Good/Easy grading
+- F3 Share card: 1080×1080 canvas PNG (week focus bars, tasks, streak, quote) download/share
+- F4 Attendance: week grid, school P/A/L + PW toggle per day
+- F5 Doubt log: add/solve/reopen/delete per doubt
+- F6 Focus sounds: WebAudio-generated brown noise + rain (zero files, offline), chips in Focus room
+- F7 Readiness predictor: 40% syllabus + 30% revision + 30% streak factor gauge + top-3 weak subjects
+- F8 Exam-day ritual: D-1 checklist per next exam (6 items, persisted)
+- Analytics page: week score gauge, bento KPIs, subject-wise focus bars, heatmap, weekly reflection (saved per ISO week)
+- Schema 3→4 migration (practice/att/ritual/refl/sounds/say keys), backup checksum flow untouched
+
+### Wave C — M6 PWA Release shell
+- manifest.webmanifest (standalone, shortcuts, maskable icon, hi-Latn lang)
+- sw.js: precache shell+companions+icons; navigate = network-first w/ offline fallback; assets = cache-first + background revalidate; old-cache cleanup; controllerchange auto-reload
+- Icons 192/512/maskable generated (violet gradient + ◈ diamond)
+- SW registration guarded to HTTPS; update lifecycle toast via reload
+
+## Testing (jsdom E2E, tests/smoke-v4.js — 11/11 PASS, 0 runtime errors)
+onboarding hero+5 steps · home Skelly+gauge(52 ticks) · nav Analytics/Practice · analytics (gauge/bento/heatmap/predictor) · quiz full 8Q round + attempt record · flashcards add/flip/grade · doubts add/solve · attendance toggle · focus Guru + sound chips guard · exams no-crash · persistence schema4 + quiz record
+Run again anytime: cd /tmp/tst && node ss.js (jsdom stubs: crypto/isSecureContext/structuredClone-realm/matchMedia/dialog)
+
+## Bugs found & fixed in ChatGPT's v3 during integration
+1. Nav dispatcher had explicit page list — Analytics/Practice cases added
+2. (verified OK) restore gate accepts schema [1,2,3] + migrate to 4 — exports now write v4; NOTE: old v1-3 backups still restore fine, v4 backups need this build+ (acceptable, documented)
+
+## Remaining / next wave (v2 backlog SHOULD+DELIGHT)
+- Sunday auto-planner upgrade, sleep/water/mood counters, streak freeze token, print planner, Devanagari toggle, parent summary, PWA shortcuts wiring (#focus/#day hash routing), badge-wall share
+- Physical tablet QA by Arbaz (install prompt, offline cold start, drag touch, iPad Safari)
+- ChatGPT handoff: when credits reset, give it this report + BACKLOG.md; it can continue from v4 (schema 4)
+
+## Workspace housekeeping (done earlier this session)
+147MB → 71MB: removed Unselected files/, google_drive/ ref, duplicate physics zips, graded cache, consumed screenshots, .idsig sidecars, old renderer. Kept: photos, keystore+backup, OCR/notes source, apk-src, StudySaathi versions.
+
+---
+
+## Addendum — v5 → v10 waves (2026-12-30, self-built + tested + deployed)
+
+All live at https://arbazx1407.github.io/studysaathi/ (single index.html, SW cache bumped each version).
+
+- **v5** (md5 a439ea55): wellness counters (water/sleep/mood), affirmation card, 3-day rotation coach, My Day print planner + print CSS, RBSE Physics blueprint card, copy weekly summary, hash routing (#focus/#day/...), schema 5.
+- **v6** (md5 4ff7e45e): **Chemistry + Biology question banks** — 24 Chem (Mole/Atomic/Periodicity/Bonding) + 25 Bio (Living World/Cell/Plant Kingdom/Morphology) MCQs in Hinglish → BANK 105; routeHash() now also runs at boot (PWA shortcut cold start).
+- **v7** (md5 4061fda3): **Streak Freeze token** (Analytics → 🛡 card; costs 25+15×used XP; frozen gap days don't break streaks in stats()) + **Sunday auto-planner** (sunCard on Home, "Plan ko tasks banao" creates 4 valid tasks via choices()+free()). **Schema 6** (`frz:{days:[],used:0}`), migration 5→6, restore gate [1..6].
+- **v8** (md5 476570235): 24 new Chem/Bio **flashcards** → FCARDS 53; **Parent weekly report** card on Analytics with print-only CSS (`body.printing-parent`).
+- **v9** (md5 142ee16b): **RBSE blueprint tabs Physics/Chemistry/Biology** with official BSER 2026-27 unit marks + HY dates (Phy Dec 5 9:30–12:45; Chem Nov 28 2:00–5:15 revised; Bio Nov 27 9:30–12:45).
+- **v10** (md5 4cb08d07, LIVE): **PCB Mock** — 24Q mixed Physics/Chem/Bio, timed; attempt seconds saved in quiz record (`s`), shown in Recent attempts.
+
+**Tests:** `tests/smoke-v10.js` (jsdom E2E) — 24/24 PASS, 0 runtime errors. Covers onboarding, nav, quiz, mock timer, flashcards, doubts, attendance, focus, exams, wellness, print, RBSE tabs, csum/psave, freeze, sunday planner, hash routing, schema-6 persistence.
+
+**Research sources:** BSER Class 11 syllabus 2026-27 unit marks (jagranjosh/careers360/matrixhighschool); HY timetable Nov 25–Dec 12, two shifts.
+
+**Patcher discipline (lesson):** every patch script must guard `count==1` per replace (see /tmp/patch5.py pattern) — patch4.py silent no-ops caused the v4→v5 rework.
+- **v11** (md5 2a32e43a, LIVE): +26 Chemistry MCQs covering Thermodynamics, Equilibrium, Redox, Organic Basics, Hydrocarbons → **BANK 131** (Physics 56 / Chem 44 / Bio 31). PCB Mock pool now draws from all units.
+- **v12** (md5 bdda9070, LIVE): +22 Biology MCQs (Animal Kingdom, Biomolecules, Cell Division, Plant & Human Physiology) → **BANK 153** (Physics 56 / Chem 44 / Bio 53).
+- **v13** (md5 cf93c09a, LIVE): +28 Physics MCQs (Bulk Matter, Thermodynamics, Kinetic Theory, Oscillations & Waves) → **BANK 181**, ab Physics ke saare 10 RBSE units covered. Mock pool = full PCB.
+- **v14** (md5 ea66389c, LIVE): Exams page par "HY exams bharo (RBSE)" button — Bio Nov 27, Chem Nov 28, Physics Dec 5 auto-seed with dedupe (Exam records me time blank, duration 195 — validator rule).
+- **v15** (md5 7e62b896, LIVE): **Badge wall** — 10 derived badges (streaks, level, quiz count, accuracy, mock, focus hours, cards, wellness) on Home + Analytics.
+- **v16** (md5 0905ae8e, LIVE): **Formula sheets** for Physics/Chemistry/Biology on Practice, tab-linked with RBSE blueprint (rbseSub).
+- **v17** (md5 e8ebdc6e, LIVE): **Galati Drill** — har attempt ke wrong questions record hote hain (`w` array), Practice par "Retry galat sawal" card (last 15 attempts se match, max 12Q set).
+- **v18** (md5 7ddff0a1, LIVE): **Devanagari toggle** — Settings → भाषा/Language; hi mode me nav buttons Hindi (होम/मेरा दिन/फोकस/पढ़ाई/आदतें/परीक्षा/लक्ष्य/इनाम/रिपोर्ट/अभ्यास/सेटिंग), localStorage `ss-lang` persisted.
+- **v19** (md5 26e66587, LIVE): share card canvas par earned badges row (emojis + x/10).
+- **v20** (md5 99fc2726, LIVE): +22 Chem/Bio flashcards → **FCARDS 75** (Physics 29 / Chem 24 / Bio 22).
+- **v21** (md5 066d2e74, LIVE): PCB readiness card on Practice — Physics/Chemistry/Bio ke bank size, attempted Qs, accuracy meters.
+- **v22** (md5 d247f218, LIVE): heatmap par ❄ frozen-day marker (blue outline), missed-day par auto streak-freeze (single gap only, cap 3 uses), wellness card me 7-din dots.
