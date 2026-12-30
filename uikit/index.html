@@ -104,6 +104,14 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .bcard svg.sp{position:absolute;right:12px;top:12px;width:66px;height:30px;stroke:var(--secondary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bcard svg.sp circle{fill:var(--accent);stroke:none}
 @media(max-width:560px){.bento{grid-template-columns:1fr 1fr}.gwrap{width:200px;height:200px}.gdisc{width:110px;height:110px}.gdisc b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stage{border-radius:16px;background:radial-gradient(circle at 50% 38%,#f4f6f8,#e2e6ea 78%);display:grid;place-items:center;padding:14px;position:relative;overflow:hidden}
+.stage img{width:min(100%,220px);height:auto;animation:float 3.5s var(--ease) infinite alternate;filter:drop-shadow(0 10px 14px #0003)}
+@keyframes float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+.bub{position:relative;background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid var(--border);border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+.bub::before{content:"";position:absolute;top:-7px;left:26px;width:12px;height:12px;background:inherit;border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}
+@media(max-width:560px){.comp{grid-template-columns:1fr}}
 </style>
 <body>
 <nav><div class="in">
@@ -192,7 +200,24 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 </div>
 <p><small>2-col grid (1-col < 380px), tint2 surface, radius 16; label 13px secondary top-left; corner sparkline 66×30 stroke secondary + accent end-dot; big tabular number + small unit; icon tile 36px radius 11 accent-22% bottom-right. Uses: Analytics KPI row, Home summary.</small></p></div>
 
-<p style="text-align:center"><small>Kit v2 — sections 09-11 Arbaz ke Pinterest references se. Ye visual contract hai: app code (M4.5+) in components, motion aur states ko exactly match kare. · StudySaathi · aaj ki mehnat, kal ki success.</small></p>
+<div class="card"><span class="tag">12 · Companions — Guru (Tutor) &amp; Skelly (Manager)</span>
+<div class="comp">
+<div><div class="stage"><img src="../assets/guru-tutor.png" alt="Guru - ice golem tutor"></div>
+<h3 style="margin:10px 0 2px">Guru ❄ · TUTOR</h3><small>Ice golem sage · coach voice</small>
+<div class="bub">Bas abhi ke session pe focus karo — baaki main sambhal loonga.</div></div>
+<div><div class="stage"><img src="../assets/skelly-manager.png" alt="Skelly - skeleton mage manager"></div>
+<h3 style="margin:10px 0 2px">Skelly 🦴 · APP MANAGER</h3><small>Skeleton mage · dry-funny report voice</small>
+<div class="bub">4 tasks pending, streak 7 din ki hai. Tod ke dikha do… agar himmat ho.</div></div>
+</div>
+<table style="margin-top:14px"><tr><th>Rule</th><th>Spec</th></tr>
+<tr><td>Stage</td><td>creature hamesha apne light radial stage tile par (dono themes me) — kabhi raw background par nahi; radius 16</td></tr>
+<tr><td>Sizes</td><td>hero 160–220px (Focus intro, Review, Sunday planner); inline 44–64px stage tile (Home header, empty states)</td></tr>
+<tr><td>Motion</td><td>idle float ±4px 3.5s alternate + shard sparkle opacity pulse; <code>prefers-reduced-motion</code> par dono band</td></tr>
+<tr><td>Bubble</td><td>tint-bg 12px radius, 13–15px Hinglish ONE-liner, tail creature ki taraf; dialogue arrays ≥6 lines per context, no immediate repeat</td></tr>
+<tr><td>Roles</td><td>Guru: Focus intro/outro, empty states, Auto Plan samjhana, Sunday planner · Skelly: Home greeting, weekly review narration, streak warnings, backup reminders</td></tr>
+<tr><td>Assets</td><td>same-origin only: <code>/studysaathi/assets/guru-tutor.png</code>, <code>/studysaathi/assets/skelly-manager.png</code>; M6 SW precache list me dono shamil</td></tr></table></div>
+
+<p style="text-align:center"><small>Kit v2 — sections 09-12 Arbaz ke Pinterest references se. Ye visual contract hai: app code (M4.5+) in components, motion aur states ko exactly match kare. · StudySaathi · aaj ki mehnat, kal ki success.</small></p>
 </div>
 <div id="toast"><span id="ring"></span><b>Task 17:00 par move hua</b><button class="flat" id="undobtn">Undo</button></div>
 <div id="cf"></div>
