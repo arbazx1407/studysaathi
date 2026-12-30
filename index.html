@@ -2912,6 +2912,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function exams() {
         return (
           '<div class="spread"><h1>Exams</h1>' +
+          btn("hyseed", "HY exams bharo (RBSE)", "calendar", "") +
           btn("new:Exam", "Add exam", "plus", "primary") +
           '</div><div class="card hero"><span class="tag">Next exam</span><h2>' +
           examLine() +
@@ -6197,6 +6198,21 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             window.print && window.print();
             document.body.classList.remove("printing-parent");
             return;
+          }
+          case "hyseed": {
+            const HY = [
+              ["Biology", "2026-11-27", "09:30"],
+              ["Chemistry", "2026-11-28", "14:00"],
+              ["Physics", "2026-12-05", "09:30"],
+            ];
+            const cs = courses();
+            const add = HY.filter((h) => cs.includes(h[0]) && !records("Exam").some((e) => e.subject === h[0] && e.day === h[1]));
+            if (!add.length) { toast("HY exams pehle se added hain"); return; }
+            save((d) => {
+              add.forEach((h) => d.academic.records.push({ id: crypto.randomUUID(), subject: h[0], kind: "Exam", title: "Half-Yearly " + h[0], day: h[1], time: "", duration: 195, marks: 0, checked: "" }));
+            });
+            toast(add.length + " HY exams add hue — countdown chalu 🎯");
+            render(true); return;
           }
           case "rbse": { rbseSub = k; render(true); return; }
           case "prnt": window.print && window.print(); return;
