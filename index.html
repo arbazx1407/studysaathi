@@ -6188,6 +6188,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             document.body.classList.remove("printing-parent");
             return;
           }
+          case "rbse": { rbseSub = k; render(true); return; }
           case "prnt": window.print && window.print(); return;
           case "csum": {
             const s7 = stats(), wd7 = weekDays();
@@ -6433,7 +6434,7 @@ const FCARDS = [["Units & Measurement", "v = u + at", "Uniform acceleration velo
 const DIAL = { g: ["Bas abhi ke session pe focus karo — baaki main sambhal loonga.", "Pehle concept, phir DPP — rotation follow karo.", "50 minute do, phone door rakho; break me main bhi rest karta hoon.", "Jo chapter daraaye, wahi pehle khatam karo.", "Revision bina padhai adhoori hai — box 3 din me wapas aana.", "Galat answer notebook me likho — wahi kal ka sawal hai.", "Thak gaye? 10 minute ka break lo, guilt free.", "Chhota session bhi session hai — streak todo mat.", "Active recall: book band karke likh jo yaad hai — wahi asli padhai hai.", "Interleaving: subjects mix kar, dimaag zyada pakadta hai.", "Neend me memory pakki hoti hai — 7 ghante kam nahi.", "Feynman trick: jo seekha wo kal kisi ko samjha ke dekho."], s: ["Report: aaj ke tasks pending hain. Main ginti rakhta hoon.", "Streak zinda hai. Meri tarah haddi ban ke mat giro.", "Backup lena bhoole? Data gaya to main bhi nahi bachaunga.", "Week ka hisaab Analytics me taiyaar hai. Khol ke dekho.", "Attendance 75% se neeche gayi to RBSE khud batayega.", "Doubts khule hain Practice me. Sone se pehle solve karo.", "Auto Plan free slots dhoondh chuka hai. Bas approve karo.", "Main skeleton hoon, isliye time ka value samajhta hoon."] };
 const SRS = [1, 3, 7, 16, 35];
 const CHS = [...new Set(BANK.map((b) => b[0]))];
-let ptab = "Quiz", qz = null, qzFlip = false, curCard = null, cfLast = 0;
+let ptab = "Quiz", qz = null, qzFlip = false, curCard = null, cfLast = 0, rbseSub = "Physics";
 const AC = { ctx: null, node: null, gain: null };
 function practice0() { return { quiz: [], cards: [], doubts: [], cseed: 0 }; }
 function dial(w) { const L = DIAL[w], i = db.say[w] % L.length; save((d) => { d.say[w]++; }); return L[i]; }
@@ -6704,9 +6705,18 @@ function rotCard() {
   if (!alt) return "";
   return '<div class="card"><span class="tag">Rotation coach</span><p>3 din lagatar <b>' + esc(same) + '</b> — interleaving ke liye kal <b>' + esc(alt) + '</b> mix kar.</p>' + btn("rotadd:" + alt, "Kal " + alt + " task add karo", "plus") + '</div>';
 }
+const RBSE = {
+  Physics: { hy: "Dec 5, 9:30–12:45", top: "Bulk Matter (13)", units: [["Measurement", 4], ["Kinematics", 10], ["Laws of Motion", 5], ["Work & Energy", 6], ["Rigid Body", 7], ["Gravitation", 6], ["Bulk Matter", 13], ["Thermodynamics", 4], ["Kinetic Theory", 4], ["Oscillations & Waves", 11]] },
+  Chemistry: { hy: "Nov 28, 2:00–5:15 PM (revised)", top: "Chemical Bonding + Organic Basics (10 each)", units: [["Basic Concepts", 6], ["Structure of Atom", 7], ["Periodicity", 7], ["Chemical Bonding", 10], ["Thermodynamics", 8], ["Equilibrium", 8], ["Redox", 6], ["Organic Basics", 10], ["Hydrocarbons", 8]] },
+  Biology: { hy: "Nov 27, 9:30–12:45", top: "Cell (15), Plant Physio (18), Human Physio (18)", units: [["Diversity in Living World", 7], ["Structural Organisation", 12], ["Cell: Structure & Function", 15], ["Plant Physiology", 18], ["Human Physiology", 18]] },
+};
 function rbseCard() {
-  const units = [["Measurement", 4], ["Kinematics", 10], ["Laws of Motion", 5], ["Work & Energy", 6], ["Rigid Body", 7], ["Gravitation", 6], ["Bulk Matter", 13], ["Thermodynamics", 4], ["Kinetic Theory", 4], ["Waves", 11]];
-  return '<div class="card"><span class="tag">RBSE blueprint · Class 11 Physics</span><p>Theory 70 + Practical 30 · 3h 15m · HY window Nov 25–Dec 12 · Physics HY: Dec 5, 9:30–12:45.</p><div class="row">' + units.map((u) => '<span class="chip" style="cursor:default">' + u[0] + " · " + u[1] + " marks</span>").join("") + '</div><p><small>Sabse zyada marks: Bulk Matter (13) → pehle uska backlog. Practical file = 30 marks, experiments revise karo. Blueprint source: RBSE syllabus 2026-27 coverage.</small></p></div>';
+  const sub = rbseSub || "Physics", b = RBSE[sub];
+  return '<div class="card"><span class="tag">RBSE blueprint · Class 11 ' + sub + '</span>' +
+    '<div class="row">' + Object.keys(RBSE).map((k) => btn("rbse:" + k, k, "", k === sub ? "chip on" : "chip")).join("") + "</div>" +
+    "<p>Theory 70 + Practical 30 · 3h 15m · HY window Nov 25–Dec 12 · " + sub + " HY: " + b.hy + ".</p>" +
+    '<div class="row">' + b.units.map((u) => '<span class="chip" style="cursor:default">' + u[0] + " · " + u[1] + "</span>").join("") + "</div>" +
+    "<p><small>Sabse zyada marks: " + b.top + " → pehle uska backlog. Practical file = 30 marks — experiments + viva revise karo. Source: BSER syllabus 2026-27 (Theory unit marks).</small></p></div>";
 }
 const HASHMAP = { "#focus": "Focus", "#day": "My Day", "#practice": "Practice", "#analytics": "Analytics", "#habits": "Habits", "#exams": "Exams" };
 function routeHash() { const m = HASHMAP[location.hash]; if (m && db.ready && !locked) { page = m; render(true); } }
