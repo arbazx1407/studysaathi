@@ -2181,6 +2181,24 @@ nav button.active::after{content:"";position:absolute;left:20%;right:20%;bottom:
 @media(prefers-reduced-motion:reduce){.stage img,#cf i,main,nav button.active::after{animation:none!important}}
 .hm i.fz{outline:2px solid #38bdf8;outline-offset:-2px;border-radius:3px}
 
+/* ===== v28 GRAPHICS + CUSTOMISATION ===== */
+:root[data-style="glass"] .card,:root[data-style="glass"] .bnav,:root[data-style="glass"] details.ref{background:color-mix(in srgb,var(--card,#1c2030) 62%,transparent);backdrop-filter:blur(14px);border-color:color-mix(in srgb,var(--text,#fff) 12%,transparent)}
+:root[data-style="neon"] .card,:root[data-style="neon"] details.ref{background:#0b0d12;border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 45%,#000);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent,#7c3aed) 25%,transparent),0 0 22px -6px color-mix(in srgb,var(--accent,#7c3aed) 55%,transparent),var(--sh1)}
+:root[data-style="neon"] .chip.on,:root[data-style="neon"] .bnav button.on{box-shadow:0 0 14px color-mix(in srgb,var(--accent,#7c3aed) 70%,transparent)}
+:root[data-style="neon"] .hm i.v3,:root[data-style="neon"] .hm i.v4{box-shadow:0 0 8px color-mix(in srgb,var(--accent,#7c3aed) 60%,transparent)}
+main{position:relative}
+main::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(420px 320px at 12% -4%,color-mix(in srgb,var(--accent,#7c3aed) 16%,transparent),transparent 70%),
+ radial-gradient(380px 300px at 92% 8%,color-mix(in srgb,var(--mint,#5eead4) 10%,transparent),transparent 70%),
+ radial-gradient(520px 420px at 50% 108%,color-mix(in srgb,var(--accent,#7c3aed) 10%,transparent),transparent 72%);
+ animation:orb 14s ease-in-out infinite alternate}
+@keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,-18px,0) scale(1.06)}}
+.card.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7c3aed) 26%,var(--card,#1c2030)),var(--card,#1c2030) 62%);border-color:color-mix(in srgb,var(--accent,#7c3aed) 35%,transparent)}
+.swrow{display:flex;gap:8px;flex-wrap:wrap}
+.swrow button.sw{width:34px;height:34px;border-radius:12px;border:2px solid transparent;cursor:pointer;padding:0}
+.swrow button.sw.on{border-color:var(--text,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--text,#fff) 25%,transparent)}
+input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#343a50);border-radius:10px;background:var(--input,#151927);padding:2px;cursor:pointer}
+
 /* ===== v27 PREMIUM UI ===== */
 :root{--r:20px}
 .card{border-radius:var(--r)}
@@ -2885,6 +2903,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       }
       /* == STUDIES AND EXAMS == */
       document.addEventListener("change", (event) => {
+        if (event.target.id === "uicol") { ui.hex = event.target.value; saveUI(); render(true); return; }
         if (event.target.form?.id === "academic" && event.target.name === "level") {
           event.target.form.elements.weight.value = { Hard: 30, Moderate: 25, Easy: 10 }[
             event.target.value
@@ -5219,6 +5238,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         el.style.setProperty("--press", "var(--" + a + "-pressed)");
         el.style.setProperty("--tint", "color-mix(in srgb,var(--accent) 10%,var(--card))");
       }
+      let ui = { hex: "", style: "flat", zoom: 1 };
+      try { ui = Object.assign(ui, JSON.parse(localStorage.getItem("ss-ui") || "{}")); } catch (e) { }
+      function applyUI() {
+        const el = document.documentElement;
+        el.dataset.style = ui.style || "flat";
+        if (ui.hex) { el.style.setProperty("--accent", ui.hex); el.style.setProperty("--press", ui.hex); el.style.setProperty("--tint", "color-mix(in srgb," + ui.hex + " 10%,var(--card))"); }
+        document.body.style.zoom = ui.zoom || 1;
+      }
+      function saveUI() { try { localStorage.setItem("ss-ui", JSON.stringify(ui)); } catch (e) { } applyUI(); }
       mq.onchange = () => theme();
       function modal(title, body) {
         pop.innerHTML =
@@ -5715,12 +5743,26 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("lang:0", "Hinglish", "", !hi ? "chip on" : "chip") +
           btn("lang:1", "हिंदी nav", "", hi ? "chip on" : "chip") +
           "</div><p><small>हिंदी mode me nav buttons Devanagari me dikhenge.</small></p></section>" +
+          lookCard() +
           bankSettings()
         );
+      }
+      function lookCard() {
+        const presets = [["#8b5cf6","Violet"],["#0f6b5b","PacBuck"],["#00b4f0","Cyan"],["#f43f5e","Rose"],["#f59e0b","Sunset"],["#22c55e","Neon Green"]];
+        return '<section class="card"><h3>🎨 Look & feel</h3>' +
+          "<p><small>Custom accent — koi bhi rang:</small></p>" +
+          '<div class="swrow">' + presets.map((p) => '<button class="sw' + (ui.hex === p[0] ? " on" : "") + '" data-a="ui:hex:' + p[0] + '" style="background:' + p[0] + '" title="' + p[1] + '" aria-label="' + p[1] + '"></button>').join("") +
+          '<input type="color" class="uicol" id="uicol" value="' + (ui.hex || "#8b5cf6") + '" aria-label="Custom accent color">' +
+          (ui.hex ? btn("ui:hex:", "Reset", "refresh-cw", "flat") : "") + "</div>" +
+          "<p style='margin-top:10px'><small>Card style:</small></p>" +
+          '<div class="row">' + ["flat","glass","neon"].map((k) => btn("ui:style:" + k, k[0].toUpperCase() + k.slice(1), "", ui.style === k ? "chip on" : "chip")).join("") + "</div>" +
+          "<p style='margin-top:10px'><small>Text size:</small></p>" +
+          '<div class="row">' + [["0.92","Chhota"],["1","Normal"],["1.08","Bada"]].map(([z, l]) => btn("ui:zoom:" + z, l, "", String(ui.zoom || 1) === z ? "chip on" : "chip")).join("") + "</div></section>";
       }
       function render(keep = false) {
         const scroll = $("#scroll")?.scrollTop;
         theme();
+        applyUI();
         if (locked) {
           app.innerHTML =
             '<section class="setup">' +
@@ -6259,6 +6301,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             });
             toast(add.length + " HY exams add hue — countdown chalu 🎯");
             render(true); return;
+          }
+          case "ui": {
+            const parts = b.dataset.a.split(":");
+            const what = parts[1], val = parts.slice(2).join(":");
+            if (what === "hex") { ui.hex = val || ""; }
+            else if (what === "style") { ui.style = val; }
+            else if (what === "zoom") { ui.zoom = +val || 1; }
+            saveUI(); render(true); return;
           }
           case "deck": { homeDeck = k; render(true); return; }
           case "wk": { day = k; page = "My Day"; render(true); return; }
