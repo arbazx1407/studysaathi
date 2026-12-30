@@ -1,0 +1,3161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+    <title>StudySaathi v2 · Daily planner</title>
+    <style>
+      /* == V2 SYSTEM TYPOGRAPHY AND THEME TOKENS == */
+      :root {
+        --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-heading: var(--font-body);
+      }
+
+      :root {
+        color-scheme: light;
+        --bg: #f7f7fc;
+        --sidebar: #f0eefa;
+        --card: #ffffff;
+        --elevated: #f5f3ff;
+        --modal: #ffffff;
+        --input: #f8fafc;
+        --text: #172033;
+        --secondary: #526078;
+        --muted: #64748b;
+        --disabled: #94a3b8;
+        --border: #e2e5ef;
+        --strong: #94a3b8;
+        --divider: #e9eaf2;
+        --selected: #ede9fe;
+        --inactive: #e9edf3;
+        --track: #e5e7eb;
+        --overlay: #0f172a66;
+        --skeleton: #e2e8f0;
+        --violet: #6d28d9;
+        --violet-pressed: #5b21b6;
+        --ocean: #1d4ed8;
+        --ocean-pressed: #1e40af;
+        --mint: #0f766e;
+        --mint-pressed: #115e59;
+        --rose: #be185d;
+        --rose-pressed: #9d174d;
+        --sunset: #c2410c;
+        --sunset-pressed: #9a3412;
+        --success: #15803d;
+        --success-bg: #dcfce7;
+        --warning: #a16207;
+        --warning-bg: #fef3c7;
+        --error: #dc2626;
+        --error-bg: #fee2e2;
+        --info: #1d4ed8;
+        --info-bg: #dbeafe;
+        --now: #e11d48;
+        --xp: #a16207;
+        --streak: #c2410c;
+        --physics: #7c3aed;
+        --chemistry: #2563eb;
+        --biology: #15803d;
+        --hindi: #c2410c;
+        --english: #be185d;
+        --pw: #a16207;
+        --revision: #0f766e;
+        --personal: #526078;
+        --label: #ffffff;
+      }
+      :root[data-mode="Dark"] {
+        color-scheme: dark;
+        --bg: #0f111a;
+        --sidebar: #131622;
+        --card: #1c2030;
+        --elevated: #252a3d;
+        --modal: #1c2030;
+        --input: #151927;
+        --text: #f8fafc;
+        --secondary: #b0b8cc;
+        --muted: #94a3b8;
+        --disabled: #64748b;
+        --border: #343a50;
+        --strong: #64748b;
+        --divider: #2b3043;
+        --selected: #352a54;
+        --inactive: #252b3a;
+        --track: #343a50;
+        --overlay: #00000099;
+        --skeleton: #30364a;
+        --violet: #a78bfa;
+        --violet-pressed: #8b5cf6;
+        --ocean: #60a5fa;
+        --ocean-pressed: #3b82f6;
+        --mint: #5eead4;
+        --mint-pressed: #2dd4bf;
+        --rose: #f9a8d4;
+        --rose-pressed: #f472b6;
+        --sunset: #fdba74;
+        --sunset-pressed: #fb923c;
+        --success: #4ade80;
+        --success-bg: #143624;
+        --warning: #fbbf24;
+        --warning-bg: #3d2d12;
+        --error: #fb7185;
+        --error-bg: #421e2b;
+        --info: #60a5fa;
+        --info-bg: #172b48;
+        --now: #fb7185;
+        --xp: #fbbf24;
+        --streak: #fb923c;
+        --physics: #a78bfa;
+        --chemistry: #60a5fa;
+        --biology: #4ade80;
+        --hindi: #fb923c;
+        --english: #f9a8d4;
+        --pw: #fbbf24;
+        --revision: #5eead4;
+        --personal: #b0b8cc;
+        --label: #0f111a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.5 var(--font-body);
+      }
+      h1,
+      h2,
+      h3,
+      b.brand {
+        font-family: var(--font-heading);
+        line-height: 1.25;
+        margin: 8px 0 16px;
+        letter-spacing: -0.03em;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      p,
+      small,
+      label {
+        color: var(--secondary);
+      }
+      small,
+      label {
+        font-size: 14px;
+      }
+      svg {
+        width: 22px;
+        height: 22px;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        flex: none;
+      }
+      button,
+      input,
+      select {
+        min-width: 48px;
+        min-height: 48px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        font: inherit;
+        color: inherit;
+        background: var(--input);
+        padding: 9px 13px;
+      }
+      label,
+      input,
+      select {
+        display: block;
+        width: 100%;
+      }
+      label {
+        margin: 10px 0;
+      }
+      input,
+      select {
+        margin-top: 5px;
+        color: var(--text);
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        background: var(--card);
+        transition: background 0.2s;
+      }
+      button:hover,
+      .active {
+        background: var(--tint);
+        color: var(--accent);
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      .primary,
+      .primary:hover,
+      .logo {
+        background: var(--accent);
+        color: var(--label);
+        border: none;
+      }
+      .primary:active {
+        background: var(--press);
+      }
+      button:disabled {
+        background: var(--inactive);
+        color: var(--disabled);
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus,
+      select:focus {
+        outline: 3px solid var(--accent);
+      }
+      .row,
+      .spread {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+        gap: 16px;
+      }
+      .card,
+      dialog {
+        background: var(--card);
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        margin: 16px 0;
+        box-shadow: 0 4px 14px #16143805;
+      }
+      .grid > .card {
+        margin: 0;
+      }
+      dialog {
+        background: var(--modal);
+        color: inherit;
+        margin: auto;
+        width: min(94%, 460px);
+        border-radius: 24px;
+      }
+      dialog::backdrop {
+        background: var(--overlay);
+      }
+      nav {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 220px;
+        background: var(--sidebar);
+        padding: 28px 14px;
+        z-index: 5;
+        overflow: auto;
+      }
+      nav button {
+        justify-content: flex-start;
+        background: none;
+        width: 100%;
+        border: 0;
+        margin: 5px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 21px;
+      }
+      .logo {
+        padding: 10px;
+        border-radius: 14px;
+        display: inline-flex;
+      }
+      main {
+        margin-left: 220px;
+        padding: 32px max(4vw, 16px);
+        max-width: 1300px;
+      }
+      .setup {
+        margin: 6vh auto;
+        width: min(94%, 620px);
+      }
+      .hero {
+        background: linear-gradient(115deg, var(--tint), var(--card));
+        padding: 26px;
+      }
+      .tag {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .stat {
+        font-size: 30px;
+        font-weight: 700;
+        display: block;
+        letter-spacing: -0.04em;
+      }
+      progress {
+        width: 100%;
+        height: 12px;
+        accent-color: var(--accent);
+      }
+      .item {
+        padding: 12px 0;
+        border-top: 1px solid var(--divider);
+      }
+      .flat {
+        border: none;
+        background: transparent;
+        padding: 6px;
+      }
+      .done {
+        text-decoration: line-through;
+        color: var(--secondary);
+      }
+      .good {
+        color: var(--success);
+      }
+      .bad {
+        color: var(--error);
+      }
+      #notice {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9;
+        width: max-content;
+        max-width: 94%;
+        background: var(--text);
+        color: var(--bg);
+        border-radius: 16px;
+        padding: 12px;
+      }
+      #notice:empty {
+        display: none;
+      }
+      #notice button {
+        color: var(--text);
+        margin-left: 10px;
+      }
+      #scroll {
+        height: 65vh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+      #rail {
+        position: relative;
+        height: 4320px;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--border) 0 1px,
+          transparent 1px 180px
+        );
+      }
+      .hour {
+        position: absolute;
+        left: 8px;
+        color: var(--secondary);
+        font-size: 13px;
+      }
+      .block {
+        position: absolute;
+        left: 70px;
+        right: 8px;
+        border-radius: 12px;
+        border-left: 4px solid var(--stripe);
+        background: color-mix(in srgb, var(--stripe) 12%, var(--card));
+        display: flex;
+        align-items: flex-start;
+        overflow: hidden;
+        padding: 4px;
+      }
+      .block button {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+      .block .grow {
+        display: block;
+        text-align: left;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      .grip {
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
+      }
+      .moving {
+        z-index: 3;
+        outline: 3px solid var(--success);
+        background: var(--card);
+        box-shadow: 0 6px 24px #0002;
+      }
+      .moving.invalid {
+        outline-color: var(--error);
+      }
+      .current {
+        box-shadow: inset 0 0 0 2px var(--accent);
+      }
+      #now {
+        pointer-events: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 2px solid var(--now);
+        z-index: 2;
+        color: var(--now);
+        font-size: 13px;
+        font-weight: bold;
+      }
+      #now span {
+        position: absolute;
+        top: -12px;
+        background: var(--card);
+        padding: 0 5px;
+      }
+      @media (orientation: portrait), (max-width: 740px) {
+        nav {
+          inset: auto 0 0;
+          width: 100%;
+          display: flex;
+          padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+          border-top: 1px solid var(--border);
+        }
+        nav .brand {
+          display: none;
+        }
+        nav button {
+          flex-direction: column;
+          font-size: 13px;
+          gap: 3px;
+          margin: 0;
+        }
+        main {
+          margin: 0;
+          padding: 18px 14px 120px;
+        }
+        .card {
+          padding: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      /* == ACADEMIC WORKSPACE == */
+      .stage {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(48px, 1fr));
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .stage button {
+        padding: 4px;
+      }
+      .stage [aria-pressed="true"] {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+      .accentline {
+        border-top: 4px solid var(--accent);
+      }
+      dialog:has(#preview) {
+        width: min(94%, 720px);
+      }
+      dialog {
+        max-height: 90dvh;
+      }
+      .summary {
+        background: var(--tint);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .card,
+      dialog {
+        overflow-wrap: anywhere;
+      }
+      nav button {
+        white-space: nowrap;
+      }
+      @media (max-width: 520px) {
+        nav button {
+          font-size: 11px;
+          padding: 6px 2px;
+        }
+        nav {
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+--><svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-book-open-check" viewBox="0 0 24 24">
+        <path d="M12 21V7" />
+        <path d="m16 12 2 2 4-4" />
+        <path
+          d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"
+        />
+      </symbol>
+      <symbol id="i-house" viewBox="0 0 24 24">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path
+          d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol id="i-calendar-days" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+        <path d="M8 14h.01" />
+        <path d="M12 14h.01" />
+        <path d="M16 14h.01" />
+        <path d="M8 18h.01" />
+        <path d="M12 18h.01" />
+        <path d="M16 18h.01" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-grip-vertical" viewBox="0 0 24 24">
+        <circle cx="9" cy="12" r="1" />
+        <circle cx="9" cy="5" r="1" />
+        <circle cx="9" cy="19" r="1" />
+        <circle cx="15" cy="12" r="1" />
+        <circle cx="15" cy="5" r="1" />
+        <circle cx="15" cy="19" r="1" />
+      </symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+      </symbol>
+      <symbol id="i-circle-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-lock-keyhole" viewBox="0 0 24 24">
+        <circle cx="12" cy="16" r="1" />
+        <rect x="3" y="10" width="18" height="12" rx="2" />
+        <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+      </symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24">
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        />
+        <path d="m15 5 4 4" />
+      </symbol>
+      <symbol id="i-sun-moon" viewBox="0 0 24 24">
+        <path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.9 4.9 1.4 1.4" />
+        <path d="m17.7 17.7 1.4 1.4" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.3 17.7-1.4 1.4" />
+        <path d="m19.1 4.9-1.4 1.4" />
+      </symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24">
+        <line x1="10" x2="14" y1="2" y2="2" />
+        <line x1="12" x2="15" y1="14" y2="11" />
+        <circle cx="12" cy="14" r="8" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-calendar-clock" viewBox="0 0 24 24">
+        <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
+        <path d="M16 2v4" />
+        <path d="M8 2v4" />
+        <path d="M3 10h5" />
+        <path d="M17.5 17.5 16 16.3V14" />
+        <circle cx="16" cy="16" r="6" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" x2="12" y1="15" y2="3" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" x2="12" y1="3" y2="15" />
+      </symbol>
+      <symbol id="i-sunrise" viewBox="0 0 24 24">
+        <path d="M12 2v8" />
+        <path d="m4.93 10.93 1.41 1.41" />
+        <path d="M2 18h2" />
+        <path d="M20 18h2" />
+        <path d="m19.07 10.93-1.41 1.41" />
+        <path d="M22 22H2" />
+        <path d="m8 6 4-4 4 4" />
+        <path d="M16 18a4 4 0 0 0-8 0" />
+      </symbol>
+      <symbol id="i-school" viewBox="0 0 24 24">
+        <path d="M14 22v-4a2 2 0 1 0-4 0v4" />
+        <path
+          d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"
+        />
+        <path d="M18 5v17" />
+        <path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" />
+        <path d="M6 5v17" />
+        <circle cx="12" cy="9" r="2" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="6" />
+        <circle cx="12" cy="12" r="2" />
+      </symbol>
+      <symbol id="i-graduation-cap" viewBox="0 0 24 24">
+        <path
+          d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+        />
+        <path d="M22 10v6" />
+        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+      </symbol>
+      <symbol id="i-trash-2" viewBox="0 0 24 24">
+        <path d="M3 6h18" />
+        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+        <line x1="10" x2="10" y1="11" y2="17" />
+        <line x1="14" x2="14" y1="11" y2="17" />
+      </symbol>
+      <symbol id="i-undo-2" viewBox="0 0 24 24">
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <polygon points="6 3 20 12 6 21 6 3" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+      </symbol>
+      <symbol id="i-library-big" viewBox="0 0 24 24">
+        <rect width="8" height="18" x="3" y="3" rx="1" />
+        <path d="M7 3v18" />
+        <path
+          d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"
+        />
+      </symbol>
+      <symbol id="i-clipboard-list" viewBox="0 0 24 24">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+        <path d="M12 11h4" />
+        <path d="M12 16h4" />
+        <path d="M8 11h.01" />
+        <path d="M8 16h.01" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path
+          d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"
+        />
+        <path d="M20 3v4" />
+        <path d="M22 5h-4" />
+        <path d="M4 17v2" />
+        <path d="M5 18H3" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path
+          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        />
+        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+      </symbol>
+      <symbol id="i-refresh-cw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+        <path d="M21 3v5h-5" />
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+        <path d="M8 16H3v5" />
+      </symbol>
+      <symbol id="i-list-checks" viewBox="0 0 24 24">
+        <path d="m3 17 2 2 4-4" />
+        <path d="m3 7 2 2 4-4" />
+        <path d="M13 6h8" />
+        <path d="M13 12h8" />
+        <path d="M13 18h8" />
+      </symbol>
+    </svg>
+    <div id="app"></div>
+    <dialog id="pop"></dialog>
+    <div id="notice" role="status"></div>
+    <script>
+      "use strict";
+
+      /* == DOM AND FORMATTERS == */
+      const $ = (s) => document.querySelector(s),
+        app = $("#app"),
+        pop = $("#pop"),
+        notice = $("#notice"),
+        K = "StudySaathi.v1";
+      const uid = () => crypto.randomUUID(),
+        pad = (n) => String(n).padStart(2, "0"),
+        date = (d) => [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join("-"),
+        today = () => date(new Date()),
+        clock = (m) => pad(Math.floor(m / 60)) + ":" + pad(m % 60),
+        minute = () => new Date().getHours() * 60 + new Date().getMinutes(),
+        mins = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const icon = (n) => '<svg aria-hidden="true"><use href="#i-' + n + '"/></svg>',
+        btn = (a, t, i = "", c = "") =>
+          '<button type="button" class="' +
+          c +
+          '" data-a="' +
+          a +
+          '">' +
+          (i ? icon(i) : "") +
+          t +
+          "</button>";
+      const field = (n, t, v, type = "text", extra = "") =>
+        "<label>" +
+        t +
+        '<input name="' +
+        n +
+        '" type="' +
+        type +
+        '" value="' +
+        esc(v) +
+        '" ' +
+        extra +
+        "></label>";
+      const select = (n, t, v, list) =>
+        "<label>" +
+        t +
+        '<select name="' +
+        n +
+        '">' +
+        list.map((x) => "<option " + (v === x ? "selected" : "") + ">" + x + "</option>").join("") +
+        "</select></label>";
+      const brand =
+        '<b class="brand"><span class="logo">' + icon("book-open-check") + "</span>StudySaathi</b>";
+
+      /* == DEFAULTS AND SCHEMA == */
+      const subjects = [
+          "Physics",
+          "Chemistry",
+          "Biology",
+          "Hindi",
+          "English",
+          "PW",
+          "Revision",
+          "Personal",
+        ],
+        accents = ["Violet", "Ocean", "Mint", "Rose", "Sunset"],
+        themes = ["Auto", "Light", "Dark"];
+      const defaults = {
+        name: "",
+        board: "Class 11 · RBSE · PCB",
+        wake: "07:00",
+        bed: "23:00",
+        school: "10:00",
+        end: "16:00",
+        lunch: "10:00",
+        dinner: "18:30",
+        pw: "",
+        pwEnd: "",
+        exam: "March",
+        schoolTarget: 6,
+        holidayTarget: 10,
+        theme: "Auto",
+        accent: "Violet",
+        delay: "5",
+      };
+      const fresh = () => ({
+        schemaVersion: 2,
+        academic: seed(),
+        profile: structuredClone(defaults),
+        ready: false,
+        step: 0,
+        days: {},
+        tasks: [],
+        events: [],
+        timer: null,
+        sessions: [],
+        pin: null,
+      });
+      const validDay = (x) =>
+        typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) && date(new Date(x + "T12:00")) === x;
+      const time = (x) => typeof x === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(x);
+      const id = (x) => typeof x === "string" && /^[a-f0-9-]{36}$/.test(x);
+      const check = (ok, m = "Invalid StudySaathi data") => {
+        if (!ok) throw Error(m);
+      };
+      const range = (x, a, b) => Number.isSafeInteger(x) && x >= a && x <= b;
+      function routine(p, holiday) {
+        const r = [],
+          add = (title, s, e) => r.push({ title, start: s, duration: e - s, fixed: true });
+        add("Sleep", 0, mins(p.wake));
+        add("Sleep", mins(p.bed), 1440);
+        if (!holiday)
+          add(
+            "School" +
+              (mins(p.lunch) >= mins(p.school) && mins(p.lunch) + 30 <= mins(p.end)
+                ? " · Lunch " + p.lunch
+                : ""),
+            mins(p.school),
+            mins(p.end),
+          );
+        if (holiday || mins(p.lunch) < mins(p.school) || mins(p.lunch) + 30 > mins(p.end))
+          add("Lunch", mins(p.lunch), mins(p.lunch) + 30);
+        add("Dinner", mins(p.dinner), mins(p.dinner) + 30);
+        if (p.pw) add("PW lecture", mins(p.pw), mins(p.pwEnd));
+        return r;
+      }
+      const overlap = (a, b) => a.start < b.start + b.duration && b.start < a.start + a.duration;
+
+      /* == VERSION MIGRATIONS AND VALIDATION == */
+      function migrate(d) {
+        if (d?.schemaVersion === 1) {
+          check(!Object.hasOwn(d, "academic"));
+          d.academic = seed();
+          d.schemaVersion = 2;
+        }
+
+        check(d && d.schemaVersion === 2, "Unsupported schema version");
+        const p = d.profile;
+        const exact = (o, keys) =>
+          o && Object.keys(o).length === keys.length && keys.every((k) => Object.hasOwn(o, k));
+        check(exact(d, Object.keys(fresh())) && exact(p, Object.keys(defaults)));
+        check(
+          typeof d.ready === "boolean" &&
+            range(d.step, 0, 5) &&
+            p &&
+            Object.keys(defaults).every((k) => typeof p[k] === typeof defaults[k]),
+        );
+        check(
+          themes.includes(p.theme) &&
+            accents.includes(p.accent) &&
+            ["0", "1", "5", "15", "30"].includes(p.delay),
+        );
+        check(
+          ["wake", "bed", "school", "end", "lunch", "dinner"].every((k) => time(p[k])) &&
+            ((!p.pw && !p.pwEnd) || (time(p.pw) && time(p.pwEnd))),
+          "Check routine and both PW times",
+        );
+        check(range(p.schoolTarget, 1, 16) && range(p.holidayTarget, 1, 16));
+        check(
+          d.days &&
+            Object.getPrototypeOf(d.days) === Object.prototype &&
+            Object.entries(d.days).every(([k, v]) => validDay(k) && typeof v === "boolean"),
+        );
+        for (const h of [true, false]) {
+          const r = routine(p, h);
+          check(
+            r.every(
+              (a, i) =>
+                a.duration >= 20 &&
+                a.start + a.duration <= 1440 &&
+                !r.slice(i + 1).some((b) => overlap(a, b)),
+            ),
+            "Routine overlaps. Check school, PW, meals and sleep.",
+          );
+        }
+        const seen = new Set();
+        for (const a of [d.tasks, d.events, d.sessions]) {
+          check(Array.isArray(a));
+          for (const x of a) {
+            check(id(x.id) && !seen.has(x.id));
+            seen.add(x.id);
+          }
+        }
+        validateSchool(d, seen, exact);
+        const groups = new Map();
+        for (const t of d.tasks) {
+          check(
+            exact(t, ["id", "title", "day", "start", "duration", "subject"]) &&
+              validDay(t.day) &&
+              choices(d).includes(t.subject) &&
+              typeof t.title === "string" &&
+              t.title.trim() &&
+              t.title.length <= 80 &&
+              range(t.start, 0, 1439) &&
+              range(t.duration, 20, 720) &&
+              t.start + t.duration <= 1440,
+          );
+          if (!groups.has(t.day)) groups.set(t.day, fixed(d, t.day));
+          const g = groups.get(t.day);
+          check(
+            !g.some((x) => overlap(t, x)),
+            "Conflict on " + t.day + " at " + clock(t.start) + ". Choose another time.",
+          );
+          g.push(t);
+        }
+        check(new Set(d.events.map((e) => e.task)).size === d.events.length);
+        for (const e of d.events)
+          check(
+            exact(e, ["id", "task", "at", "points"]) &&
+              d.tasks.some((t) => t.id === e.task) &&
+              e.points === 10 &&
+              range(e.at, 1, Date.now() + 86400000),
+          );
+        for (const s of d.sessions)
+          check(exact(s, ["id", "day", "ms"]) && validDay(s.day) && range(s.ms, 0, 1500000));
+        const t = d.timer;
+        check(
+          t === null ||
+            (exact(t, ["id", "startTimestamp", "accumulatedMs"]) &&
+              id(t.id) &&
+              !seen.has(t.id) &&
+              range(t.accumulatedMs, 0, 1500000) &&
+              (t.startTimestamp === null || range(t.startTimestamp, 1, Number.MAX_SAFE_INTEGER))),
+        );
+        return d;
+      }
+      /* == ACADEMIC DATA MODEL == */
+      const phases = {
+        Chapter: "LNDRT",
+        PW: "LND",
+        DPP: "D",
+        Backlog: "D",
+        Revision: "R",
+        Exam: "",
+      };
+      const words = { L: "Lecture", N: "Notes", D: "DPP", R: "Revision", T: "Test" };
+      const difficulty = ["Hard", "Moderate", "Easy"];
+      const seed = () => ({
+        courses: subjects
+          .slice(0, 5)
+          .map((name, i) => ({
+            name,
+            weight: [30, 25, 25, 10, 10][i],
+            level: difficulty[Math.min(i, 2)],
+          })),
+        records: [],
+        links: {},
+        buffer: 10,
+        session: 50,
+      });
+      const choices = (d) =>
+        d.academic.courses.map((x) => x.name).concat(["PW", "Revision", "Personal"]);
+      const school = () => db.academic;
+      const delta = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 86400000);
+      function shift(d, n) {
+        const dt = new Date(d + "T12:00");
+        dt.setDate(dt.getDate() + n);
+        return date(dt);
+      }
+      function fixed(d, day) {
+        const r = routine(d.profile, d.days[day]);
+        for (const a of d.academic.records.filter(
+          (x) => x.kind === "PW" && x.day === day && x.time,
+        )) {
+          const start = mins(a.time);
+          const match = r.find(
+            (x) => x.title === "PW lecture" && x.start === start && x.duration === a.duration,
+          );
+          const label = "PW · " + a.title;
+          if (match) match.title = label;
+          else r.push({ start, duration: a.duration, title: label, fixed: true });
+        }
+        return r;
+      }
+      function validateSchool(d, seen, exact) {
+        const a = d.academic;
+        check(
+          exact(a, ["courses", "records", "links", "buffer", "session"]) &&
+            Array.isArray(a.courses) &&
+            a.courses.length &&
+            Array.isArray(a.records) &&
+            range(a.buffer, 5, 30) &&
+            range(a.session, 20, 90),
+        );
+        const names = new Set(["pw", "revision", "personal"]);
+        for (const c of a.courses) {
+          check(
+            exact(c, ["name", "weight", "level"]) &&
+              typeof c.name === "string" &&
+              /^[\p{L}\p{M}\p{N} ._-]{1,35}$/u.test(c.name) &&
+              c.name.trim() === c.name &&
+              !names.has(c.name.toLowerCase()) &&
+              difficulty.includes(c.level) &&
+              range(c.weight, 1, 100),
+            "Use a unique subject name and weight 1–100.",
+          );
+          names.add(c.name.toLowerCase());
+        }
+        const byKey = new Map(),
+          dates = new Set();
+        for (const x of a.records) {
+          check(
+            exact(x, [
+              "id",
+              "kind",
+              "subject",
+              "title",
+              "day",
+              "time",
+              "duration",
+              "marks",
+              "checked",
+            ]) &&
+              id(x.id) &&
+              !seen.has(x.id) &&
+              Object.hasOwn(phases, x.kind) &&
+              a.courses.some((c) => c.name === x.subject),
+          );
+          seen.add(x.id);
+          check(
+            typeof x.title === "string" &&
+              x.title.trim() &&
+              x.title.length <= 52 &&
+              range(x.duration, 20, 240) &&
+              range(x.marks, 0, 100),
+          );
+          check(x.day === "" || validDay(x.day));
+          check(x.kind !== "Revision" || validDay(x.day), "Choose a revision deadline.");
+          check(
+            x.time === "" ||
+              (x.kind === "PW" &&
+                time(x.time) &&
+                validDay(x.day) &&
+                mins(x.time) + x.duration <= 1440),
+            "Timed lectures need a date and must finish today.",
+          );
+          if (x.time) dates.add(x.day);
+          check(
+            typeof x.checked === "string" &&
+              new Set(x.checked).size === x.checked.length &&
+              Array.from(x.checked).every((s) => phases[x.kind].includes(s)),
+          );
+          for (const s of phases[x.kind]) byKey.set(x.id + s, x);
+        }
+        for (const day of dates) {
+          const r = fixed(d, day);
+          check(
+            !r.some((x, i) => r.slice(i + 1).some((y) => overlap(x, y))),
+            "PW timing conflicts on " + day + ". Edit the routine or lecture.",
+          );
+        }
+        check(a.links && Object.getPrototypeOf(a.links) === Object.prototype);
+        const keys = new Set();
+        for (const [tid, l] of Object.entries(a.links)) {
+          const t = d.tasks.find((t) => t.id === tid);
+          check(
+            t &&
+              exact(l, ["key", "manual"]) &&
+              typeof l.manual === "boolean" &&
+              typeof l.key === "string",
+          );
+          if (l.key) {
+            const x = byKey.get(l.key);
+            check(
+              x &&
+                x.subject === t.subject &&
+                !keys.has(l.key) &&
+                !x.checked.includes(l.key.slice(-1)),
+            );
+            keys.add(l.key);
+          }
+        }
+      }
+      const linked = (key) => db.tasks.find((t) => school().links[t.id]?.key === key);
+      const passed = (x, s) =>
+        x.checked.includes(s) || !!(linked(x.id + s) && done(linked(x.id + s)));
+      const remaining = (x) => Array.from(phases[x.kind]).filter((s) => !passed(x, s));
+      const courses = () => school().courses.map((c) => c.name);
+      const records = (kind) => school().records.filter((x) => x.kind === kind);
+      const examsByDate = () =>
+        records("Exam")
+          .filter((x) => x.day >= today())
+          .sort((x, y) => x.day.localeCompare(y.day));
+      function countdown(x) {
+        if (!x.day) return "Exact date pending";
+        const n = delta(x.day, today());
+        return n === 0
+          ? "Aaj exam hai"
+          : n < 0
+            ? "Finished · " + x.day
+            : n + " days left · " + x.day;
+      }
+      function examLine() {
+        const x = examsByDate()[0];
+        if (!x && records("Exam").length && records("Exam").every((e) => e.day))
+          return "No upcoming exams";
+        return x
+          ? esc(x.subject) + " · " + countdown(x)
+          : esc(db.profile.exam) + " finals · Date pending";
+      }
+      /* == STUDIES AND EXAMS == */
+      document.addEventListener("change", (event) => {
+        if (event.target.form?.id === "academic" && event.target.name === "level") {
+          event.target.form.elements.weight.value = { Hard: 30, Moderate: 25, Easy: 10 }[
+            event.target.value
+          ];
+        }
+      });
+      let tab = "Syllabus",
+        filter = "",
+        editing = null,
+        proposal = null;
+      function card(x) {
+        const stages = Array.from(phases[x.kind]);
+        const controls = stages
+          .map((s) => {
+            const on = passed(x, s);
+            return btn(
+              "stage:" + x.id + s,
+              (x.kind === "Backlog" ? "Done" : s) + (on ? " ✓" : ""),
+              "",
+              on ? "good" : "",
+            ).replace("type=", 'aria-label="' + words[s] + '" aria-pressed="' + on + '" type=');
+          })
+          .join("");
+        const label =
+          x.kind === "Exam"
+            ? countdown(x) + (x.marks ? " · Target " + x.marks + "%" : "")
+            : x.day
+              ? (x.kind === "PW" ? "Class " : "Due ") + x.day + " " + x.time
+              : "Date pending";
+        const planned = stages
+          .map((s) => {
+            const t = linked(x.id + s);
+            return t
+              ? "<small>" +
+                  words[s] +
+                  " · " +
+                  t.day +
+                  " " +
+                  clock(t.start) +
+                  (done(t) ? " ✓" : "") +
+                  "</small>"
+              : "";
+          })
+          .join(" ");
+        return (
+          '<article class="card"><div class="spread"><div class="grow"><span class="tag">' +
+          esc(x.subject) +
+          " · " +
+          x.kind +
+          "</span><h3>" +
+          esc(x.title) +
+          "</h3></div>" +
+          btn("editRecord:" + x.id, "Edit", "pencil") +
+          "</div><small>" +
+          label +
+          "</small>" +
+          (controls ? '<div class="stage">' + controls + "</div>" : "") +
+          planned +
+          "</article>"
+        );
+      }
+      function exams() {
+        return (
+          '<div class="spread"><h1>Exams</h1>' +
+          btn("new:Exam", "Add exam", "plus", "primary") +
+          '</div><div class="card hero"><span class="tag">Next exam</span><h2>' +
+          examLine() +
+          "</h2>" +
+          btn("plan", "Generate revision plan", "sparkles") +
+          "</div>" +
+          (records("Exam")
+            .sort((a, b) => (a.day || "9999").localeCompare(b.day || "9999"))
+            .map(card)
+            .join("") ||
+            "<p>Exam ki date confirm hone par add karo. Blank date par countdown start nahi hoga.</p>")
+        );
+      }
+      function studies() {
+        const tabs = ["Syllabus", "PW", "DPP", "Revision", "Backlog"];
+        let out =
+          '<div class="spread"><h1>Studies</h1>' +
+          btn("plan", "Auto Plan", "sparkles", "primary") +
+          '</div><div class="row">' +
+          tabs
+            .map((t) =>
+              btn("tab:" + t, t === "PW" ? "PW Hunkaar" : t, "", t === tab ? "active" : ""),
+            )
+            .join("") +
+          "</div>";
+        if (tab === "Backlog") {
+          const jobs = queue(today()).filter(
+            (j) => j.old || (j.due && j.due <= today()) || j.kind === "DPP" || j.kind === "PW",
+          );
+          const backlog = records("Backlog").filter((x) => passed(x, "D") || linked(x.id + "D"));
+          return (
+            out +
+            '<section class="card"><h3>Pending work · ' +
+            jobs.length +
+            "</h3>" +
+            btn("new:Backlog", "Add backlog", "plus") +
+            btn("week", "Distribute Across This Week", "layers", "primary") +
+            "<p>Through Sunday · Missed tasks and unscheduled practice. Upcoming live classes stay fixed.</p>" +
+            (jobs
+              .map(
+                (j) =>
+                  '<div class="item">' +
+                  esc(j.subject) +
+                  " · " +
+                  esc(j.title) +
+                  (j.kind === "Backlog"
+                    ? btn("editRecord:" + j.key.slice(0, -1), "Edit", "pencil") +
+                      (j.duration >= 40 ? btn("splitWork:" + j.key.slice(0, -1), "Split") : "")
+                    : "") +
+                  "<br><small>" +
+                  j.duration +
+                  " min · " +
+                  (j.due || "No deadline") +
+                  "</small></div>",
+              )
+              .join("") || "<p>Pending kaam complete!</p>") +
+            "</section>" +
+            backlog.map(card).join("")
+          );
+        }
+        const kind = tab === "Syllabus" ? "Chapter" : tab;
+        if (!courses().includes(filter)) filter = "";
+        if (kind === "Chapter") {
+          out +=
+            '<section class="card"><div class="spread"><h3>Subject rotation</h3>' +
+            btn("course", "Add subject", "plus") +
+            '</div><div class="grid">' +
+            school()
+              .courses.map((c, i) => {
+                const list = records("Chapter").filter((x) => x.subject === c.name);
+                const n = list.reduce((sum, x) => sum + 5 - remaining(x).length, 0);
+                return (
+                  '<section class="card accentline"><h3>' +
+                  esc(c.name) +
+                  "</h3><small>" +
+                  c.level +
+                  " · Weight " +
+                  c.weight +
+                  '</small><progress max="' +
+                  (list.length * 5 || 1) +
+                  '" value="' +
+                  n +
+                  '"></progress><div class="spread">' +
+                  btn(
+                    "filter:" + i,
+                    list.length ? Math.round((n * 20) / list.length) + "% · Open" : "Add chapters",
+                  ) +
+                  btn("course:" + i, "Edit", "pencil", "flat") +
+                  "</div></section>"
+                );
+              })
+              .join("") +
+            "</div></section>";
+        }
+        const list = records(kind)
+          .filter((x) => !filter || x.subject === filter)
+          .sort((a, b) => (a.day || "9999").localeCompare(b.day || "9999"));
+        return (
+          out +
+          '<div class="spread"><h2>' +
+          esc(filter || "All subjects") +
+          '</h2><div class="row">' +
+          (filter ? btn("filter", "Show all") : "") +
+          btn("new:" + kind, "Add " + kind, "plus", "primary") +
+          "</div></div>" +
+          "<p>L · Lecture &nbsp; N · Notes &nbsp; D · DPP &nbsp; R · Revision &nbsp; T · Test</p>" +
+          (list.map(card).join("") ||
+            '<div class="card">Yahaan abhi koi entry nahi hai. Add ' +
+              kind +
+              " se shuru karo.</div>")
+        );
+      }
+      function schoolForm(kind, k) {
+        const isCourse = kind === "Subject";
+        const x = (isCourse ? school().courses[k] : school().records.find((r) => r.id === k)) || {};
+        editing = { kind, k };
+        const content = isCourse
+          ? field("name", "Subject", x.name || "", "text", 'required maxlength="35"') +
+            select("level", "Difficulty", x.level || "Moderate", difficulty) +
+            field(
+              "weight",
+              "Relative rotation weight",
+              x.weight || 25,
+              "number",
+              'required min="1" max="100"',
+            )
+          : select("subject", "Subject", x.subject || filter || courses()[0], courses()) +
+            field("title", "Title", x.title || "", "text", 'required maxlength="52"') +
+            field(
+              "day",
+              kind === "PW" ? "Lecture date" : kind === "Exam" ? "Confirmed date only" : "Deadline",
+              x.day || "",
+              "date",
+              kind === "Revision" ? "required" : "",
+            ) +
+            (kind === "PW"
+              ? field("time", "Live start · leave blank for recording", x.time || "", "time")
+              : "") +
+            (kind === "Exam"
+              ? field(
+                  "marks",
+                  "Target percentage · optional",
+                  x.marks || "",
+                  "number",
+                  'min="1" max="100"',
+                )
+              : field(
+                  "duration",
+                  kind === "Chapter" ? "Minutes per stage" : "Minutes",
+                  x.duration || 50,
+                  "number",
+                  'required min="20" max="240"',
+                ));
+        modal(
+          kind === "PW" ? "PW Hunkaar" : kind,
+          '<form id="academic">' +
+            content +
+            '<div class="row">' +
+            submit("Save") +
+            (k != null ? btn("remove", "Delete", "trash-2", "bad") : "") +
+            "</div></form>",
+        );
+      }
+      function academicSave(v) {
+        const { kind, k } = editing;
+        save((d) => {
+          const a = d.academic;
+          if (kind === "Subject") {
+            const c = { name: v.name.trim(), weight: +v.weight, level: v.level };
+            if (k == null) a.courses.push(c);
+            else {
+              const old = a.courses[k].name;
+              for (const list of [d.tasks, a.records])
+                for (const t of list) if (t.subject === old) t.subject = c.name;
+              a.courses[k] = c;
+            }
+          } else {
+            const old = a.records.find((x) => x.id === k);
+            const x = {
+              id: k || uid(),
+              subject: v.subject,
+              kind,
+              title: v.title.trim(),
+              day: v.day,
+              time: v.time || "",
+              duration: +v.duration || 50,
+              marks: +v.marks || 0,
+              checked: old?.checked || "",
+            };
+            if (old) {
+              for (const t of d.tasks) if (a.links[t.id]?.key.startsWith(k)) t.subject = x.subject;
+              Object.assign(old, x);
+            } else a.records.push(x);
+          }
+        });
+      }
+      /* == BACKLOG AND DEADLINES == */
+      function queue(d) {
+        const jobs = [];
+        for (const t of db.tasks) {
+          if (done(t) || ["PW", "Personal"].includes(t.subject)) continue;
+          if (t.day < today() || (t.day === today() && t.start + t.duration <= minute())) {
+            jobs.push({
+              id: t.id,
+              kind: "Missed",
+              title: t.title,
+              subject: t.subject,
+              duration: t.duration,
+              due: t.day,
+              old: true,
+              key: school().links[t.id]?.key || "",
+            });
+          }
+        }
+        for (const x of school().records) {
+          if (x.kind === "Exam") continue;
+          for (const s of remaining(x)) {
+            if (linked(x.id + s)) continue;
+            if (x.kind === "PW" && x.day && x.day > d) continue;
+            if (
+              x.kind === "PW" &&
+              s === "L" &&
+              x.time &&
+              (x.day > today() || (x.day === today() && mins(x.time) + x.duration > minute()))
+            )
+              continue;
+            jobs.push({
+              after: x.kind === "PW" && x.time && x.day === d ? mins(x.time) + x.duration : 0,
+              key: x.id + s,
+              title: x.kind === "Backlog" ? x.title : words[s] + " · " + x.title,
+              subject: x.subject,
+              kind: x.kind,
+              due: x.day,
+              old: x.kind === "Backlog" || (!!x.day && x.day < today()),
+              duration: x.duration,
+            });
+          }
+        }
+        return jobs;
+      }
+      const sumM = (list) => list.reduce((s, t) => s + t.duration, 0);
+      function weights(d, history, jobs) {
+        const out = Object.create(null);
+        for (const c of school().courses) {
+          const name = c.name;
+          const exam = examsByDate().find((x) => x.subject === name && x.day >= d);
+          const n = exam ? delta(exam.day, d) : Infinity;
+          let w = c.weight * (n <= 3 ? 1.8 : n <= 7 ? 1.5 : n <= 14 ? 1.3 : n <= 30 ? 1.15 : 1);
+          const left = jobs.filter((j) => j.subject === name);
+          if (left.some((j) => j.kind === "Revision" && j.due < d)) w *= 1.25;
+          if (left.some((j) => j.old)) w *= 1.2;
+          if (!history.some((t) => t.subject === name && t.day >= shift(d, -3) && t.day < d))
+            w *= 1.2;
+          const chapters = records("Chapter").filter((x) => x.subject === name);
+          if (
+            chapters.length &&
+            chapters.every((x) => !remaining(x).length) &&
+            !records("Revision").some((x) => x.subject === name && remaining(x).length)
+          )
+            w *= 0.5;
+          out[name] = w;
+        }
+        const total = Object.values(out).reduce((a, b) => a + b, 0);
+        for (const name of courses()) out[name] /= total;
+        return out;
+      }
+      /* == FREE WINDOWS AND PROTECTED BREAKS == */
+      function windowsFor(d, kept, buffer) {
+        const busy = fixed(db, d)
+          .concat(kept)
+          .sort((a, b) => a.start - b.start);
+        let cursor = d === today() ? minute() + 1 : 0;
+        const windows = [];
+        for (const x of busy) {
+          const start = Math.ceil(cursor / 5) * 5,
+            end = Math.floor((x.start - buffer) / 5) * 5;
+          if (end - start >= 20) windows.push({ start, end });
+          cursor = Math.max(cursor, x.start + x.duration + buffer);
+        }
+        return windows;
+      }
+      function capacity(windows, size, buffer) {
+        let total = 0;
+        for (const w of windows) {
+          let left = w.end - w.start;
+          while (left >= 20) {
+            const n = Math.min(size, left);
+            total += n;
+            left -= n + buffer;
+          }
+        }
+        return total;
+      }
+      /* == WEIGHTED ROTATION AND PLAN GENERATION == */
+      function generate(first, week, options) {
+        const days = week ? 7 - ((new Date(first + "T12:00").getDay() + 6) % 7) : 1;
+        const dates = Array.from({ length: days }, (_, i) => shift(first, i));
+        const a = school(),
+          p = db.profile;
+        const buffer = options.buffer,
+          size = options.size;
+        const jobs = queue(first).filter(
+          (j) =>
+            !week || j.old || (j.due && j.due <= dates.at(-1)) || ["PW", "DPP"].includes(j.kind),
+        );
+        const remove = db.tasks.filter(
+          (t) =>
+            !week &&
+            options.replace &&
+            t.day === first &&
+            !done(t) &&
+            !a.links[t.id]?.manual &&
+            a.links[t.id]?.key === "" &&
+            (first !== today() || t.start > minute()),
+        );
+        const kept = db.tasks.filter((t) => !remove.includes(t));
+        const rows = [],
+          changes = [],
+          alerts = [];
+        for (const d of dates) {
+          const existing = kept.filter((t) => t.day === d);
+          const windows = windowsFor(d, existing, buffer);
+          const target = (db.days[d] ? p.holidayTarget : p.schoolTarget) * 60;
+          const committed = sumM(
+            existing.filter(
+              (t) => !["Personal", "PW"].includes(t.subject) && !jobs.some((j) => j.id === t.id),
+            ),
+          );
+          const available = capacity(windows, size, buffer);
+          const budget = Math.min(available, Math.max(0, target - committed));
+          const history = kept
+            .filter(
+              (t) => !jobs.some((j) => j.id === t.id) && !changes.some((c) => c.t.id === t.id),
+            )
+            .concat(changes.map((z) => z.t))
+            .filter(
+              (t) =>
+                t.day >= shift(d, -6) &&
+                t.day <= d &&
+                !["Personal", "PW"].includes(t.subject) &&
+                (t.day >= today() || done(t)),
+            );
+          const ratios = weights(d, history, jobs);
+          const allocation = Object.fromEntries(
+            courses().map((c) => [c, sumM(history.filter((t) => t.subject === c))]),
+          );
+          const total = Object.values(allocation).reduce((x, y) => x + y, 0) + budget;
+          const deficit = (name) =>
+            Math.round(((ratios[name] || 0) * total - (allocation[name] || 0)) / 5) * 5;
+          const row = { day: d, committed, target, available, budget, placed: [], ratios };
+          rows.push(row);
+          let left = budget,
+            oldUsed = 0;
+          const oldLimit = Math.floor(((budget + committed) * 0.2) / 5) * 5;
+          const share = week ? Math.ceil(sumM(jobs) / (days - rows.length + 1) / 5) * 5 : budget;
+          const priority = (j) => {
+            if (j.kind === "Revision" && j.due <= d) return 0;
+            if (j.kind !== "Missed" && j.due && j.due <= shift(d, 1)) return 1;
+            if (j.old) return 4;
+            if (j.kind === "DPP" || j.kind === "PW" || j.kind === "Revision") return 2;
+            return 3;
+          };
+          for (const w of windows) {
+            let start = w.start;
+            while (w.end - start >= 20 && left >= 20) {
+              const space = Math.min(w.end - start, left);
+              const last = existing
+                .concat(row.placed)
+                .filter((t) => t.start < start)
+                .sort((a, b) => b.start - a.start);
+              const following = existing
+                .filter((t) => t.start > start)
+                .sort((x, y) => x.start - y.start);
+              const allowed = (c) =>
+                !(
+                  (last[0]?.subject === c && last[1]?.subject === c) ||
+                  (following[0]?.subject === c && following[1]?.subject === c) ||
+                  (last[0]?.subject === c && following[0]?.subject === c)
+                );
+              const candidates = jobs
+                .filter((j) => {
+                  if (j.after > start || j.duration > space || !allowed(j.subject)) return false;
+                  if (week && budget - left >= share && priority(j) > 1) return false;
+                  if (priority(j) === 4 && oldUsed + j.duration > oldLimit) return false;
+                  if (j.kind === "Chapter") {
+                    const index = phases.Chapter.indexOf(j.key.at(-1));
+                    const earlier = Array.from(phases.Chapter.slice(0, index)).map((s) =>
+                      linked(j.key.slice(0, -1) + s),
+                    );
+                    if (
+                      earlier.some(
+                        (t) =>
+                          t &&
+                          !done(t) &&
+                          (t.day > d || (t.day === d && t.start + t.duration > start)),
+                      )
+                    )
+                      return false;
+                  }
+                  if (
+                    j.kind === "Chapter" &&
+                    jobs.some(
+                      (k) =>
+                        k !== j &&
+                        k.key.slice(0, -1) === j.key.slice(0, -1) &&
+                        phases.Chapter.indexOf(k.key.at(-1)) < phases.Chapter.indexOf(j.key.at(-1)),
+                    )
+                  )
+                    return false;
+                  return true;
+                })
+                .sort(
+                  (x, y) =>
+                    priority(x) - priority(y) ||
+                    (x.due || "9999").localeCompare(y.due || "9999") ||
+                    deficit(y.subject) - deficit(x.subject),
+                );
+              let job = candidates[0];
+              const order = courses()
+                .filter(allowed)
+                .sort((x, y) => deficit(y) - deficit(x));
+              const name = order[0];
+              // Preserve scarce target minutes for a larger, urgent session later in the day.
+              const reserve = jobs.find(
+                (j) =>
+                  priority(j) <= 1 &&
+                  j.duration > space &&
+                  j.duration <= left &&
+                  windows.some((v) => v.start > start && v.end - v.start >= j.duration),
+              );
+              if (
+                reserve &&
+                (!job || priority(job) > 1) &&
+                left - reserve.duration < (job?.duration || Math.min(space, size))
+              )
+                break;
+              if (
+                !week &&
+                job &&
+                priority(job) >= 3 &&
+                name &&
+                deficit(job.subject) <= 0 &&
+                deficit(name) > 0
+              )
+                job = null;
+              if (!job && (week || !name)) break;
+              const sub = job?.subject || name;
+              const soon = examsByDate().find(
+                (x) => x.subject === sub && x.day >= d && delta(x.day, d) <= 30,
+              );
+              const duration =
+                job?.duration ||
+                Math.floor(Math.min(space, size, Math.max(20, deficit(sub))) / 5) * 5;
+              const t = {
+                id: job?.id || uid(),
+                day: d,
+                start,
+                duration,
+                subject: sub,
+                title: job?.title || sub + (soon ? " · Exam revision" : " · Practice"),
+              };
+              if (job) {
+                jobs.splice(jobs.indexOf(job), 1);
+                if (priority(job) === 4) oldUsed += duration;
+                if (job.due && job.due < d)
+                  alerts.push(job.title + " · Original date " + job.due + " → " + d);
+              }
+              row.placed.push(t);
+              changes.push({ t, key: job?.key || "", move: !!job?.id });
+              allocation[sub] = (allocation[sub] || 0) + duration;
+              start += Math.ceil((duration + buffer) / 5) * 5;
+              left -= duration;
+            }
+          }
+          const shortfall = target - committed - sumM(row.placed);
+          if (!week && shortfall > 0)
+            alerts.push(
+              d +
+                " · " +
+                shortfall +
+                " min below target after breaks and rotation. Keep free or adjust the plan.",
+            );
+          for (const t of existing) {
+            const ref = a.links[t.id]?.key;
+            const record = ref && a.records.find((x) => x.id === ref.slice(0, -1));
+            if (record?.day && record.day < d && !done(t))
+              alerts.push(t.title + " · Deadline " + record.day + " precedes its fixed slot.");
+          }
+        }
+        return { first, week, rows, changes, remove, alerts, jobs, options };
+      }
+      /* == REVIEW, APPLY AND UNDO == */
+      function preview(
+        first,
+        week,
+        options = { buffer: school().buffer, size: school().session, replace: false },
+      ) {
+        check(first >= today(), "Choose today or a future date.");
+        proposal = generate(first, week, options);
+        const { rows, changes, remove, alerts, jobs } = proposal;
+        const summary = rows
+          .map(
+            (r) =>
+              '<section class="item"><h3>' +
+              heading(r.day) +
+              "</h3><small>Target " +
+              r.target +
+              " · Existing " +
+              r.committed +
+              " · Free focus " +
+              r.available +
+              " · Added " +
+              sumM(r.placed) +
+              " min</small><p>" +
+              Object.entries(r.ratios)
+                .map(([s, v]) => esc(s) + " " + Math.round(v * 100) + "%")
+                .join(" · ") +
+              "</p>" +
+              (r.placed
+                .map(
+                  (t) =>
+                    '<div class="row"><b>' +
+                    clock(t.start) +
+                    " – " +
+                    clock(t.start + t.duration) +
+                    '</b> <span class="grow">' +
+                    esc(t.title) +
+                    "</span></div>",
+                )
+                .join("") || "<small>No new blocks</small>") +
+              "</section>",
+          )
+          .join("");
+        const body =
+          '<div id="preview">' +
+          "<p>School, PW, meals, sleep, completed tasks and future manual entries stay fixed. Gaps include breaks. Missed tasks move only after approval.</p>" +
+          '<form id="tune">' +
+          '<div class="grid">' +
+          field(
+            "size",
+            "Practice block · minutes",
+            options.size,
+            "number",
+            'min="20" max="90" step="5" required',
+          ) +
+          field(
+            "buffer",
+            "Break / transition · minutes",
+            options.buffer,
+            "number",
+            'min="5" max="30" step="5" required',
+          ) +
+          "</div>" +
+          (week
+            ? ""
+            : '<label class="row">' +
+              '<input style="width:20px;min-height:20px" type="checkbox" name="replace" ' +
+              (options.replace ? "checked" : "") +
+              ">Rebuild future automatic practice only</label>") +
+          submit("Recalculate") +
+          "</form>" +
+          '<p class="summary">' +
+          changes.length +
+          " proposed · " +
+          changes.filter((c) => c.move).length +
+          " moved · " +
+          remove.length +
+          " replaced</p>" +
+          summary +
+          alerts.map((x) => '<p class="bad">' + esc(x) + "</p>").join("") +
+          (jobs.length
+            ? "<h3>Unscheduled · " +
+              jobs.length +
+              "</h3><p>Time, rotation or backlog limit reached. Edit duration or choose another day.</p>" +
+              jobs
+                .map(
+                  (j) =>
+                    '<div class="item">' +
+                    esc(j.title) +
+                    " · " +
+                    j.duration +
+                    " min " +
+                    (j.due
+                      ? " · " + j.due + (j.due <= rows.at(-1).day ? " · Deadline at risk" : "")
+                      : "") +
+                    "</div>",
+                )
+                .join("")
+            : "") +
+          '<div class="row">' +
+          btn("close", "Edit manually") +
+          (changes.length ? btn("apply", "Apply plan", "sparkles", "primary") : "") +
+          "</div></div>";
+        pop.close();
+        modal(week ? "Distribute through Sunday" : "Auto Plan", body);
+        pop.scrollTop = 0;
+      }
+      function applyPlan() {
+        const q = proposal;
+        check(
+          q &&
+            q.first >= today() &&
+            q.changes.every((c) => c.t.day !== today() || c.t.start > minute()),
+          "Time changed. Recalculate first.",
+        );
+        const before = structuredClone({
+          tasks: db.tasks,
+          links: school().links,
+          buffer: school().buffer,
+          session: school().session,
+        });
+        save((d) => {
+          const a = d.academic;
+          a.buffer = q.options.buffer;
+          a.session = q.options.size;
+          for (const x of q.remove) {
+            delete a.links[x.id];
+            d.tasks = d.tasks.filter((t) => t.id !== x.id);
+          }
+          for (const c of q.changes) {
+            if (c.move)
+              Object.assign(
+                d.tasks.find((x) => x.id === c.t.id),
+                c.t,
+              );
+            else {
+              d.tasks.push(c.t);
+              a.links[c.t.id] = { key: c.key, manual: !!c.key };
+            }
+          }
+        });
+        const snapshot = JSON.stringify(db.tasks);
+        page = "My Day";
+        day = q.changes[0].t.day;
+        proposal = null;
+        pop.close();
+        render();
+        $("#scroll").scrollTop = q.changes[0].t.start * 3 - 60;
+        toast("Plan applied", () =>
+          save((d) => {
+            check(snapshot === JSON.stringify(d.tasks), "Tasks changed. Undo unavailable.");
+            d.tasks = before.tasks;
+            Object.assign(d.academic, {
+              links: before.links,
+              buffer: before.buffer,
+              session: before.session,
+            });
+          }),
+        );
+      }
+      function academicAction(a, k) {
+        switch (a) {
+          case "splitTask":
+            splitTask();
+            return true;
+          case "tomorrow": {
+            if (!$("#task").reportValidity()) return true;
+            const f = $("#task").elements;
+            f.day.value = shift(f.day.value || today(), 1);
+            const slot = free(f.day.value, 0, +f.duration.value, editDay || "");
+            check(slot !== null, "No free slot tomorrow");
+            f.start.value = clock(slot);
+            pop.querySelector("output").textContent = "";
+            return true;
+          }
+          case "splitWork": {
+            const x = school().records.find((x) => x.id === k);
+            check(x.kind === "Backlog" && x.duration >= 40);
+            const n = Math.max(2, Math.ceil(x.duration / 50));
+            if (!confirm("Divide into " + n + " independently tracked entries?")) return true;
+            save((d) => {
+              d.academic.records = d.academic.records.filter((y) => y.id !== k);
+              for (let i = 0; i < n; i++)
+                d.academic.records.push(
+                  Object.assign({}, x, {
+                    id: uid(),
+                    duration: Math.floor(x.duration / n) + (i < x.duration % n ? 1 : 0),
+                    title: x.title.slice(0, 44) + " · " + (i + 1) + "/" + n,
+                  }),
+                );
+            });
+            break;
+          }
+          case "tab":
+            tab = k;
+            filter = "";
+            break;
+          case "filter":
+            filter = courses()[k] || "";
+            break;
+          case "course":
+            schoolForm("Subject", k);
+            return true;
+          case "new":
+            schoolForm(k);
+            return true;
+          case "editRecord":
+            schoolForm(school().records.find((x) => x.id === k).kind, k);
+            return true;
+          case "remove": {
+            if (!confirm("Delete this entry? Existing scheduled tasks are kept.")) return true;
+            save((d) => {
+              const a = d.academic;
+              if (editing.kind === "Subject") {
+                const n = a.courses[editing.k].name;
+                check(
+                  a.courses.length > 1 && !d.tasks.concat(a.records).some((x) => x.subject === n),
+                  "Move dependent entries first. Keep at least one subject.",
+                );
+                a.courses.splice(editing.k, 1);
+              } else {
+                a.records = a.records.filter((x) => x.id !== editing.k);
+                for (const l of Object.values(a.links))
+                  if (l.key.startsWith(editing.k)) {
+                    l.key = "";
+                    l.manual = true;
+                  }
+              }
+            });
+            pop.close();
+            break;
+          }
+          case "stage": {
+            const t = linked(k);
+            if (t) {
+              if (done(t)) save((d) => (d.events = d.events.filter((e) => e.task !== t.id)));
+              else complete(t.id);
+            } else
+              save((d) => {
+                const x = d.academic.records.find((x) => x.id === k.slice(0, -1)),
+                  s = k.at(-1);
+                x.checked = x.checked.includes(s) ? x.checked.replace(s, "") : x.checked + s;
+              });
+            break;
+          }
+          case "plan":
+            preview(page === "My Day" ? day : today(), false);
+            return true;
+          case "week":
+            preview(today(), true);
+            return true;
+          case "apply":
+            applyPlan();
+            return true;
+          default:
+            return false;
+        }
+        render();
+        if (a === "filter")
+          document.querySelector("main .card")?.nextElementSibling?.scrollIntoView();
+        return true;
+      }
+      /* == CONFLICT ALTERNATIVES == */
+      function splitTask() {
+        const f = $("#task");
+        if (!f.reportValidity()) return;
+        const v = Object.fromEntries(new FormData(f));
+        check(
+          !school().links[editDay]?.key,
+          "Split the original backlog entry before scheduling it.",
+        );
+        const len = +v.duration;
+        check(len >= 40, "Each part needs at least 20 minutes.");
+        const parts = [],
+          p = school();
+        let left = len;
+        for (let i = 0; i < 7 && left >= 20; i++) {
+          const d = shift(v.day, i);
+          for (const w of windowsFor(
+            d,
+            tasks(d).filter((t) => t.id !== editDay),
+            p.buffer,
+          )) {
+            let start = Math.max(w.start, i ? 0 : mins(v.start));
+            while (left >= 20 && w.end - start >= 20) {
+              let n = Math.min(left, p.session, w.end - start);
+              if (left - n > 0 && left - n < 20) n = left - 20;
+              if (n < 20) break;
+              parts.push({
+                id: !parts.length && editDay ? editDay : uid(),
+                subject: v.subject,
+                title: v.title.trim().slice(0, 69) + " · " + (parts.length + 1),
+                day: d,
+                start,
+                duration: n,
+              });
+              start += n + p.buffer;
+              left -= n;
+            }
+          }
+        }
+        check(!left, "No space within seven days. Choose a shorter task.");
+        check(parts.length > 1, "A single slot fits. Use Find free slot.");
+        if (
+          !confirm(
+            "Apply these parts?\n" +
+              parts
+                .map((t) => t.day + " " + clock(t.start) + " · " + t.duration + " min")
+                .join("\n"),
+          )
+        )
+          return;
+        const before = db.tasks,
+          links = school().links;
+        save((d) => {
+          d.tasks = d.tasks.filter((t) => t.id !== editDay).concat(parts);
+          if (editDay) delete d.academic.links[editDay];
+        });
+        const after = JSON.stringify(db.tasks);
+        pop.close();
+        render(true);
+        toast("Split into " + parts.length + " tasks", () =>
+          save((d) => {
+            check(JSON.stringify(d.tasks) === after, "Tasks changed.");
+            d.tasks = before;
+            d.academic.links = links;
+          }),
+        );
+      }
+
+      /* == PERSISTENCE == */
+      let raw, db;
+      try {
+        check(
+          window.isSecureContext && crypto.subtle && crypto.randomUUID,
+          "Open in a modern browser using HTTPS or localhost.",
+        );
+        raw = localStorage.getItem(K);
+        db = raw ? migrate(JSON.parse(raw)) : fresh();
+      } catch (error) {
+        app.innerHTML =
+          '<section class="setup card"><h1>StudySaathi</h1><p>' +
+          esc(error.message) +
+          "</p>Check browser storage access and app version. Existing records have been left untouched.</section>";
+        throw error;
+      }
+      let locked = !!db.pin,
+        page = "Home",
+        day = today(),
+        last = Date.now(),
+        undo = null,
+        toastId,
+        drag = null,
+        recovery = !!db.timer,
+        editDay,
+        activeDate = today();
+      function save(change) {
+        const next = structuredClone(db);
+        change(next);
+        migrate(next);
+        check(
+          localStorage.getItem(K) === raw,
+          "Another tab changed data. Reload before continuing.",
+        );
+        const str = JSON.stringify(next);
+        localStorage.setItem(K, str);
+        raw = str;
+        db = next;
+      }
+      function toast(msg, back) {
+        clearTimeout(toastId);
+        undo = back;
+        notice.innerHTML = esc(msg) + (back ? btn("undo", "Undo", "undo-2") : "");
+        toastId = setTimeout(() => {
+          notice.textContent = "";
+          undo = null;
+        }, 8000);
+      }
+      function fail(e) {
+        if (pop.open) pop.querySelector("output").textContent = e.message;
+        else toast(e.message);
+      }
+
+      /* == THEME == */
+      const mq = matchMedia("(prefers-color-scheme: dark)");
+      function theme(p = db.profile) {
+        const el = document.documentElement;
+        el.dataset.mode = p.theme === "Auto" ? (mq.matches ? "Dark" : "Light") : p.theme;
+        const a = p.accent.toLowerCase();
+        el.style.setProperty("--accent", "var(--" + a + ")");
+        el.style.setProperty("--press", "var(--" + a + "-pressed)");
+        el.style.setProperty("--tint", "color-mix(in srgb,var(--accent) 10%,var(--card))");
+      }
+      mq.onchange = () => theme();
+      function modal(title, body) {
+        pop.innerHTML =
+          '<div class="spread"><h2>' +
+          title +
+          "</h2>" +
+          btn("close", "✕") +
+          "</div>" +
+          body +
+          '<output class="bad" role="alert"></output>';
+        pop.showModal();
+      }
+      const submit = (t) => '<button class="primary">' + t + "</button>";
+      const restore =
+        '<label>Restore JSON backup<input type="file" accept=".json" id="file"></label>';
+      const pinFields =
+        field(
+          "code",
+          "New PIN · 4 or 6 digits",
+          "",
+          "password",
+          'inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}([0-9]{2})?"',
+        ) +
+        field(
+          "again",
+          "Confirm PIN",
+          "",
+          "password",
+          'inputmode="numeric" autocomplete="new-password"',
+        );
+
+      /* == ONBOARDING == */
+      function fields(i, p) {
+        return [
+          field("name", "Naam (optional)", p.name, "text", 'maxlength="40"') +
+            field("board", "Class · board · stream", p.board, "text", "required") +
+            "<p>Physics · Hard<br>Chemistry · Moderate<br>Biology, Hindi, English · Easy</p>" +
+            "<small>PW Hunkaar · 6 January · Fresh start at 0%</small>",
+          '<div class="grid">' +
+            Object.entries({
+              wake: "Wake up",
+              bed: "Sleep",
+              school: "School starts",
+              end: "School ends",
+              lunch: "Lunch",
+              dinner: "Dinner",
+              pw: "PW starts (optional)",
+              pwEnd: "PW ends (optional)",
+            })
+              .map(([k, v]) => field(k, v, p[k], "time", k.startsWith("pw") ? "" : "required"))
+              .join("") +
+            "</div>" +
+            "<p>Lunch during school is included in school. Meals take 30 min. PW times apply daily when set.</p>",
+          field("exam", "Expected finals month", p.exam, "text", "required") +
+            field(
+              "schoolTarget",
+              "School day · self-study hours",
+              p.schoolTarget,
+              "number",
+              'min="1" max="16" required',
+            ) +
+            field(
+              "holidayTarget",
+              "Holiday · self-study hours",
+              p.holidayTarget,
+              "number",
+              'min="1" max="16" required',
+            ) +
+            "<p>Goal · Class 11 top marks, phir Class 12 ki taiyaari.</p>",
+          select("theme", "Theme", p.theme, themes) +
+            select("accent", "Accent", p.accent, accents) +
+            select("delay", "Auto-lock minutes · 0 means on hide", p.delay, [
+              "0",
+              "1",
+              "5",
+              "15",
+              "30",
+            ]) +
+            "<p>Hinglish · Study, PW, revision, DPP, phone use, prayer, kal ka plan.</p>",
+        ][i];
+      }
+      function setup() {
+        const p = db.profile,
+          i = db.step;
+        return (
+          '<section class="setup">' +
+          brand +
+          '<div class="card hero">' +
+          (!i
+            ? '<div class="tag">RBSE · Class 11</div>' +
+              "<h1>Aaj ki mehnat,<br>kal ki success.</h1>" +
+              "<p>Apni padhai aur daily routine ek jagah plan karo.</p>" +
+              btn("next", "Get started", "arrow-right", "primary") +
+              restore
+            : "<small>STEP " +
+              i +
+              ' / 5</small><progress max="5" value="' +
+              i +
+              '"></progress><h2>' +
+              [
+                "",
+                "Apni profile",
+                "Daily routine",
+                "Study targets",
+                "Apna style",
+                "Review & privacy",
+              ][i] +
+              '</h2><form id="setup">' +
+              (i < 5
+                ? fields(i - 1, p)
+                : "<p>" +
+                  esc(p.board) +
+                  " · " +
+                  esc(p.exam) +
+                  " finals<br>School " +
+                  p.school +
+                  " – " +
+                  p.end +
+                  " · " +
+                  p.schoolTarget +
+                  "h target<br>Holiday " +
+                  p.holidayTarget +
+                  "h · " +
+                  p.theme +
+                  " / " +
+                  p.accent +
+                  "</p><p>Optional PIN · Blank chhodo to skip. Local data and backups are unencrypted.</p>" +
+                  pinFields) +
+              '<div class="spread">' +
+              btn("back", "Back", "arrow-left") +
+              submit(i === 5 ? "Open dashboard" : "Continue") +
+              "</div></form>") +
+          "</div></section>"
+        );
+      }
+
+      /* == TASKS AND COMPLETION EVENTS == */
+      const done = (t) => db.events.some((e) => e.task === t.id),
+        tasks = (d) => db.tasks.filter((t) => t.day === d).sort((a, b) => a.start - b.start);
+      const blocks = (d) =>
+        fixed(db, d)
+          .concat(tasks(d))
+          .sort((a, b) => a.start - b.start);
+      const task = (id) => db.tasks.find((t) => t.id === id);
+      function complete(id) {
+        if (db.events.some((e) => e.task === id)) return;
+        save((d) => d.events.push({ id: uid(), task: id, at: Date.now(), points: 10 }));
+      }
+      const tick = (t) =>
+        btn(
+          "toggle:" + t.id,
+          "",
+          done(t) ? "circle-check" : "circle",
+          done(t) ? "flat good" : "flat",
+        ).replace("type=", 'aria-label="' + (done(t) ? "Undo completion" : "Complete") + '" type=');
+      const heading = (d) =>
+        new Date(d + "T12:00").toLocaleDateString("en-IN", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+        });
+      const empty =
+        "<p>Abhi koi study task nahi hai. Pehla task add karo.</p>" +
+        btn("add", "Add activity", "plus");
+      const elapsed = (t) =>
+        Math.min(
+          1500000,
+          t.accumulatedMs + (t.startTimestamp ? Math.max(0, Date.now() - t.startTimestamp) : 0),
+        );
+      function focus() {
+        const t = db.timer;
+        return (
+          '<div class="card"><div class="tag">' +
+          icon("timer") +
+          ' Quick focus</div><strong id="timer" class="stat">25:00</strong><div class="row">' +
+          (!t
+            ? btn("start", "Start", "play", "primary")
+            : recovery
+              ? btn("recover", "Review interrupted session")
+              : btn(
+                  "pause",
+                  t.startTimestamp ? "Pause" : "Resume",
+                  t.startTimestamp ? "pause" : "play",
+                ) + btn("recover", "Finish")) +
+          "</div></div>"
+        );
+      }
+
+      /* == DASHBOARD == */
+      function home() {
+        const p = db.profile,
+          d = today(),
+          list = tasks(d),
+          n = list.filter(done).length,
+          next =
+            list.find((t) => !done(t) && t.start + t.duration > minute()) ||
+            list.find((t) => !done(t)),
+          total = db.sessions.filter((s) => s.day === d).reduce((a, s) => a + s.ms, 0);
+        return (
+          '<div class="tag">' +
+          heading(d) +
+          "</div><h1>Namaste" +
+          (p.name ? ", " + esc(p.name) : "") +
+          '!</h1><div class="card hero"><small>ABHI KYA KARNA HAI?</small>' +
+          (next
+            ? "<h2>" +
+              esc(next.title) +
+              "</h2><p>" +
+              next.subject +
+              " · " +
+              clock(next.start) +
+              " · " +
+              next.duration +
+              " min</p>"
+            : list.length
+              ? "<h2>Aaj ke tasks complete!</h2>"
+              : "<h2>Chalo, aaj ka plan banate hain.</h2>") +
+          '<div class="row">' +
+          btn("add", "Add activity", "plus", "primary") +
+          btn("My Day", "See timeline", "calendar-days") +
+          btn("plan", "Auto Plan", "sparkles") +
+          '</div></div><div class="grid"><div class="card"><small>Tasks · ' +
+          (db.days[d] ? "Holiday" : "School day") +
+          '</small><b class="stat">' +
+          n +
+          " / " +
+          list.length +
+          '</b><progress value="' +
+          n +
+          '" max="' +
+          (list.length || 1) +
+          '"></progress><p>' +
+          db.events.filter((e) => date(new Date(e.at)) === d).length * 10 +
+          ' task XP today</p></div><div class="card"><small>Focus · ' +
+          (db.days[d] ? p.holidayTarget : p.schoolTarget) +
+          'h target</small><b class="stat">' +
+          Math.floor(total / 60000) +
+          " min</b><p>" +
+          examLine() +
+          "</p></div>" +
+          focus() +
+          '</div><section class="card"><h3>Aaj ke tasks</h3>' +
+          (list
+            .map(
+              (t) =>
+                '<div class="row item">' +
+                tick(t) +
+                '<div class="grow ' +
+                (done(t) ? "done" : "") +
+                '">' +
+                esc(t.title) +
+                "<br><small>" +
+                clock(t.start) +
+                " · " +
+                t.subject +
+                "</small></div>" +
+                btn("edit:" + t.id, "Edit", "pencil", "flat") +
+                "</div>",
+            )
+            .join("") || empty) +
+          "</section><p>Roz thoda progress bhi progress hai.</p>"
+        );
+      }
+
+      /* == TIMELINE == */
+      function timeline() {
+        return (
+          '<div class="spread"><h1>My Day</h1>' +
+          btn("add", "Add activity", "plus", "primary") +
+          '</div><div class="row">' +
+          btn("prev", "‹") +
+          '<input aria-label="Date" style="width:auto" id="day" type="date" value="' +
+          day +
+          '">' +
+          btn("nextDay", "›") +
+          btn("now", "Now", "calendar-clock") +
+          btn("plan", "Auto Plan", "sparkles") +
+          btn("type", db.days[day] ? "Holiday" : "School day", "school") +
+          "</div><p>" +
+          heading(day) +
+          " · Hold grip to move, tap task to edit.</p>" +
+          (!tasks(day).length ? '<div class="row">' + empty + "</div>" : "") +
+          '<div id="scroll"><div id="rail">' +
+          Array.from(
+            { length: 24 },
+            (_, i) => '<span class="hour" style="top:' + i * 180 + 'px">' + pad(i) + ":00</span>",
+          ).join("") +
+          blocks(day)
+            .map((t) => {
+              const text =
+                "<small>" +
+                clock(t.start) +
+                " – " +
+                clock(t.start + t.duration) +
+                "</small><br>" +
+                esc(t.title);
+              return (
+                '<div data-start="' +
+                t.start +
+                '" data-end="' +
+                (t.start + t.duration) +
+                '" class="block" style="top:' +
+                t.start * 3 +
+                "px;height:" +
+                t.duration * 3 +
+                "px;--stripe:var(--" +
+                (t.fixed
+                  ? "personal"
+                  : subjects.includes(t.subject)
+                    ? t.subject.toLowerCase()
+                    : "info") +
+                ')">' +
+                (t.fixed
+                  ? '<div class="grow">' + text + "</div>" + icon("lock-keyhole")
+                  : (done(t)
+                      ? ""
+                      : '<button class="grip" aria-label="Reschedule" data-id="' +
+                        t.id +
+                        '" data-a="edit:' +
+                        t.id +
+                        '">' +
+                        icon("grip-vertical") +
+                        "</button>") +
+                    '<button class="grow ' +
+                    (done(t) ? "done" : "") +
+                    '" data-a="edit:' +
+                    t.id +
+                    '">' +
+                    text +
+                    "</button>" +
+                    tick(t)) +
+                "</div>"
+              );
+            })
+            .join("") +
+          '<div id="now" hidden></div></div></div>'
+        );
+      }
+      function pulse() {
+        const n = $("#now"),
+          m = minute();
+        if (n) {
+          n.hidden = day !== today();
+          n.style.top = m * 3 + "px";
+          n.innerHTML = "<span>" + clock(m) + "</span>";
+          document
+            .querySelectorAll(".block")
+            .forEach((b) =>
+              b.classList.toggle("current", !n.hidden && b.dataset.start <= m && m < b.dataset.end),
+            );
+        }
+        const el = $("#timer");
+        if (el && db.timer) {
+          const s = Math.ceil((1500000 - elapsed(db.timer)) / 1000);
+          el.textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+        }
+      }
+
+      /* == PREFERENCES AND NAVIGATION == */
+      function settings() {
+        return (
+          '<h1>Settings</h1><form class="card" id="prefs">' +
+          [0, 1, 2, 3].map((i) => fields(i, db.profile)).join("") +
+          submit("Save preferences") +
+          '</form><section class="card"><h3>Privacy & backups</h3><div class="row">' +
+          btn("pin", db.pin ? "Change PIN" : "Set PIN", "lock-keyhole") +
+          btn("export", "Export JSON", "download") +
+          "</div><p>Backup mein personal data hai. File safe rakho.</p>" +
+          restore +
+          "</section>"
+        );
+      }
+      function render(keep = false) {
+        const scroll = $("#scroll")?.scrollTop;
+        theme();
+        if (locked) {
+          app.innerHTML =
+            '<section class="setup">' +
+            brand +
+            '<form class="card" id="unlock"><h2>Apna PIN enter karo</h2>' +
+            field("code", "PIN", "", "password", 'required inputmode="numeric" maxlength="6"') +
+            submit("Unlock") +
+            btn("forgot", "Forgot PIN?", "", "flat") +
+            "</form></section>";
+          return;
+        }
+        if (!db.ready) {
+          app.innerHTML = setup();
+          return;
+        }
+        app.innerHTML =
+          "<nav>" +
+          brand +
+          ["Home", "My Day", "Studies", "Exams", "Settings"]
+            .map((a, i) =>
+              btn(
+                a,
+                a,
+                ["house", "calendar-days", "library-big", "clipboard-list", "settings"][i],
+                page === a ? "active" : "",
+              ),
+            )
+            .join("") +
+          (db.pin ? btn("lock", "Lock", "lock-keyhole") : "") +
+          "</nav><main>" +
+          (page === "Home"
+            ? home()
+            : page === "My Day"
+              ? timeline()
+              : page === "Studies"
+                ? studies()
+                : page === "Exams"
+                  ? exams()
+                  : settings()) +
+          "</main>";
+        pulse();
+        if ($("#scroll"))
+          $("#scroll").scrollTop =
+            keep && scroll != null
+              ? scroll
+              : 3 * (day === today() ? minute() : mins(db.profile.wake)) - 90;
+      }
+
+      /* == TASK EDITOR == */
+      function free(d, s, len, skip) {
+        for (let m = Math.ceil(s / 5) * 5; m + len <= 1440; m += 5)
+          if (!blocks(d).some((t) => t.id !== skip && overlap(t, { start: m, duration: len })))
+            return m;
+        return null;
+      }
+      function editor(t, start) {
+        const d = t?.day || (page === "Home" ? today() : day),
+          s =
+            start ??
+            t?.start ??
+            free(d, d === today() ? minute() : 0, 50, "") ??
+            free(d, 0, 50, "") ??
+            480;
+        editDay = t?.id;
+        modal(
+          t ? "Reschedule activity" : "New activity",
+          '<form id="task">' +
+            "<p>Future manual blocks stay pinned during Auto Plan.</p>" +
+            field("title", "Activity", t?.title || "", "text", 'required maxlength="80"') +
+            select("subject", "Subject", t?.subject || choices(db)[0], choices(db)) +
+            field("day", "Date", d, "date", "required") +
+            field("start", "Start", clock(s), "time", "required") +
+            field(
+              "duration",
+              "Minutes",
+              t?.duration || 50,
+              "number",
+              'min="20" max="720" required',
+            ) +
+            '<div class="row">' +
+            submit("Save") +
+            btn("find", "Find free slot") +
+            btn("tomorrow", "Tomorrow") +
+            btn("splitTask", "Split task") +
+            (t ? btn("delete", "Delete", "trash-2", "bad") : "") +
+            "</div></form>",
+        );
+      }
+      function put(t) {
+        const old = task(t.id);
+        const link = db.academic.links[t.id];
+        if (link?.key)
+          check(t.subject === old.subject, "Keep the linked subject or delete the task first.");
+        save((d) => {
+          d.tasks = d.tasks.filter((a) => a.id !== t.id);
+          d.tasks.push(t);
+          if (d.academic.links[t.id]) d.academic.links[t.id].manual = true;
+        });
+        pop.close();
+        render(true);
+        toast(
+          old ? "Activity moved" : "Activity added",
+          old
+            ? () =>
+                save((d) => {
+                  const x = d.tasks.find((a) => a.id === old.id);
+                  check(x && JSON.stringify(x) === JSON.stringify(t) && !done(x), "Task changed");
+                  Object.assign(x, old);
+                  if (link) d.academic.links[t.id] = link;
+                })
+            : null,
+        );
+      }
+
+      /* == PIN SECURITY == */
+      const bytes = (s) => new TextEncoder().encode(s),
+        hex = (b) => Array.from(new Uint8Array(b), (n) => n.toString(16).padStart(2, "0")).join("");
+      const digest = async (s) => hex(await crypto.subtle.digest("SHA-256", bytes(s)));
+      async function verify(code, salt) {
+        const key = await crypto.subtle.importKey("raw", bytes(code), "PBKDF2", false, [
+          "deriveBits",
+        ]);
+        return hex(
+          await crypto.subtle.deriveBits(
+            { name: "PBKDF2", hash: "SHA-256", salt: bytes(salt), iterations: 600000 },
+            key,
+            256,
+          ),
+        );
+      }
+      async function newPin(v) {
+        check(v.code === v.again, "PINs do not match");
+        if (!v.code) return null;
+        check(/^\d{4}(\d{2})?$/.test(v.code), "Use 4 or 6 digits");
+        const salt = uid();
+        return { salt, hash: await verify(v.code, salt), fails: 0, until: 0 };
+      }
+      async function auth(code) {
+        const p = db.pin;
+        if (!p) return;
+        check(
+          Date.now() >= p.until,
+          "Try again in " + Math.ceil((p.until - Date.now()) / 1000) + "s",
+        );
+        const ok = (await verify(code, p.salt)) === p.hash;
+        check(db.pin === p, "Please try again");
+        save((d) => {
+          const x = d.pin;
+          x.fails = ok ? 0 : x.fails + 1;
+          x.until = x.fails < 5 ? 0 : Date.now() + Math.min(900000, 30000 * 2 ** (x.fails - 5));
+        });
+        check(ok, "Incorrect PIN");
+      }
+      function lock() {
+        if (!db.pin) return;
+        pop.close();
+        pop.replaceChildren();
+        pending = null;
+        drag = null;
+        locked = true;
+        toast("");
+        render();
+      }
+
+      /* == BACKUP AND RESTORE == */
+      let pending = null;
+      async function backup() {
+        if (db.pin) {
+          const resume = pop.open;
+          if (resume)
+            await new Promise((r) => {
+              pop.addEventListener("close", r, { once: true });
+              pop.close();
+            });
+          check(!locked);
+          const code = await new Promise((resolve) => {
+            modal(
+              "Verify PIN",
+              "<div>" +
+                field("verify", "PIN", "", "password", 'inputmode="numeric" maxlength="6"') +
+                '<button type="button" id="verifyExport">Export</button></div>',
+            );
+            let value = null;
+            pop.addEventListener("close", () => resolve(value), { once: true });
+            $("#verifyExport").onclick = () => {
+              value = pop.querySelector("input").value;
+              pop.close();
+            };
+          });
+          if (code === null) return;
+          await auth(code);
+          if (resume) pending = null;
+        }
+        check(!locked);
+        const data = structuredClone(db);
+        data.pin = null;
+        const payload = {
+          appName: "StudySaathi",
+          schemaVersion: 2,
+          backupId: uid(),
+          exportedAt: new Date().toISOString(),
+          data,
+        };
+        const checksum = await digest(JSON.stringify(payload));
+        check(!locked);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify({ payload, checksum })], { type: "application/json" }),
+        );
+        a.download =
+          "StudySaathi-Backup-" + today() + "-" + clock(minute()).replace(":", "") + ".json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        toast("Export requested. Check Downloads or Files.");
+      }
+      async function loadBackup(file) {
+        pending = null;
+        check(file.size <= 10000000, "File too large");
+        const { payload, checksum } = JSON.parse(await file.text());
+        check(
+          payload?.appName === "StudySaathi" &&
+            [1, 2].includes(payload.schemaVersion) &&
+            payload.data?.schemaVersion === payload.schemaVersion &&
+            id(payload.backupId) &&
+            Number.isFinite(Date.parse(payload.exportedAt)) &&
+            checksum === (await digest(JSON.stringify(payload))),
+          "Invalid backup or checksum",
+        );
+        check(payload.data?.ready === true && payload.data.pin === null);
+        const data = migrate(payload.data);
+        pop.close();
+        pending = data;
+        modal(
+          "Replace workspace?",
+          "<p>" +
+            data.tasks.length +
+            " tasks · " +
+            data.sessions.length +
+            " sessions · " +
+            esc(payload.exportedAt) +
+            "</p><p>Current data will be replaced." +
+            (locked ? " Set a new PIN after restore." : "") +
+            "</p>" +
+            (!locked && db.ready ? btn("export", "Back up first") : "") +
+            '<form id="restore">' +
+            field("confirm", "Type RESTORE to replace", "", "text", 'required pattern="RESTORE"') +
+            submit("Restore backup") +
+            "</form>",
+        );
+      }
+      document.addEventListener("change", async (e) => {
+        try {
+          if (e.target.id === "file" && e.target.files[0]) {
+            const f = e.target.files[0];
+            e.target.value = "";
+            await loadBackup(f);
+          }
+          if (e.target.id === "day" && validDay(e.target.value)) {
+            day = e.target.value;
+            render();
+          }
+          if (["theme", "accent"].includes(e.target.name))
+            theme(Object.fromEntries(new FormData(e.target.form)));
+        } catch (x) {
+          fail(x);
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.form?.id === "setup" && e.target.type !== "password") {
+          try {
+            sessionStorage.setItem(
+              "draft" + db.step,
+              JSON.stringify(Object.fromEntries(new FormData(e.target.form))),
+            );
+          } catch {}
+        }
+      });
+
+      /* == FORM AND ACTION ROUTING == */
+      let busy = false;
+      document.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        const f = e.target,
+          v = Object.fromEntries(new FormData(f)),
+          b = e.submitter;
+        if (b) b.disabled = true;
+        try {
+          switch (f.id) {
+            case "tune":
+              preview(proposal.first, proposal.week, {
+                buffer: +v.buffer,
+                size: +v.size,
+                replace: !!v.replace,
+              });
+              return;
+            case "academic":
+              academicSave(v);
+              break;
+            case "unlock":
+              await auth(v.code);
+              locked = false;
+              last = Date.now();
+              break;
+            case "setup":
+            case "prefs":
+              if (f.id === "setup" && db.step === 5) {
+                const pin = await newPin(v);
+                save((d) => {
+                  d.ready = true;
+                  d.pin = pin;
+                });
+              } else {
+                for (const k of ["schoolTarget", "holidayTarget"]) if (k in v) v[k] = Number(v[k]);
+                const i = db.step;
+                save((d) => {
+                  Object.assign(d.profile, v);
+                  if (!d.ready) d.step++;
+                });
+                sessionStorage.removeItem("draft" + i);
+                if (db.ready) toast("Preferences saved");
+              }
+              break;
+            case "pin":
+              await auth(v.old);
+              const pin = await newPin(v);
+              check(!locked);
+              save((d) => (d.pin = pin));
+              break;
+            case "task":
+              put({
+                id: editDay || uid(),
+                title: v.title.trim(),
+                day: v.day,
+                start: mins(v.start),
+                duration: Number(v.duration),
+                subject: v.subject,
+              });
+              return;
+            case "restore": {
+              check(pending && v.confirm === "RESTORE");
+              const data = pending;
+              data.pin = locked ? null : db.pin;
+              const next = JSON.stringify(migrate(data));
+              check(localStorage.getItem(K) === raw, "Reload required");
+              localStorage.setItem(K, next);
+              raw = next;
+              db = data;
+              pending = null;
+              locked = false;
+              page = "Home";
+              recovery = !!db.timer;
+              toast("Backup restored");
+              break;
+            }
+            case "reset":
+              check(
+                v.confirm === "RESET" && confirm("Permanently erase all StudySaathi data?"),
+                "Reset cancelled",
+              );
+              localStorage.removeItem(K);
+              for (let i = 1; i <= 5; i++) sessionStorage.removeItem("draft" + i);
+              location.reload();
+              return;
+          }
+          pop.close();
+          render();
+        } catch (x) {
+          fail(x);
+        } finally {
+          busy = false;
+          if (b) b.disabled = false;
+        }
+      });
+      let suppress = 0;
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-a]");
+        if (!b || busy || (Date.now() < suppress && b.classList.contains("grip"))) return;
+        const [a, k] = b.dataset.a.split(":");
+        try {
+          if (a === "close") {
+            pop.close();
+            return;
+          }
+          if (a === "forgot") {
+            modal(
+              "PIN recovery",
+              "<p>Restore an existing backup or erase this local workspace.</p>" +
+                restore +
+                '<form id="reset">' +
+                field(
+                  "confirm",
+                  "Type RESET for permanent deletion",
+                  "",
+                  "text",
+                  'pattern="RESET" required',
+                ) +
+                submit("Erase local data") +
+                "</form>",
+            );
+            return;
+          }
+          if (locked) return;
+          if (academicAction(a, k)) return;
+          switch (a) {
+            case "Home":
+            case "Studies":
+            case "Exams":
+            case "My Day":
+            case "Settings":
+              page = a;
+              day = today();
+              break;
+            case "lock":
+              lock();
+              return;
+            case "next":
+              save((d) => d.step++);
+              break;
+            case "back":
+              save((d) => d.step--);
+              break;
+            case "add":
+              editor();
+              return;
+            case "edit":
+              if (done(task(k))) throw Error("Undo completion before rescheduling");
+              editor(task(k));
+              return;
+            case "toggle":
+              if (done(task(k))) save((d) => (d.events = d.events.filter((x) => x.task !== k)));
+              else complete(k);
+              render(true);
+              return;
+            case "undo":
+              if (undo) undo();
+              toast("Change undone");
+              render(true);
+              return;
+            case "type":
+              save((d) => (d.days[day] = !d.days[day]));
+              render(true);
+              return;
+            case "prev":
+            case "nextDay": {
+              const dt = new Date(day + "T12:00");
+              dt.setDate(dt.getDate() + (a === "prev" ? -1 : 1));
+              day = date(dt);
+              break;
+            }
+            case "now":
+              day = today();
+              break;
+            case "find": {
+              const f = $("#task"),
+                v = Object.fromEntries(new FormData(f));
+              check(validDay(v.day) && time(v.start) && range(+v.duration, 20, 720));
+              const s = free(v.day, mins(v.start), +v.duration, editDay || "");
+              check(s !== null, "No later slot. Choose another day.");
+              f.elements.start.value = clock(s);
+              pop.querySelector("output").textContent = "";
+              return;
+            }
+            case "delete":
+              if (confirm("Delete activity?")) {
+                save((d) => {
+                  d.tasks = d.tasks.filter((x) => x.id !== editDay);
+                  delete d.academic.links[editDay];
+                });
+                pop.close();
+                render(true);
+              }
+              return;
+            case "pin":
+              modal(
+                "PIN settings",
+                '<form id="pin">' +
+                  (db.pin ? field("old", "Current PIN", "", "password", "required") : "") +
+                  pinFields +
+                  "<p>Blank new PIN disables lock.</p>" +
+                  submit("Save PIN") +
+                  "</form>",
+              );
+              return;
+            case "export":
+              await backup();
+              return;
+            case "start":
+              save((d) => {
+                check(!d.timer);
+                d.timer = { id: uid(), startTimestamp: Date.now(), accumulatedMs: 0 };
+              });
+              recovery = false;
+              break;
+            case "pause":
+              save((d) => {
+                const t = d.timer;
+                t.accumulatedMs = elapsed(t);
+                t.startTimestamp = t.startTimestamp ? null : Date.now();
+              });
+              break;
+            case "recover": {
+              if (db.timer.startTimestamp && !recovery)
+                save((d) => {
+                  d.timer.accumulatedMs = elapsed(d.timer);
+                  d.timer.startTimestamp = null;
+                });
+              const t = db.timer,
+                n = elapsed(t);
+              render(true);
+              modal(
+                "Review focus",
+                "<p>Elapsed estimate " +
+                  Math.floor(n / 60000) +
+                  " min · Checkpoint " +
+                  Math.floor(t.accumulatedMs / 60000) +
+                  ' min. Sirf actual study time save karo.</p><div class="row">' +
+                  (n < 1500000 ? btn("resume", "Resume") : "") +
+                  btn("record", "Save elapsed") +
+                  btn("partial", "Save checkpoint") +
+                  btn("discard", "Discard") +
+                  "</div>",
+              );
+              return;
+            }
+            case "resume":
+              save((d) => {
+                d.timer.accumulatedMs = elapsed(d.timer);
+                d.timer.startTimestamp = Date.now();
+              });
+              recovery = false;
+              pop.close();
+              break;
+            case "record":
+            case "partial":
+            case "discard":
+              save((d) => {
+                const t = d.timer,
+                  ms = a === "record" ? elapsed(t) : t.accumulatedMs;
+                if (a !== "discard" && ms) d.sessions.push({ id: t.id, day: today(), ms });
+                d.timer = null;
+              });
+              pop.close();
+              recovery = false;
+              break;
+          }
+          render();
+        } catch (x) {
+          fail(x);
+        }
+      });
+
+      /* == DRAG RESCHEDULING == */
+      function moveDrag() {
+        if (!drag?.active) return;
+        const g = drag,
+          sc = $("#scroll"),
+          r = sc.getBoundingClientRect();
+        sc.scrollTop += g.y < r.top + 35 ? -8 : g.y > r.bottom - 35 ? 8 : 0;
+        g.start = Math.round((g.y - $("#rail").getBoundingClientRect().top - g.offset) / 15) * 5;
+        g.bad =
+          g.start < 0 ||
+          g.start + g.t.duration > 1440 ||
+          blocks(day).some(
+            (x) => x.id !== g.t.id && overlap(x, { start: g.start, duration: g.t.duration }),
+          );
+        g.el.style.top = g.start * 3 + "px";
+        g.el.classList.toggle("invalid", g.bad);
+        g.el.querySelector("small").textContent =
+          g.start >= 0 ? clock(g.start) + " · " + (g.bad ? "Conflict" : "Move") : "Outside day";
+        requestAnimationFrame(moveDrag);
+      }
+      document.addEventListener("pointerdown", (e) => {
+        const b = e.target.closest(".grip");
+        if (!b || drag) return;
+        b.setPointerCapture(e.pointerId);
+        const el = b.parentElement,
+          g = (drag = {
+            pointer: e.pointerId,
+            t: task(b.dataset.id),
+            el,
+            y: e.clientY,
+            offset: e.clientY - el.getBoundingClientRect().top,
+          });
+        setTimeout(() => {
+          if (g === drag) {
+            g.active = true;
+            el.classList.add("moving");
+            moveDrag();
+          }
+        }, 350);
+      });
+      document.addEventListener("pointermove", (e) => {
+        if (drag?.pointer === e.pointerId) drag.y = e.clientY;
+      });
+      function release(e) {
+        const g = drag;
+        if (!g || e.pointerId !== g.pointer) return;
+        drag = null;
+        if (!g.active) return;
+        suppress = Date.now() + 450;
+        const r = $("#scroll").getBoundingClientRect();
+        if (
+          e.type === "pointercancel" ||
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom ||
+          g.start === g.t.start
+        ) {
+          render(true);
+          return;
+        }
+        try {
+          if (g.bad) {
+            render(true);
+            editor(g.t);
+            fail(Error("Conflict. Find a free slot or change date."));
+            return;
+          }
+          const t = structuredClone(g.t);
+          t.start = g.start;
+          put(t);
+        } catch (x) {
+          render(true);
+          fail(x);
+        }
+      }
+      document.addEventListener("pointerup", release);
+      document.addEventListener("pointercancel", release);
+
+      /* == LOCK AND TIMER CHECKPOINTS == */
+      function idle() {
+        if (
+          db.pin &&
+          !locked &&
+          +db.profile.delay &&
+          Date.now() - last >= +db.profile.delay * 60000
+        )
+          lock();
+      }
+      for (const ev of ["pointerdown", "keydown", "wheel"])
+        document.addEventListener(
+          ev,
+          () => {
+            idle();
+            last = Date.now();
+          },
+          true,
+        );
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && db.pin && db.profile.delay === "0") lock();
+        idle();
+        pulse();
+      });
+      window.addEventListener("storage", (e) => {
+        if (e.key === K) location.reload();
+      });
+      setInterval(() => {
+        idle();
+        pulse();
+        if (today() !== activeDate && !pop.open && !drag) {
+          activeDate = today();
+          if (page !== "Settings" && db.ready) render(true);
+        }
+      }, 1000);
+      setInterval(() => {
+        if (
+          db.timer?.startTimestamp &&
+          !recovery &&
+          !locked &&
+          !pop.open &&
+          elapsed(db.timer) < 1500000
+        ) {
+          try {
+            save((d) => {
+              const t = d.timer;
+              t.accumulatedMs = elapsed(t);
+              t.startTimestamp = Date.now();
+            });
+          } catch (e) {
+            fail(e);
+          }
+        }
+      }, 15000);
+      render();
+      if (!db.ready && db.step && db.step < 5) {
+        const draft = JSON.parse(sessionStorage.getItem("draft" + db.step) || "{}");
+        for (const [k, v] of Object.entries(draft))
+          if ($("#setup").elements.namedItem(k)) $("#setup").elements.namedItem(k).value = v;
+      }
+    </script>
+  </body>
+</html>
