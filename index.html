@@ -6099,7 +6099,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           case "qzs": {
             const ci = +k;
             let pool, label, n = 8;
-            if (ci === -2) {
+            if (ci === -3) {
+              pool = BANK.filter((b) => db.practice.quiz.slice(-15).some((r) => (r.w || []).some((t) => b[1].slice(0, 60) === t)));
+              if (!pool.length) { toast("Koi galat sawal pending nahi 🎉"); return; }
+              pool = pool.slice().sort(() => Math.random() - 0.5);
+              label = "Galti Drill"; n = Math.min(12, pool.length);
+            } else if (ci === -2) {
               const pick = (pre, cnt) => BANK.filter((b) => b[0].indexOf(pre) === 0).slice().sort(() => Math.random() - 0.5).slice(0, cnt);
               pool = pick("Chem:", 8).concat(pick("Bio:", 8)).concat(BANK.filter((b) => b[0].indexOf("Chem:") && b[0].indexOf("Bio:")).slice().sort(() => Math.random() - 0.5).slice(0, 8));
               pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -6121,7 +6126,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           case "qznext": {
             if (!qz) return;
             if (qz.i + 1 < qz.qs.length) { qz.i++; qz.sel = null; }
-            else { const secs = Math.round((Date.now() - (qz.t0 || Date.now())) / 1000); const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length, s: secs }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) confetti(); toast(qz.ch + " · " + r.score + "/" + r.total + " · " + Math.floor(secs / 60) + "m " + (secs % 60) + "s"); qz = null; }
+            else { const secs = Math.round((Date.now() - (qz.t0 || Date.now())) / 1000); const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length, s: secs, w: qz.wrong.map((i) => qz.qs[i][1].slice(0, 60)) }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) confetti(); toast(qz.ch + " · " + r.score + "/" + r.total + " · " + Math.floor(secs / 60) + "m " + (secs % 60) + "s"); qz = null; }
             render(true); return;
           }
           case "cflip": qzFlip = !qzFlip; render(true); return;
@@ -6637,7 +6642,9 @@ function analyticsView() {
 function quizBody() {
   if (!qz) {
     const best = db.practice.quiz.slice(-6).reverse();
-    return '<div class="card"><span class="tag">Full mock 🧪</span><h3>PCB Mock · 24 sawal</h3><p>Physics + Chemistry + Biology mixed, exam jaisa. Timer chalega — result par time bhi dikhega. HY se pehle har Sunday ek mock maaro.</p><div class="row">' + btn("qzs:-2", "PCB Mock shuru karo", "timer", "primary") + "</div></div>" +
+    const wrongQs = BANK.filter((b) => db.practice.quiz.slice(-15).some((r) => (r.w || []).some((t) => b[1].slice(0, 60) === t)));
+    return (wrongQs.length ? '<div class="card"><span class="tag">Galti drill 🔁</span><h3>' + wrongQs.length + ' galat kiye sawal</h3><p>Pichhle attempts me jo sawal galti hue — wahi dobara. Active recall ka sabse tez tarika.</p><div class="row">' + btn("qzs:-3", "Retry galat sawal", "refresh-cw", "") + "</div></div>" : "") +
+      '<div class="card"><span class="tag">Full mock 🧪</span><h3>PCB Mock · 24 sawal</h3><p>Physics + Chemistry + Biology mixed, exam jaisa. Timer chalega — result par time bhi dikhega. HY se pehle har Sunday ek mock maaro.</p><div class="row">' + btn("qzs:-2", "PCB Mock shuru karo", "timer", "primary") + "</div></div>" +
       '<div class="row">' + btn("qzs:-1", "Mixed set", "sparkles", "chip on") + CHS.map((c, i) => btn("qzs:" + i, c, "", "chip")).join("") + "</div>" +
       '<div class="card"><h3>Recent attempts</h3>' + (best.length ? best.map((q) => "<p>" + esc(q.ch) + " · <b class='tnum'>" + q.score + "/" + q.total + "</b>" + (q.s ? " · <small class='tnum'>" + Math.floor(q.s / 60) + "m" + (q.s % 60) + "s</small>" : "") + " · " + q.day + "</p>").join("") : "<p>Abhi koi attempt nahi — Mixed set se shuru karo.</p>") + "</div>" +
       guruLine();
