@@ -1,0 +1,21 @@
+{
+  "name": "StudySaathi — Aaj ki mehnat, kal ki success",
+  "short_name": "StudySaathi",
+  "description": "Personal study + life planning app: schedule, focus, habits, exams, PYQ practice.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F111A",
+  "theme_color": "#7c3aed",
+  "lang": "hi-Latn",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Start Focus", "url": "./#focus", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Aaj ka Plan", "url": "./#day", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

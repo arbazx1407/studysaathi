@@ -2141,7 +2141,48 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
           border-top-color: var(--accent);
         }
       }
-    </style>
+    
+/* == WAVE v4: kit components == */
+.tnum{font-variant-numeric:tabular-nums}
+main{animation:pgfade var(--d2) var(--ease, cubic-bezier(.22,1,.36,1)) both}
+@keyframes pgfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grow{flex:1 1 auto;min-width:0}
+.gwrap{position:relative;width:210px;height:210px;margin:4px auto}
+.gwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.gdisc{position:absolute;inset:0;margin:auto;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 72%,#000),#0b0d14 72%);box-shadow:0 0 26px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 0 20px #0009}
+.gdisc b{font-size:27px;line-height:1}.gdisc small{color:#fffc;font-size:10px;letter-spacing:.08em}
+.gsub{text-align:center;margin:6px 0 0;font-size:13px;color:var(--secondary)}
+.hmwrap{background:color-mix(in srgb,var(--accent) 13%,var(--card));border-radius:16px;padding:12px}
+.hm{display:grid;grid-template-columns:16px repeat(18,1fr);gap:4px;align-items:center}
+.hm b{font-size:10px;color:var(--secondary);text-align:right;padding-right:3px;font-weight:600}
+.hm i{aspect-ratio:1;border-radius:4.5px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.hm i.v1{background:color-mix(in srgb,var(--accent) 26%,transparent)}.hm i.v2{background:color-mix(in srgb,var(--accent) 48%,transparent)}
+.hm i.v3{background:color-mix(in srgb,var(--accent) 72%,transparent)}.hm i.v4{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bcard{background:var(--tint,var(--card));border-radius:16px;padding:14px;position:relative;min-height:112px;border:1px solid var(--border)}
+.bcard small{display:block;color:var(--secondary)}
+.bcard b{font-size:24px;display:inline-block;margin-top:8px}
+.bcard .un{font-size:13px;color:var(--secondary);font-weight:600}
+.bcard .ic{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--accent) 24%,var(--card))}
+.bcard svg.sp{position:absolute;right:12px;top:12px;width:66px;height:30px;stroke:var(--secondary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bcard svg.sp circle{fill:var(--accent);stroke:none}
+.stage{border-radius:16px;background:radial-gradient(circle at 50% 38%,#f4f6f8,#e2e6ea 78%);display:grid;place-items:center;padding:8px;flex:0 0 auto}
+.stage img{width:100%;height:auto;animation:cfloat 3.5s ease-in-out infinite alternate;filter:drop-shadow(0 8px 12px #0003)}
+@keyframes cfloat{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.bub{position:relative;background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid var(--border);border-radius:14px;padding:9px 12px;font-size:14px}
+.bub::before{content:"";position:absolute;top:-6px;left:22px;width:11px;height:11px;background:inherit;border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}
+.comp{display:flex;gap:12px;align-items:center;margin:10px 0}
+#cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+#cf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;background:var(--c);left:var(--x);animation:cfall 1.1s ease-in forwards}
+@keyframes cfall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+nav button.active{position:relative}
+nav button.active::after{content:"";position:absolute;left:20%;right:20%;bottom:6px;height:3px;border-radius:2px;background:currentColor;animation:pillin var(--d2,200ms) cubic-bezier(.22,1,.36,1) both}
+@keyframes pillin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.stage img,#cf i,main,nav button.active::after{animation:none!important}}
+@media(max-width:560px){.bento{grid-template-columns:1fr 1fr}.gwrap{width:180px;height:180px}.gdisc{width:100px;height:100px}.gdisc b{font-size:23px}}
+</style>
+  <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#7c3aed">
   </head>
   <body>
     <!--ISC License
@@ -2159,7 +2200,7 @@ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
---><svg width="0" height="0" style="position: absolute" aria-hidden="true">
+--><svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></symbol>
       <symbol id="i-book-open-check" viewBox="0 0 24 24">
         <path d="M12 21V7" />
         <path d="m16 12 2 2 4-4" />
@@ -2474,9 +2515,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         delay: "5",
       };
       const fresh = () => ({
-        schemaVersion: 3,
+        schemaVersion: 4,
         academic: seed(),
         productivity: productivity(),
+        practice: practice0(),
+        att: { days: {} },
+        ritual: {},
+        refl: {},
+        sounds: { kind: "off", vol: 0.5 },
+        say: { g: 0, s: 0 },
         profile: structuredClone(defaults),
         ready: false,
         step: 0,
@@ -2526,7 +2573,16 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
 
         if (d?.schemaVersion === 2) upgradeClock(d);
-        check(d && d.schemaVersion === 3, "Unsupported schema version");
+        if (d?.schemaVersion === 3) {
+          d.practice = practice0();
+          d.att = { days: {} };
+          d.ritual = {};
+          d.refl = {};
+          d.sounds = { kind: "off", vol: 0.5 };
+          d.say = { g: 0, s: 0 };
+          d.schemaVersion = 4;
+        }
+        check(d && d.schemaVersion === 4, "Unsupported schema version");
         const p = d.profile;
         const exact = (o, keys) =>
           o && Object.keys(o).length === keys.length && keys.every((k) => Object.hasOwn(o, k));
@@ -2850,6 +2906,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           "</h2>" +
           btn("plan", "Generate revision plan", "sparkles") +
           "</div>" +
+          ritualCard() +
           (records("Exam")
             .sort((a, b) => (a.day || "9999").localeCompare(b.day || "9999"))
             .map(card)
@@ -4640,7 +4697,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               )
               .join("") +
             btn("custom", "Custom", "settings") +
-            "</div>";
+            "</div>" +
+            soundRow();
         const history = db.sessions
           .slice()
           .reverse()
@@ -4665,7 +4723,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           )
           .join("");
         return (
-          "<h1>Focus room</h1>" +
+          "<h1>Focus room</h1>" + guruLine() +
           preferences +
           '<section class="card hero centeredText"><span class="tag">' +
           (t ? modeName[t.mode] : "Focus") +
@@ -4888,7 +4946,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return true;
       }
       /* == RESPONSIVE NAVIGATION == */
-      const extraItems = ["Habits", "Exams", "Goals", "Rewards", "Settings"];
+      const extraItems = ["Habits", "Exams", "Goals", "Rewards", "Analytics", "Practice", "Settings"];
       const navIcons = {
         Home: "house",
         "My Day": "calendar-days",
@@ -4898,6 +4956,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         Exams: "clipboard-list",
         Goals: "target",
         Rewards: "trophy",
+        Analytics: "bar-chart-3",
+        Practice: "graduation-cap",
         Settings: "settings",
         More: "menu",
       };
@@ -5284,7 +5344,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           heading(d) +
           "</div><h1>Namaste" +
           (p.name ? ", " + esc(p.name) : "") +
-          '!</h1><div class="card hero"><small>ABHI KYA KARNA HAI?</small>' +
+          '!</h1>' + skellyLine() + '<div class="card hero"><small>ABHI KYA KARNA HAI?</small>' +
           (next
             ? "<h2>" +
               esc(next.title) +
@@ -5302,7 +5362,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("My Day", "See timeline", "calendar-days") +
           btn("plan", "Auto Plan", "sparkles") +
-          '</div></div><div class="grid"><div class="card"><small>Tasks · ' +
+          '</div></div>' + ssGaugeRow() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
           '</small><b class="stat">' +
           n +
@@ -5630,6 +5690,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             Exams: exams,
             Goals: goalView,
             Rewards: rewardView,
+            Analytics: analyticsView,
+            Practice: practiceView,
             Settings: settings,
           }[page]() +
           "</main>";
@@ -6016,6 +6078,62 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (productivityAction(a, k)) return;
           if (academicAction(a, k)) return;
           switch (a) {
+          case "pt": ptab = k; qzFlip = false; render(true); return;
+          case "qzs": {
+            const ci = +k; const pool = ci < 0 ? BANK : BANK.filter((b) => b[0] === CHS[ci]);
+            const qs = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(8, pool.length));
+            qz = { ch: ci < 0 ? "Mixed" : CHS[ci], qs, i: 0, sel: null, score: 0, wrong: [] };
+            render(true); return;
+          }
+          case "qz": {
+            if (!qz || qz.sel != null) return;
+            qz.sel = +k;
+            if (qz.sel === qz.qs[qz.i][3]) qz.score++; else qz.wrong.push(qz.i);
+            render(true); return;
+          }
+          case "qznext": {
+            if (!qz) return;
+            if (qz.i + 1 < qz.qs.length) { qz.i++; qz.sel = null; }
+            else { const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) confetti(); qz = null; }
+            render(true); return;
+          }
+          case "cflip": qzFlip = !qzFlip; render(true); return;
+          case "cd": {
+            if (!curCard) return;
+            const g = +k, cid = curCard.id;
+            save((d) => { const c = d.practice.cards.find((x) => x.id === cid); c.box = g === 0 ? 0 : Math.min(4, c.box + g); c.due = addDays(today(), SRS[c.box]); });
+            curCard = null; qzFlip = false;
+            render(true); return;
+          }
+          case "cnew": {
+            if (db.practice.cseed >= FCARDS.length) return;
+            save((d) => { const f = FCARDS[d.practice.cseed++]; d.practice.cards.push({ id: crypto.randomUUID(), ch: f[0], front: f[1], back: f[2], box: 0, due: today() }); });
+            render(true); return;
+          }
+          case "dbadd": {
+            const q = document.getElementById("dbq")?.value.trim();
+            if (!q) { toast("Pehle sawal likho"); return; }
+            save((d) => { d.practice.doubts.push({ id: crypto.randomUUID(), q, sub: "General", day: today(), stat: false }); });
+            render(true); return;
+          }
+          case "dbsolve": { save((d) => { const d2 = d.practice.doubts.find((x) => x.id === k); if (d2) d2.stat = !d2.stat; }); render(true); return; }
+          case "dbdel": { save((d) => { d.practice.doubts = d.practice.doubts.filter((x) => x.id !== k); }); render(true); return; }
+          case "att": {
+            const [day2, v] = k.split(".");
+            save((d) => { const rec = (d.att.days[day2] = d.att.days[day2] || { s: "-", pw: null }); if (v === "pw") rec.pw = !rec.pw; else rec.s = v; });
+            render(true); return;
+          }
+          case "rit": {
+            const [eid, ix] = k.split(".");
+            save((d) => { const r = (d.ritual[eid] = d.ritual[eid] || {}); r[ix] = !r[ix]; });
+            render(true); return;
+          }
+          case "snd": save((d) => { d.sounds.kind = k; }); setSound(k); render(true); return;
+          case "sh": shareCard(); return;
+          case "rfsave": { const wk2 = "W" + Math.ceil((new Date(today() + "T12:00:00") - new Date(new Date(today() + "T12:00:00").getFullYear(), 0, 1)) / 604800000), rv2 = document.getElementById("refl")?.value || ""; save((d) => { d.refl[wk2] = rv2; }); toast("Reflection save ho gayi"); return; }
+
+            case "Analytics":
+            case "Practice":
             case "Home":
             case "Studies":
             case "Exams":
@@ -6234,6 +6352,226 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             fail(e);
           }
       }, 15000);
+
+/* == WAVE v4 MODULE: analytics + practice + companions + sounds + rituals == */
+const BANK = [["Units & Measurement", "Parallax second door se door ka kon sa measurement hota hai?", ["Distance", "Angle", "Mass", "Time"], 1, "Parallax angle se hi astronomical distances nikalti hain."], ["Units & Measurement", "[M L T^-2] ka dimensional formula kis ka hai?", ["Force", "Energy", "Power", "Momentum"], 0, "F=ma → kg·m/s² = M L T^-2."], ["Units & Measurement", "0.00340 me significant figures kitne hain?", ["2", "3", "4", "5"], 1, "Leading zeros count nahi hote: 3,4,0 = 3 sig figs."], ["Units & Measurement", "Light year kis quantity ka unit hai?", ["Time", "Distance", "Speed", "Intensity"], 1, "Jo doori light ek saal me tay kare = distance."], ["Units & Measurement", "Do quantities 12.5 + 0.75 add karein (sig fig rules ke hisab se decimal places):", ["13.25", "13.2", "13.3", "13"], 2, "Addition me least decimal places (1) rakhte hain: 13.25 → 13.3? (0.75 me 2, 12.5 me 1 decimal → result 1 decimal: 13.2/13.3 me se round: 13.25 → 13.2 (round-half-even) — RBSE key: 13.2"], ["Units & Measurement", "Error propagation: Z = A·B ho to relative error ΔZ/Z = ?", ["ΔA/ΔB", "ΔA/A + ΔB/B", "ΔA/A · ΔB/B", "(ΔA+ΔB)/AB"], 1, "Gunah/bhag me relative errors judte hain."], ["Units & Measurement", "1 parsec ≈ kitne light year?", ["3.26", "1.5", "10", "0.31"], 0, "1 pc = 3.26 ly."], ["Units & Measurement", "Vernier calipers ka least count (1 MSD = 1 mm, 10 VD = 9 MSD):", ["0.1 mm", "0.01 mm", "1 mm", "0.9 mm"], 0, "LC = 1 MSD − 1 VSD = 0.1 mm."], ["Motion in a Straight Line", "Car 40 km/h se ja kar 60 km/h se wapas — average speed?", ["48 km/h", "50 km/h", "52 km/h", "45 km/h"], 0, "Harmonic mean: 2·40·60/100 = 48."], ["Motion in a Straight Line", "v–t graph ka area kya deta hai?", ["Acceleration", "Displacement", "Jerk", "Speed"], 1, "Area under v-t = displacement."], ["Motion in a Straight Line", "Ball upar phenki — top point par:", ["v=0, a=0", "v=0, a=g neeche", "v=max, a=g", "v=g, a=0"], 1, "Speed zero, par gravity acceleration baaki."], ["Motion in a Straight Line", "s = ut + ½at² kis condition me valid?", ["Constant a", "Constant v", "Koi bhi motion", "Circular"], 0, "Sirf uniform acceleration."], ["Motion in a Straight Line", "Free fall me 3 sec baad speed (g=10):", ["10 m/s", "20", "30", "45"], 2, "v = gt = 30 m/s."], ["Motion in a Straight Line", "Uniform motion me x–t graph:", ["Parabola", "Straight line", "Circle", "Hyperbola"], 1, "Constant slope = constant v."], ["Motion in a Straight Line", "Retardation ka matlab:", ["Negative speed", "Acceleration opposite to v", "Zero a", "Constant v"], 1, "Deceleration = a, v ke opposite."], ["Motion in a Straight Line", "300 m track par 1 lap — displacement?", ["300 m", "0", "150 m", "600 m"], 1, "Start=end → displacement zero."], ["Motion in a Plane", "Projectile me horizontal velocity:", ["Badhta hai", "Ghat ta hai", "Constant", "Zero"], 2, "Air resistance ignore → ux constant."], ["Motion in a Plane", "45° par range maximum kyun?", ["sin 90° = 1", "cos 45° = 1", "g kam", "Speed zyada"], 0, "R = u²sin2θ/g; θ=45 → sin90=1."], ["Motion in a Plane", "Do vectors 3 aur 4, angle 90° — resultant?", ["7", "5", "1", "12"], 1, "√(9+16)=5."], ["Motion in a Plane", "Circular motion me centripetal acceleration direction:", ["Tangent", "Centre ki or", "Bahar", "Speed ki or"], 1, "Hamesha centre ki taraf."], ["Motion in a Plane", "Projectile ka time of flight (u, θ):", ["u sinθ/g", "2u sinθ/g", "u²sin2θ/g", "2u cosθ/g"], 1, "T = 2u sinθ / g."], ["Motion in a Plane", "Relative velocity: same direction me A(60) aur B(45) — A ke liye B?", ["15 m/s? km/h", "105", "−15", "0"], 0, "60−45 = 15 km/h aage."], ["Motion in a Plane", "River-swimmer: shortest time ke liye kaise tairna?", ["Downstream", "Current ke perpendicular", "Upstream", "45° par"], 1, "Time shortest jab velocity current ke ⊥."], ["Motion in a Plane", "a = v²/r ka unit?", ["m/s", "m/s²", "1/s", "m²/s"], 1, "Acceleration ka SI unit m/s²."], ["Laws of Motion", "Inertia kis par depend karta hai?", ["Speed", "Mass", "Force", "Shape"], 1, "Mass = inertia ka measure."], ["Laws of Motion", "Bus rukte hi aage jhanka — kaun sa law?", ["1st", "2nd", "3rd", "Gravitation"], 0, "Inertia of motion."], ["Laws of Motion", "F = 10 N, m = 2 kg → a?", ["5 m/s²", "20", "0.2", "12"], 0, "a = F/m = 5."], ["Laws of Motion", "Action-reaction pair kab cancel nahi karte?", ["Alag bodies par", "Same body par", "Dono barabar", "Kabhi nahi"], 0, "Do alag objects par lagte hain."], ["Laws of Motion", "Friction ka direction:", ["Motion ke saath", "Motion ke against (relative)", "Upar", "Mass ki or"], 1, "Relative motion ka virodh."], ["Laws of Motion", "Momentum ka unit:", ["kg·m/s", "N·s²", "kg·m²/s", "J/s"], 0, "p = mv."], ["Laws of Motion", "Impulse = ?", ["F·t = Δp", "m·a", "F/d", "v·t"], 0, "Impulse momentum change ke barabar."], ["Laws of Motion", "Lift upar 2 m/s² se jaaye — apparent weight:", ["Kam", "Zyada", "Barabar", "Zero"], 1, "N = m(g+a)."], ["Work, Energy & Power", "W = F·s·cosθ; θ=90° par work?", ["Max", "Zero", "Negative", "Fs"], 1, "Cos90 = 0."], ["Work, Energy & Power", "KE double speed par kitni?", ["2x", "4x", "√2 x", "Same"], 1, "KE ∝ v²."], ["Work, Energy & Power", "Conservative force ka example:", ["Friction", "Gravity", "Air drag", "Viscous"], 1, "Path independent."], ["Work, Energy & Power", "1 kWh = ? J", ["3.6×10⁶", "3.6×10³", "10⁶", "36×10⁵? dono"], 0, "3.6 MJ."], ["Work, Energy & Power", "Power ka unit:", ["Watt", "Joule", "Newton", "Pascal"], 0, "J/s = W."], ["Work, Energy & Power", "Spring PE = ?", ["½kx²", "kx", "½mv²", "mgh"], 0, "Elastic PE."], ["Work, Energy & Power", "Collision elastic me conserve:", ["Sirf momentum", "Momentum + KE", "Sirf KE", "Kuch nahi"], 1, "Dono conserve."], ["Work, Energy & Power", "m=2 kg, h=5 m, g=10 → PE?", ["10 J", "50 J", "100 J", "20 J"], 2, "mgh = 100 J."], ["Rotational Motion", "Torque = ?", ["r × F", "m·a", "F/d", "I·v"], 0, "τ = rF sinθ."], ["Rotational Motion", "Ring ka I (axis ⊥ centre):", ["MR²", "½MR²", "2/5 MR²", "2/3 MR²"], 0, "Ring: MR²."], ["Rotational Motion", "Angular momentum conserve kab?", ["τ ext = 0", "F = 0", "v const", "I const"], 0, "No external torque."], ["Rotational Motion", "Skater hands fold kare to spin tez — kyun?", ["I kam, ω zyada", "I zyada", "m kam", "g kam"], 0, "L = Iω constant."], ["Rotational Motion", "Solid sphere ka I:", ["2/5 MR²", "½MR²", "MR²", "3/5 MR²"], 0, "2/5 MR²."], ["Rotational Motion", "ω ka unit:", ["rad/s", "m/s", "Hz·s", "rev"], 0, "Radians per second."], ["Rotational Motion", "Centre of mass of uniform rod:", ["Middle", "End", "1/4 point", "Bahar"], 0, "Beech me."], ["Rotational Motion", "Rolling me KE total = ?", ["Sirf translational", "Trans + rotational", "Sirf rotational", "Zero"], 1, "Dono ka jog."], ["Gravitation", "g earth ke centre par:", ["9.8", "0", "Max", "4.9"], 1, "Andar net pull zero."], ["Gravitation", "Kepler ka 3rd law:", ["T² ∝ r³", "T ∝ r", "T² ∝ r", "r³ ∝ T"], 0, "Harmonic law."], ["Gravitation", "Escape velocity earth ≈", ["11.2 km/s", "7.9", "3.1", "24.9"], 0, "√(2gR)."], ["Gravitation", "Orbit me satellite ka speed (v₀):", ["√(gR²/r)", "√(gr)", "gR", "√(2gR)"], 0, "v₀ = √(GM/r) = √(gR²/r)."], ["Gravitation", "Mass double, distance double — force?", ["Same", "2x", "4x", "½"], 0, "(2)/(2²)=1/2? wait: F∝m1m2/r²: dono mass double →4, r double →/4 = same"], ["Gravitation", "Weight moon par earth ka:", ["1/6", "1/2", "6x", "1/3"], 0, "g moon ≈ g/6."], ["Gravitation", "G ka unit:", ["N·m²/kg²", "N/kg", "m³/s²", "N·m/kg"], 0, "Universal constant."], ["Gravitation", "Geostationary satellite ki period:", ["24 h", "12 h", "48 h", "1 h"], 0, "Earth ke saath rotate."]];
+const FCARDS = [["Units & Measurement", "v = u + at", "Uniform acceleration velocity equation"], ["Units & Measurement", "s = ut + ½at²", "Displacement equation"], ["Units & Measurement", "v² = u² + 2as", "Position-velocity relation"], ["Units & Measurement", "p = mv", "Momentum"], ["Motion in a Straight Line", "Range R = u²sin2θ/g", "Projectile range"], ["Motion in a Straight Line", "T = 2u sinθ/g", "Time of flight"], ["Motion in a Straight Line", "H = u²sin²θ/2g", "Max height"], ["Motion in a Straight Line", "a_c = v²/r", "Centripetal acceleration"], ["Motion in a Plane", "F = ma", "Newton 2nd law"], ["Motion in a Plane", "J = F·Δt = Δp", "Impulse-momentum"], ["Motion in a Plane", "f ≤ μN", "Friction limit"], ["Motion in a Plane", "N = m(g±a)", "Lift apparent weight"], ["Laws of Motion", "W = F s cosθ", "Work definition"], ["Laws of Motion", "KE = ½mv²", "Kinetic energy"], ["Laws of Motion", "PE = mgh", "Gravitational PE"], ["Laws of Motion", "P = F·v", "Instantaneous power"], ["Work, Energy & Power", "PE spring = ½kx²", "Hooke's law energy"], ["Work, Energy & Power", "v_cm = Σmᵢvᵢ/M", "Centre of mass velocity"], ["Work, Energy & Power", "τ = rF sinθ", "Torque"], ["Work, Energy & Power", "L = Iω", "Angular momentum"], ["Rotational Motion", "I ring = MR²", "Ring moment of inertia"], ["Rotational Motion", "I disc = ½MR²", "Disc MI"], ["Rotational Motion", "I sphere = 2/5 MR²", "Solid sphere MI"], ["Rotational Motion", "KE_rot = ½Iω²", "Rotational kinetic energy"], ["Gravitation", "F = Gm₁m₂/r²", "Universal gravitation"], ["Gravitation", "g = GM/R²", "Surface gravity"], ["Gravitation", "v_esc = √(2gR)", "Escape velocity"], ["Gravitation", "v_orb = √(gR²/r)", "Orbital velocity"], ["Gravitation", "T² ∝ r³", "Kepler third law"]];
+const DIAL = { g: ["Bas abhi ke session pe focus karo — baaki main sambhal loonga.", "Pehle concept, phir DPP — rotation follow karo.", "50 minute do, phone door rakho; break me main bhi rest karta hoon.", "Jo chapter daraaye, wahi pehle khatam karo.", "Revision bina padhai adhoori hai — box 3 din me wapas aana.", "Galat answer notebook me likho — wahi kal ka sawal hai.", "Thak gaye? 10 minute ka break lo, guilt free.", "Chhota session bhi session hai — streak todo mat."], s: ["Report: aaj ke tasks pending hain. Main ginti rakhta hoon.", "Streak zinda hai. Meri tarah haddi ban ke mat giro.", "Backup lena bhoole? Data gaya to main bhi nahi bachaunga.", "Week ka hisaab Analytics me taiyaar hai. Khol ke dekho.", "Attendance 75% se neeche gayi to RBSE khud batayega.", "Doubts khule hain Practice me. Sone se pehle solve karo.", "Auto Plan free slots dhoondh chuka hai. Bas approve karo.", "Main skeleton hoon, isliye time ka value samajhta hoon."] };
+const SRS = [1, 3, 7, 16, 35];
+const CHS = [...new Set(BANK.map((b) => b[0]))];
+let ptab = "Quiz", qz = null, qzFlip = false, curCard = null, cfLast = 0;
+const AC = { ctx: null, node: null, gain: null };
+function practice0() { return { quiz: [], cards: [], doubts: [], cseed: 0 }; }
+function dial(w) { const L = DIAL[w], i = db.say[w] % L.length; save((d) => { d.say[w]++; }); return L[i]; }
+function stageImg(src, alt, px) { return '<div class="stage" style="width:' + px + 'px"><img src="' + src + '" alt="' + alt + '"></div>'; }
+function skellyLine() { return '<div class="comp">' + stageImg("assets/skelly-manager.png", "Skelly manager", 58) + '<div class="bub grow"><b>Skelly · Manager:</b> ' + esc(dial("s")) + "</div></div>"; }
+function guruLine() { return '<div class="comp">' + stageImg("assets/guru-tutor.png", "Guru tutor", 58) + '<div class="bub grow"><b>Guru · Tutor:</b> ' + esc(dial("g")) + "</div></div>"; }
+function gaugeHTML(p, label, sub) {
+  p = Math.max(0, Math.min(1, p));
+  const N = 52, cx = 115, cy = 115, r = 78, R2 = 98, a0 = 135, a1 = 405;
+  let t = "";
+  for (let i = 0; i < N; i++) {
+    const q = i / (N - 1), ang = ((a0 + (a1 - a0) * q) * Math.PI) / 180, on = q <= p + 1e-9;
+    t += '<line x1="' + (cx + Math.cos(ang) * r).toFixed(1) + '" y1="' + (cy + Math.sin(ang) * r).toFixed(1) + '" x2="' + (cx + Math.cos(ang) * R2).toFixed(1) + '" y2="' + (cy + Math.sin(ang) * R2).toFixed(1) + '" stroke-width="7" stroke-linecap="round" style="stroke:' + (on ? "var(--accent);filter:drop-shadow(0 0 5px var(--accent))" : "var(--divider)") + '"/>';
+  }
+  return '<div class="gwrap"><svg viewBox="0 0 230 230" aria-hidden="true">' + t + '</svg><div class="gdisc"><div><b class="tnum">' + Math.round(p * 100) + '%</b><br><small>' + label + "</small></div></div>" + (sub ? '<p class="gsub">' + sub + "</p>" : "") + "</div>";
+}
+function ssGaugeRow(){ try { const d0 = today(), list = tasks(d0), nd = list.filter(done).length; const t1 = list.length ? nd / list.length : 0; const tgt = (db.days[d0] ? db.profile.holidayTarget : db.profile.schoolTarget) * 3600000; const ms = db.sessions.filter((s) => s.day === d0).reduce((a, s) => a + s.ms, 0); const t2 = tgt ? Math.min(1, ms / tgt) : 0; const p = (t1 + t2 + habitsDuePct(d0)) / 3; return '<div class="card">' + gaugeHTML(p, "READINESS", "tasks " + nd + "/" + list.length + " · focus " + Math.round(ms / 60000) + "m · habits " + Math.round(habitsDuePct(d0) * 100) + "%") + '</div>'; } catch (e) { return ""; } }
+const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return date(x); };
+function habitsDuePct(day) {
+  try {
+    const P = db.productivity, hs = P.habits || P.list || [];
+    const due = hs.filter((h) => !h.paused && !h.archived);
+    if (!due.length) return 0;
+    const mk = (P.marks && P.marks[day]) || (P.days && P.days[day]) || [];
+    const ids = due.map((h) => h.id || h.key || h.k);
+    const got = ids.filter((id) => mk.includes ? mk.includes(id) : (mk[id]));
+    return got.length / due.length;
+  } catch (e) { return 0; }
+}
+function dayScore(day) {
+  const hrs = db.sessions.filter((s) => s.day === day).reduce((a, s) => a + s.ms, 0) / 3600000;
+  const tk = db.events.filter((e) => date(new Date(e.at)) === day).length;
+  return hrs + tk + habitsDuePct(day) * 2;
+}
+function heatHTML() {
+  const weeks = 18, rows = ["M", "T", "W", "T", "F", "S", "S"];
+  const start = addDays(today(), -(weeks * 7 - 1));
+  let h = '<div class="hmwrap"><div class="hm">';
+  for (let r = 0; r < 7; r++) {
+    h += "<b>" + rows[r] + "</b>";
+    for (let c = 0; c < weeks; c++) {
+      const day = addDays(start, c * 7 + r);
+      const v = day > today() ? -1 : dayScore(day);
+      const st = v < 0 ? "" : v < 0.5 ? "" : v < 2 ? "v1" : v < 3.5 ? "v2" : v < 5.5 ? "v3" : "v4";
+      h += '<i class="' + st + '"></i>';
+    }
+  }
+  return h + "</div><p class='gsub'>" + start + " → " + today() + " · focus hrs + tasks + habits</p></div>";
+}
+function spark(pts) {
+  const mx = Math.max(...pts, 1);
+  const co = pts.map((v, i) => [(i * 62) / Math.max(1, pts.length - 1) + 2, 26 - (v / mx) * 22]);
+  const last = co[co.length - 1];
+  return '<svg class="sp" viewBox="0 0 66 30" aria-hidden="true"><polyline points="' + co.map((c) => c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ") + '"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.4"/></svg>';
+}
+function bentoHTML(items) {
+  return '<div class="bento">' + items.map((it) => '<div class="bcard"><small>' + it[0] + "</small>" + spark(it[1]) + '<b class="tnum">' + it[2] + '</b> <span class="un">' + it[3] + '</span><span class="ic">' + it[4] + "</span></div>").join("") + "</div>";
+}
+function weekDays() { const a = []; for (let i = 6; i >= 0; i--) a.push(addDays(today(), -i)); return a; }
+function predictor() {
+  const A = db.academic, subs = A.subjects || [];
+  let tot = 0, don = 0, rev = 0;
+  for (const su of subs) for (const c of su.chapters || []) { tot++; if (c.L && c.N && c.D) don++; if (c.R) rev++; }
+  const syl = tot ? don / tot : 0, rv = tot ? rev / tot : 0;
+  const cons = Math.min(1, (stats().runs && stats().runs[8] ? stats().runs[8].current : 0) / 21);
+  const p = 0.4 * syl + 0.3 * rv + 0.3 * cons;
+  const weak = subs.map((su) => { const cs = su.chapters || []; const d = cs.filter((c) => !(c.L && c.N && c.D)).length; return [su.name || su.title, d]; }).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return { p, weak, syl, rv, cons };
+}
+function analyticsView() {
+  const wd = weekDays(), s = stats();
+  const fhrs = wd.map((d) => +(db.sessions.filter((x) => x.day === d).reduce((a, x) => a + x.ms, 0) / 3600000).toFixed(1));
+  const tdone = wd.map((d) => db.events.filter((e) => date(new Date(e.at)) === d).length);
+  const wk = "W" + Math.ceil(((new Date(today() + "T12:00:00")) - new Date(new Date(today() + "T12:00:00").getFullYear(), 0, 1)) / 604800000);
+  let xpWeek = 0; s.events.forEach((v) => { if (wd.includes(v.day)) xpWeek += v.xp; });
+  const planned = wd.reduce((a, d) => a + tasks(d).length, 0);
+  const doneN = tdone.reduce((a, b) => a + b, 0);
+  const consP = wd.filter((d) => dayScore(d) >= 1).length / 7;
+  const pr = predictor();
+  const score = 0.5 * (planned ? doneN / planned : 0) + 0.3 * Math.min(1, fhrs.reduce((a, b) => a + b, 0) / (7 * db.profile.schoolTarget)) + 0.2 * consP;
+  const subj = {};
+  db.sessions.filter((x) => wd.includes(x.day)).forEach((x) => { subj[x.subject] = (subj[x.subject] || 0) + x.ms / 3600000; });
+  const refl = db.refl[wk] || "";
+  return '<div class="spread"><h1>Analytics</h1>' + btn("sh", "Share card", "download") + "</div>" +
+    '<div class="card">' + gaugeHTML(score, "WEEK SCORE", doneN + "/" + (planned || 0) + " tasks · " + fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h focus") + "</div>" +
+    bentoHTML([
+      ["Focus is week", fhrs, fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h", "⏱"],
+      ["Tasks done", tdone, doneN + "/" + planned, "✅"],
+      ["Consistency", wd.map((d) => dayScore(d)), Math.round(consP * 100) + "%", "🔥"],
+      ["XP (official)", tdone.map((v, i) => v * 10), xpWeek, "🏆"],
+    ]) +
+    '<div class="card"><h3>Subject-wise focus (hrs)</h3>' + (Object.keys(subj).length ? Object.entries(subj).sort((a, b) => b[1] - a[1]).map(([k, v]) => "<p>" + esc(k) + " · " + v.toFixed(1) + "h</p>" + meter(v * 60, Math.max(...Object.values(subj)) * 60)).join("") : "<p>Is week koi focus session nahi.</p>") + "</div>" +
+    '<div class="card"><h3>Consistency heatmap</h3>' + heatHTML() + "</div>" +
+    '<div class="card"><h3>Readiness predictor</h3>' + gaugeHTML(pr.p, "PREDICTED READINESS", "syllabus " + Math.round(pr.syl * 100) + "% · revision " + Math.round(pr.rv * 100) + "% · streak factor " + Math.round(pr.cons * 100) + "%") + "<p><b>Focus karo:</b> " + pr.weak.map((w) => esc(w[0]) + " (" + w[1] + " pending)").join(", ") + "</p></div>" +
+    '<div class="card"><h3>Weekly reflection</h3><textarea id="refl" rows="3" style="width:100%" placeholder="Is week kya seekha? Kya atka?">' + esc(refl) + '</textarea><div class="row">' + btn("rfsave", "Save reflection", "pencil") + "</div></div>";
+}
+function quizBody() {
+  if (!qz) {
+    const best = db.practice.quiz.slice(-6).reverse();
+    return '<div class="row">' + btn("qzs:-1", "Mixed set", "sparkles", "chip on") + CHS.map((c, i) => btn("qzs:" + i, c, "", "chip")).join("") + "</div>" +
+      '<div class="card"><h3>Recent attempts</h3>' + (best.length ? best.map((q) => "<p>" + esc(q.ch) + " · <b class='tnum'>" + q.score + "/" + q.total + "</b> · " + q.day + "</p>").join("") : "<p>Abhi koi attempt nahi — Mixed set se shuru karo.</p>") + "</div>" +
+      guruLine();
+  }
+  const q = qz.qs[qz.i];
+  if (qz.sel == null) return '<p class="tag">Q' + (qz.i + 1) + "/" + qz.qs.length + " · " + esc(qz.ch) + "</p><div class='card'><h2 style='font-size:19px'>" + esc(q[1]) + "</h2><div class='row' style='flex-direction:column;align-items:stretch'>" + q[2].map((o, i) => btn("qz:" + i, String.fromCharCode(65 + i) + ") " + o, "", "")).join("") + "</div></div>";
+  const ok = qz.sel === q[3];
+  return '<p class="tag">Q' + (qz.i + 1) + "/" + qz.qs.length + "</p><div class='card'><h2 style='font-size:19px'>" + esc(q[1]) + "</h2><p class='" + (ok ? "good" : "bad") + "'><b>" + (ok ? "Sahi! +" : "Galat. Sahi: " + String.fromCharCode(65 + q[3]) + ") ") + (ok ? "" : q[2][q[3]]) + "</b></p><p>" + esc(q[4]) + "</p><div class='row'>" + (qz.i + 1 < qz.qs.length ? btn("qznext", "Agla sawal", "arrow-right", "primary") : btn("qznext", "Result dekho", "trophy", "primary")) + "</div></div>";
+}
+function cardsBody() {
+  const due = db.practice.cards.filter((c) => c.due <= today());
+  if (!curCard) curCard = due[0] || null;
+  if (curCard) {
+    const c = curCard;
+    return '<div class="card" style="min-height:180px"><span class="tag">' + esc(c.ch) + ' · box ' + (c.box + 1) + "/5</span><h2 style='font-size:20px'>" + esc(qzFlip ? c.back : c.front) + "</h2><p>" + (qzFlip ? esc(c.front) : "<small>Flip karke answer dekho</small>") + '</p><div class="row">' + btn("cflip", qzFlip ? "Front" : "Flip", "refresh-cw") + (qzFlip ? btn("cd:0", "Again", "", "") + btn("cd:1", "Good", "", "primary") + btn("cd:2", "Easy", "", "") : "") + "</div></div>";
+  }
+  const left = FCARDS.length - db.practice.cseed;
+  return '<div class="card"><h3>Aaj ke cards khatam 🎉</h3><p>' + due.length + " due · " + db.practice.cards.length + " total · " + left + " naye seed me.</p>" + (left > 0 ? btn("cnew", "Naya card add karo", "plus", "primary") : "") + "</div>";
+}
+function doubtsBody() {
+  const ds = db.practice.doubts;
+  return '<div class="card"><textarea id="dbq" rows="2" style="width:100%" placeholder="Sawal likho: e.g. Projectile me range 45 par max kyun?"></textarea><div class="row">' + btn("dbadd", "Add doubt", "plus", "primary") + "</div></div>" +
+    (ds.length ? ds.slice().reverse().map((d) => '<div class="card"><p class="' + (d.stat ? "good" : "") + '">' + (d.stat ? "✅" : "❓") + " " + esc(d.q) + '<br><small>' + esc(d.sub) + " · " + d.day + "</small></p><div class='row'>" + btn("dbsolve:" + d.id, d.stat ? "Reopen" : "Solved", "circle-check") + btn("dbdel:" + d.id, "Delete", "trash-2", "flat") + "</div></div>").join("") : "<p>Koi doubt pending nahi — badhiya!</p>");
+}
+function attBody() {
+  const wd = weekDays();
+  return '<div class="card"><h3>Attendance (is week)</h3>' + wd.map((d) => {
+    const a = db.att.days[d] || { s: "-", pw: null };
+    return '<div class="row item"><b style="width:92px">' + d.slice(5) + "</b>" + ["P", "A", "L", "-"].map((v) => btn("att:" + d + "." + v, v, "", a.s === v ? "chip on" : "chip")).join("") + '<span class="grow"></span><small>PW</small>' + btn("att:" + d + ".pw", a.pw ? "✓" : "✗", "", a.pw ? "chip on" : "chip") + "</div>";
+  }).join("") + "<p><small>School 75% se neeche gayi to Skelly warning dega 😄</small></p></div>";
+}
+function practiceView() {
+  const tabs = ["Quiz", "Cards", "Doubts", "Attendance"];
+  const dueN = db.practice.cards.filter((c) => c.due <= today()).length;
+  return '<div class="spread"><h1>Practice</h1>' + btn("pt:" + (ptab === "Quiz" ? "Cards" : "Quiz"), ptab === "Quiz" ? "Cards" + (dueN ? " (" + dueN + ")" : "") : "Quiz", "graduation-cap") + "</div>" +
+    '<div class="row">' + tabs.map((t) => btn("pt:" + t, t + (t === "Cards" && dueN ? " ·" + dueN : ""), "", ptab === t ? "chip on" : "chip")).join("") + "</div>" +
+    (ptab === "Quiz" ? quizBody() : ptab === "Cards" ? cardsBody() : ptab === "Doubts" ? doubtsBody() : attBody());
+}
+function ritualCard() {
+  const nx = records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0];
+  if (!nx) return "";
+  const items = ["Bag & admit card", "Uniform / hall docs", "Sleep by 10:30", "Light revision only", "Meals timed", "Phone away 8 PM"];
+  const r = db.ritual[nx.id] || (db.ritual[nx.id] = {});
+  const dn = items.filter((_, i) => r[i]).length;
+  return '<div class="card"><span class="tag">Exam-day ritual · D-1</span><h3>' + esc(nx.title || "Exam") + "</h3>" + meter(dn, items.length) + items.map((it, i) => '<div class="row item">' + btn("rit:" + nx.id + "." + i, "", r[i] ? "circle-check" : "circle", r[i] ? "flat good" : "flat") + "<span>" + it + "</span></div>").join("") + "<p><small>Sab tick ho to Skelly khush, Guru shaant 😌</small></p></div>";
+}
+function soundRow() {
+  const k = db.sounds.kind;
+  return '<div class="row centered" style="margin-top:8px">' + ["off", "brown", "rain"].map((v) => btn("snd:" + v, v === "off" ? "Silent" : v === "brown" ? "Brown noise" : "Rain", "", k === v ? "chip on" : "chip")).join("") + "</div>";
+}
+function setSound(kind) {
+  try {
+    if (AC.node) { AC.node.stop(); AC.node = null; }
+    if (kind !== "off" && typeof AudioContext !== "undefined") {
+      AC.ctx = AC.ctx || new AudioContext();
+      const ctx = AC.ctx, len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        if (kind === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+        else { d[i] = w * 0.28 * (0.6 + 0.4 * Math.sin(i / 900) * Math.random()); }
+      }
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const fl = ctx.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = kind === "rain" ? 1400 : 500;
+      const g = ctx.createGain(); g.gain.value = 0.16;
+      src.connect(fl); fl.connect(g); g.connect(ctx.destination); src.start();
+      AC.node = src;
+    }
+  } catch (e) { }
+}
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let cf = document.getElementById("cf");
+  if (!cf) { cf = document.createElement("div"); cf.id = "cf"; document.body.append(cf); }
+  const cols = ["#7c3aed", "#1d4ed8", "#0f766e", "#be185d", "#c2410c", "#fbbf24", "#34d399"];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement("i");
+    p.style.setProperty("--x", 5 + Math.random() * 90 + "vw");
+    p.style.setProperty("--c", cols[i % 7]);
+    p.style.animationDelay = Math.random() * 0.25 + "s";
+    cf.append(p); setTimeout(() => p.remove(), 1500);
+  }
+}
+function shareCard() {
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1080;
+  const x = cv.getContext("2d");
+  if (!x) { toast("Canvas is browser me supported nahi"); return; }
+  const cs = getComputedStyle(document.documentElement);
+  const bg = cs.getPropertyValue("--bg").trim() || "#0F111A", acc = cs.getPropertyValue("--accent").trim() || "#7c3aed", tx = cs.getPropertyValue("--text").trim() || "#fff";
+  x.fillStyle = bg; x.fillRect(0, 0, 1080, 1080);
+  x.fillStyle = acc; x.fillRect(0, 0, 1080, 14);
+  x.fillStyle = tx; x.font = "700 64px system-ui"; x.fillText("◈ StudySaathi", 70, 140);
+  x.font = "400 34px system-ui"; x.fillStyle = cs.getPropertyValue("--secondary").trim() || "#aaa"; x.fillText("Weekly report · " + today(), 70, 200);
+  const wd = weekDays();
+  const fhrs = wd.map((d) => db.sessions.filter((s2) => s2.day === d).reduce((a, s2) => a + s2.ms, 0) / 3600000);
+  const mx = Math.max(...fhrs, 1);
+  fhrs.forEach((v, i) => { const h = (v / mx) * 420; x.fillStyle = acc; x.globalAlpha = 0.35 + 0.65 * (v / mx); x.beginPath(); x.roundRect(90 + i * 130, 760 - h, 90, h, 18); x.fill(); });
+  x.globalAlpha = 1; x.fillStyle = tx; x.font = "700 90px system-ui";
+  x.fillText(fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h", 70, 380);
+  x.font = "400 36px system-ui"; x.fillText("focus · " + db.events.filter((e) => wd.includes(date(new Date(e.at)))).length + " tasks · streak " + (stats().runs[8] ? stats().runs[8].current : 0) + "d", 70, 440);
+  x.font = "400 30px system-ui"; x.fillStyle = cs.getPropertyValue("--secondary").trim(); x.fillText("Aaj ki mehnat, kal ki success.", 70, 1000);
+  const a = document.createElement("a"); a.download = "studysaathi-week.png"; a.href = cv.toDataURL("image/png"); a.click();
+  toast("Share card download ho gayi");
+}
+setInterval(() => {
+  if (!db.ready || locked) return;
+  try { const lv = stats().level; if (cfLast && lv > cfLast) { confetti(); toast("🏆 Level up! Ab Level " + lv + " — Guru khush hai"); } cfLast = lv; } catch (e) { }
+}, 2000);
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => { });
+  navigator.serviceWorker.addEventListener("controllerchange", () => setTimeout(() => location.reload(), 900));
+}
+
       render();
       if (!db.ready && db.step && db.step < 5) {
         const draft = JSON.parse(sessionStorage.getItem("draft" + db.step) || "{}");
