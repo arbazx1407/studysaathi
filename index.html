@@ -2440,6 +2440,79 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,v
 :root[data-style="flat"] body::before,:root[data-style="flat"] body::after{display:none}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}.primary::after{display:none}.card:hover{transform:none}}
 </style>
+<style id="v38studio">
+/* ============ v38 STUDIO: refs wave ============ */
+:root{--rad:20px;--dens:1;--botcol:}
+.card,details.ref{border-radius:var(--rad)}
+.card{padding:calc(13px*var(--dens)) calc(16px*var(--dens))}
+:root[data-anim="off"] *,:root[data-anim="off"] *::before,:root[data-anim="off"] *::after{animation:none!important;transition:none!important}
+:root[data-focus="on"] :focus-visible{outline-width:4px}
+/* segmented control (themes ref) */
+.seg{display:flex;gap:4px;background:var(--inactive);border-radius:999px;padding:4px;margin:8px 0}
+.seg button{flex:1;border-radius:999px;padding:8px 4px;font-weight:650;color:var(--muted);background:transparent;border:none}
+.seg button.on{background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 18%,#fff),color-mix(in srgb,var(--g2) 16%,#fff));color:var(--violet-pressed);box-shadow:0 0 14px -2px color-mix(in srgb,var(--g1) 55%,transparent),0 2px 8px -2px rgba(20,20,60,.2)}
+:root[data-mode="Dark"] .seg button.on{background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 26%,#1c2030),color-mix(in srgb,var(--g2) 24%,#1c2030));color:var(--g2)}
+/* switches (themes ref) */
+.swt{width:46px;height:26px;border-radius:999px;background:var(--track);border:none;position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto}
+.swt::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(10,10,40,.35);transition:left .2s}
+.swt.on{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.swt.on::after{left:23px}
+/* sliders */
+.sld{display:grid;gap:4px;font-size:12px;color:var(--secondary);margin:6px 0}
+.sld input[type=range]{width:100%;accent-color:var(--accent);height:26px}
+/* floating bubble bnav (mobile nav ref) */
+.bnav button.on svg,nav button.on svg{transform:translateY(-16px);background:var(--card);border-radius:50%;padding:9px;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent),0 10px 24px -8px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .25s ease,box-shadow .25s ease}
+.bnav button.on{font-weight:800}
+/* week circles (sleep-app ref) */
+.wstrip button{border-radius:16px;min-width:52px;background:transparent;border:none;padding:4px 2px}
+.wstrip button .cirN{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,0)*1%),var(--track) 0);display:grid;place-items:center;margin-top:2px}
+.wstrip button .cirN b{width:31px;height:31px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--text)}
+.wstrip button.today .cirN{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent),0 0 16px -2px color-mix(in srgb,var(--accent) 65%,transparent)}
+.wstrip button.past{opacity:.62}
+/* neon divider lines (glow-lines ref) */
+.neonline{height:2px;border:0;margin:14px 0;background:linear-gradient(90deg,transparent,var(--g1),var(--g2),var(--g3),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--g2) 60%,transparent);border-radius:2px;opacity:.85}
+/* ritual timeline (morning/midday/evening ref) */
+.rit{position:relative;display:grid;gap:10px;padding-left:26px;margin:8px 0 2px}
+.rit::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));box-shadow:0 0 10px color-mix(in srgb,var(--g1) 60%,transparent)}
+.rit .dot{position:absolute;left:4px;width:10px;height:10px;border-radius:50%;background:var(--g1);box-shadow:0 0 10px var(--g1)}
+.tile{--c:var(--g3);display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);background:color-mix(in srgb,var(--c) 8%,var(--card));box-shadow:0 0 22px -8px var(--c),inset 0 0 30px color-mix(in srgb,var(--c) 8%,transparent)}
+.tile b{color:var(--c);letter-spacing:.14em;font-size:11.5px}
+.ticon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 48%,transparent),0 0 14px -4px var(--c);color:var(--c)}
+.ticon svg{width:22px;height:22px}
+/* ring rail (edge-ring ref) */
+.ringrail{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin:-4px 0 2px}
+.ringchip{position:relative;width:66px;display:grid;justify-items:center;gap:1px}
+.ringchip svg{width:50px;height:50px}
+.ringchip b{position:absolute;top:15px;left:0;right:0;text-align:center;font-size:11.5px}
+.ringchip small{color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+/* segmented arc gauge + stat tiles (sleep-app ref) */
+.arcg{width:100%;max-width:330px;display:block;margin:2px auto 6px}
+.arcg path{fill:none;stroke-width:13;stroke-linecap:round}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat2 .st{background:var(--elevated);border:1px solid var(--divider);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.stat2 .st i{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
+.stat2 .st small{color:var(--muted);flex:1}
+/* theme preset cards (color-scheme ref) */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.tcard{border-radius:16px;padding:10px;text-align:left;border:1px solid var(--border);background:var(--card);cursor:pointer}
+.tcard .pv{display:block;height:44px;border-radius:11px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.tcard b{display:block;font-size:12.5px}
+.tcard small{color:var(--muted);font-size:10.5px;letter-spacing:.04em}
+.tcard.on{box-shadow:0 0 0 2px var(--accent),0 0 18px -4px var(--accent)}
+/* palette stack (layered palette ref) */
+.pstack{display:grid;gap:6px;justify-items:center;margin:10px 0 4px}
+.pstack i{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:999px;padding:8px 16px;font-style:normal;font-size:10.5px;letter-spacing:.08em;box-shadow:0 6px 16px -8px rgba(20,20,60,.45)}
+/* bot picker (bot-face refs) */
+.botgrid{display:flex;flex-wrap:wrap;gap:8px}
+.botgrid button{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;border:1px solid var(--border);background:var(--card);cursor:pointer}
+.botgrid button svg{width:26px;height:26px}
+.botgrid button.on{box-shadow:0 0 0 2px var(--accent),0 0 16px -2px var(--accent)}
+/* night-scene empty states (pixel desert ref) */
+.empty .scene{width:min(330px,86%);display:block;margin:0 auto 4px;border-radius:14px;box-shadow:0 10px 26px -12px rgba(10,12,40,.5)}
+/* 48px rows (spacing ref) */
+.row.item{min-height:48px}
+.swrow .sw{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 3px 10px -3px rgba(20,20,60,.5)}
+</style>
 </head>
   <body>
     <!--ISC License
@@ -2702,11 +2775,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.6 2.8h4.8M10.6 2.8v5.4l-5 8.8a3 3 0 0 0 2.6 4.4h7.6a3 3 0 0 0 2.6-4.4l-5-8.8V2.8M7.6 14.6h8.8"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4v14.4H6z"/><path d="M14 2.8v4h4M9 12h6M9 15.6h6"/></symbol>
 <symbol id="i-user3d" viewBox="0 0 24 24"><path d="M12 2.6l8 4.6v9.6l-8 4.6-8-4.6V7.2z"/><circle cx="12" cy="10" r="2.6"/><path d="M7.8 16.2c.9-2.2 2.4-3.3 4.2-3.3s3.3 1.1 4.2 3.3"/></symbol>
-<symbol id="i-m1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.8h.01M14.8 9.8h.01M9 16.4c1.4-1.6 4.6-1.6 6 0M8.4 7.8l2 .6M15.6 7.8l-2 .6"/></symbol>
-<symbol id="i-m2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.8h.01M14.8 9.8h.01M9 15.4h6"/></symbol>
-<symbol id="i-m3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.8h.01M14.8 9.8h.01M9 14.6c1.4 1.4 4.6 1.4 6 0"/></symbol>
-<symbol id="i-m4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 9.6c.6-.8 1.6-.8 2.2 0M13.4 9.6c.6-.8 1.6-.8 2.2 0M8.6 13.4c1.2 2.4 5.6 2.4 6.8 0"/></symbol>
-<symbol id="i-m5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9 9.2l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6zM15 9.2l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6z" fill="currentColor" stroke="none"/><path d="M8.4 14c1.2 2.6 6 2.6 7.2 0"/></symbol>
+<symbol id="i-m1" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><circle cx="9.2" cy="11.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.4" r="1.5" fill="currentColor" stroke="none"/><path d="M9.6 15.8c1.3-1.5 3.5-1.5 4.8 0M7.6 9.2l2 .7M16.4 9.2l-2 .7"/></symbol>
+<symbol id="i-m2" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><circle cx="9.2" cy="11.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.6" r="1.5" fill="currentColor" stroke="none"/><path d="M9.6 15.4h4.8"/></symbol>
+<symbol id="i-m3" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><circle cx="9.2" cy="11.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.4" r="1.5" fill="currentColor" stroke="none"/><path d="M9.4 14.8c1.4 1.6 3.8 1.6 5.2 0"/></symbol>
+<symbol id="i-m4" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><path d="M8.4 11.6c.6-1.1 2-1.1 2.6 0M13 11.6c.6-1.1 2-1.1 2.6 0"/><path d="M9.2 14.2c1.2 2.3 4.4 2.3 5.6 0"/></symbol>
+<symbol id="i-m5" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><path d="M9.2 9.6l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5zM14.8 9.6l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="currentColor" stroke="none"/><path d="M9 14.2c1.2 2.4 4.8 2.4 6 0"/></symbol>
     </svg>
     <div id="app"></div>
     <dialog id="pop"></dialog>
@@ -5300,8 +5373,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       }
       function emptyMessage(msg, iconName) {
         return (
-          '<div class="empty">' +
-          icon(iconName) +
+          '<div class="empty">' + nightScene() + icon(iconName) +
           "<b>" +
           (iconName === "timer" ? "Focus history" : "My goals") +
           "</b><small>" +
@@ -5475,6 +5547,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function applyUI() {
         const el = document.documentElement;
         el.dataset.style = ui.style || "flat";
+        el.style.setProperty("--rad", (ui.rad || 20) + "px");
+        el.style.setProperty("--dens", ui.dens || 1);
+        el.dataset.anim = ui.anim === 0 ? "off" : "on";
+        el.dataset.focus = ui.focus === 1 ? "on" : "off";
+        if (ui.botCol) el.style.setProperty("--botcol", ui.botCol); else el.style.removeProperty("--botcol");
         if (ui.hex) { el.style.setProperty("--accent", ui.hex); el.style.setProperty("--press", ui.hex); el.style.setProperty("--tint", "color-mix(in srgb," + ui.hex + " 10%,var(--card))"); }
         document.body.style.zoom = ui.zoom || 1;
       }
@@ -5681,7 +5758,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("Guru", icon("guru") + " Guru", "sparkles", "") +
           btn("Skelly", icon("skelly") + " Skelly", "list-checks", "") +
           btn("pal", "⌘ Khojo", "search", "") +
-          '</div></div>' + climbBanner() + weekStrip() + ssGaugeRow() + deckCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
+          '</div></div>' + climbBanner() + weekStrip() + ringRail() + '<hr class="neonline">' + ssGaugeRow() + deckCard() + ritualCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
           '</small><b class="stat">' +
           n +
@@ -5997,6 +6074,7 @@ function model3dRow() {
       function lookCard() {
         const presets = [["#8b5cf6","Violet"],["#0f6b5b","PacBuck"],["#00b4f0","Cyan"],["#f43f5e","Rose"],["#f59e0b","Sunset"],["#22c55e","Neon Green"]];
         return '<section class="card"><h3>' + icon("palette") + ' Look & feel</h3>' +
+          '<div class="seg" role="group" aria-label="Theme mode">' + ["Auto","Light","Dark"].map((m) => '<button type="button" class="' + ((db.profile.theme || "Light") === m ? "on" : "") + '" data-a="ui:theme:' + m + '">' + m + "</button>").join("") + "</div>" +
           "<p><small>Custom accent — koi bhi rang:</small></p>" +
           '<div class="swrow">' + presets.map((p) => '<button class="sw' + (ui.hex === p[0] ? " on" : "") + '" data-a="ui:hex:' + p[0] + '" style="background:' + p[0] + '" title="' + p[1] + '" aria-label="' + p[1] + '"></button>').join("") +
           '<input type="color" class="uicol" id="uicol" value="' + (ui.hex || "#8b5cf6") + '" aria-label="Custom accent color">' +
@@ -6004,7 +6082,15 @@ function model3dRow() {
           "<p style='margin-top:10px'><small>Card style:</small></p>" +
           '<div class="row">' + ["flat","glass","neon"].map((k) => btn("ui:style:" + k, k[0].toUpperCase() + k.slice(1), "", ui.style === k ? "chip on" : "chip")).join("") + "</div>" +
           "<p style='margin-top:10px'><small>Text size:</small></p>" +
-          '<div class="row">' + [["0.92","Chhota"],["1","Normal"],["1.08","Bada"]].map(([z, l]) => btn("ui:zoom:" + z, l, "", String(ui.zoom || 1) === z ? "chip on" : "chip")).join("") + "</div></section>";
+          '<div class="row">' + [["0.92","Chhota"],["1","Normal"],["1.08","Bada"]].map(([z, l]) => btn("ui:zoom:" + z, l, "", String(ui.zoom || 1) === z ? "chip on" : "chip")).join("") + "</div>" +
+          "<p style='margin-top:10px'><small>Corner radius <b class='tnum'>" + (ui.rad || 20) + "px</b> · Density <b class='tnum'>" + Math.round((ui.dens || 1) * 100) + "%</b></small></p>" +
+          '<label class="sld">Radius<input type="range" min="10" max="28" step="2" value="' + (ui.rad || 20) + '" data-uirad="1"></label>' +
+          '<label class="sld">Density<input type="range" min="85" max="115" step="5" value="' + Math.round((ui.dens || 1) * 100) + '" data-uidens="1"></label>' +
+          '<div class="row" style="margin-top:6px">' + swt("ui:anim", ui.anim !== 0, "Smooth animations") + "<small>Smooth animations</small><span class='grow'></span>" + swt("ui:focus", ui.focus === 1, "Bold focus rings") + "<small>Bold focus rings</small></div>" +
+          '<hr class="neonline"><p><small>Theme presets (ek tap):</small></p>' + presetGrid() +
+          "<p style='margin-top:10px'><small>Current palette stack:</small></p>" + paletteStack() +
+          "<p style='margin-top:10px'><small>Companion bot face + glow rang:</small></p>" + botPicker() +
+          "</section>";
       }
       function render(keep = false) {
         const scroll = $("#scroll")?.scrollTop;
@@ -6390,6 +6476,12 @@ function model3dRow() {
           }
         }
       });
+      document.addEventListener("input", (e) => {
+        const t = e.target;
+        if (!t || !t.dataset) return;
+        if (t.dataset.uirad) { ui.rad = +t.value; saveUI(); const o = t.closest("label")?.querySelector("b"); if (o) o.textContent = ui.rad + "px"; }
+        else if (t.dataset.uidens) { ui.dens = (+t.value || 100) / 100; saveUI(); const o = t.closest("label")?.querySelector("b"); if (o) o.textContent = Math.round(ui.dens * 100) + "%"; }
+      });
       let suppress = 0;
       document.addEventListener("click", async (e) => {
         const b = e.target.closest("button[data-a]");
@@ -6614,6 +6706,12 @@ function model3dRow() {
             if (what === "hex") { ui.hex = val || ""; }
             else if (what === "style") { ui.style = val; }
             else if (what === "zoom") { ui.zoom = +val || 1; }
+            else if (what === "theme") { save((d) => { d.profile.theme = val; }); render(true); return; }
+            else if (what === "anim") { ui.anim = ui.anim === 0 ? 1 : 0; }
+            else if (what === "focus") { ui.focus = ui.focus === 1 ? 0 : 1; }
+            else if (what === "bot") { ui.bot = val; }
+            else if (what === "botcol") { ui.botCol = val || ""; }
+            else if (what === "preset") { applyPreset(val); render(true); return; }
             saveUI(); render(true); return;
           }
           case "deck": { homeDeck = k; render(true); return; }
@@ -8019,7 +8117,7 @@ function analyticsView() {
   db.sessions.filter((x) => wd.includes(x.day)).forEach((x) => { subj[x.subject] = (subj[x.subject] || 0) + x.ms / 3600000; });
   const refl = db.refl[wk] || "";
   return '<div class="spread"><h1>Analytics</h1>' + btn("sh", "Share card", "download") + btn("csum", "Copy summary", "upload") + "</div>" +
-    '<div class="card">' + gaugeHTML(score, "WEEK SCORE", doneN + "/" + (planned || 0) + " tasks · " + fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h focus") + "</div>" +
+    '<div class="card">' + gaugeHTML(score, "WEEK SCORE", doneN + "/" + (planned || 0) + " tasks · " + fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h focus") + "</div>" + balanceCard() +
     bentoHTML([
       ["Focus is week", fhrs, fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h", "⏱"],
       ["Tasks done", tdone, doneN + "/" + planned, icon("chk")],
@@ -8155,12 +8253,13 @@ const PAL = [
   ["PCB Mock test shuru", "qzs:-2", "action"], ["Mixed quiz set", "qzs:-1", "action"], ["Galti drill retry", "qzs:-3", "action"],
   ["Auto plan banao", "plan", "action"], ["Week print karo", "prnt", "action"], ["Summary copy karo", "csum", "action"],
   ["HY exams bharo (RBSE)", "hyseed", "action"], ["Sunday plan tasks", "sunadd", "action"],
-  ["Neon style", "ui:style:neon", "look"], ["Glass style", "ui:style:glass", "look"], ["Flat style", "ui:style:flat", "look"],
+  ["Neon style", "ui:style:neon", "look"], ["Glass style", "ui:style:glass", "look"], ["Flat style", "ui:style:flat", "look"], ["Gradient preset", "ui:preset:gradient", "look"], ["Minimal preset", "ui:preset:minimal", "look"], ["Dark preset", "ui:preset:dark", "look"],
   ["PacBuck green accent", "ui:hex:#0f6b5b", "look"], ["Violet accent", "ui:hex:", "look"],
   ["Hindi nav on", "lang:1", "look"], ["Hinglish nav", "lang:0", "look"],
   ["Feature guide", "guide", "help"],
 ];
 const GUIDE = [
+  [icon("spark") + " v38 studio", "Day ritual timeline (morning/midday/evening neon tiles) · week circles with progress rings · ring rail (tasks/focus/accuracy) · segmented arc gauge Aaj-ka-balance · theme studio: presets, radius/density sliders, switches, bot faces + glow · night-scene empty states · floating bnav bubble — sab isi single file me, zero library."],
   [icon("user3d") + " Live 3D companions", "Guru aur Skelly ab 3D rigged models hain — koi internet ya library nahi, app ke andar hi software 3D renderer (SS3D). Ungli/mouse se ghumaao, pinch ya scroll se zoom, tap = poke (squash + particles + reaction line), double-tap = spin. Saans, blink, jaw-sync bolna aur 9 mood poses (idle/think/teach/good/bad/done/focus/plan/level) sab tere data se chalte hain. Settings → 3D companions se 2D art mode (purane device) par ja sakte ho."],
   [icon("guru") + " Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
   [icon("skelly") + " Skelly · Manager", "Apna page: schedule health % · pending/overdue/free-time KPI · day-score + habit bars · smart suggestions (backlog, weak chapter, exam ≤7 din, low quiz) · Preview Plan → Apply · Fix Backlog (overdue tasks aaj par) · time-clash detection"],
@@ -8224,7 +8323,9 @@ function weekStrip() {
   return '<div class="wstrip" role="tablist" aria-label="Week">' + wd.map((d0) => {
     const dt = new Date(d0 + "T12:00");
     const cls = d0 === today() ? "today" : d0 < today() ? "past" : "";
-    return '<button class="' + cls + '" data-a="wk:' + d0 + '"><span>' + dt.toLocaleDateString("en-IN", { weekday: "short" }) + "</span><b>" + dt.getDate() + "</b></button>";
+    const tl = tasks(d0), dn = tl.filter((t) => t.done).length;
+    const p = tl.length ? Math.round((100 * dn) / tl.length) : d0 < today() ? (dayScore(d0) > 0 ? 100 : 0) : 0;
+    return '<button class="' + cls + '" data-a="wk:' + d0 + '" title="' + d0 + ' · ' + p + '% done"><span>' + dt.toLocaleDateString("en-IN", { weekday: "short" }) + '</span><i class="cirN" style="--p:' + p + '"><b class="tnum">' + dt.getDate() + "</b></i></button>";
   }).join("") + "</div>";
 }
 function climbBanner() {
@@ -8235,6 +8336,79 @@ function climbBanner() {
   const tgt = db.profile.schoolTarget * 7;
   const pct = Math.round(100 * (0.5 * (planned ? doneN / planned : 0) + 0.3 * Math.min(1, fh / tgt) + 0.2 * (wd.filter((d0) => dayScore(d0) >= 1).length / 7)));
   return '<div class="climb"><small>WEEK CLIMB</small><div class="pct">' + pct + '%</div><div class="sub">' + doneN + "/" + (planned || 0) + " tasks · " + fh.toFixed(1) + "h focus · Lv " + s6.level + "</div></div>";
+}
+function swt(act, on, label) {
+  return '<button type="button" class="swt' + (on ? " on" : "") + '" role="switch" aria-checked="' + (on ? "true" : "false") + '" data-a="' + act + '" aria-label="' + label + '"></button>';
+}
+function ringChip(pct, label, col) {
+  const r = 15.5, c = 2 * Math.PI * r;
+  return '<span class="ringchip" title="' + label + ' ' + Math.round(pct * 100) + '%"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="' + r + '" stroke="var(--track)" stroke-width="4.5" fill="none"/><circle cx="20" cy="20" r="' + r + '" stroke="' + col + '" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="' + (c * Math.min(1, Math.max(0, pct))).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 20 20)"/></svg><b class="tnum">' + Math.round(pct * 100) + '%</b><small>' + label + '</small></span>';
+}
+function ringRail() {
+  const td = today(), tl = tasks(td), done = tl.filter((t) => t.done).length;
+  const fmin = db.sessions.filter((x) => x.day === td).reduce((a, x) => a + x.ms, 0) / 60000;
+  const qs = db.practice.quiz.slice(-10);
+  const acc = qs.length ? qs.reduce((a, q) => a + q.score / q.total, 0) / qs.length : 0;
+  return '<div class="ringrail" aria-label="Today rings">' + ringChip(tl.length ? done / tl.length : 0, "Tasks", "var(--g1)") + ringChip(Math.min(1, fmin / 120), "Focus", "var(--g2)") + ringChip(acc, "Accuracy", "var(--g3)") + "</div>";
+}
+function ritualCard() {
+  const p = db.profile, td = today(), tl = tasks(td);
+  const win = (a, b) => tl.filter((t) => t.start >= a && t.start < b);
+  const morn = win(mins(p.wake), mins(p.lunch)), mid = win(mins(p.lunch), mins(p.dinner)), eve = win(mins(p.dinner), 1440);
+  const st = (arr) => (arr.length ? Math.round((100 * arr.filter((t) => t.done).length) / arr.length) + "% done" : "koi task nahi");
+  const tile = (c, icn, name, tagl, time, arr) => '<div class="tile" style="--c:' + c + '"><span class="ticon">' + icon(icn) + '</span><div><b>' + name + '</b><br><small>' + tagl + " · " + time + " · " + st(arr) + "</small></div></div>";
+  return '<div class="card"><span class="tag">' + icon("sunrise") + ' Day ritual</span><div class="rit">' +
+    '<i class="dot" style="top:16px"></i>' + tile("var(--streak,#c2410c)", "sunrise", "MORNING · ACTIVATE", "utho, pose, pehla task", p.wake + "–" + p.lunch, morn) +
+    '<i class="dot" style="top:50%;background:var(--g2);box-shadow:0 0 10px var(--g2)"></i>' + tile("var(--xp,#a16207)", "sun-moon", "MIDDAY · RESET", "lunch + quick revision", p.lunch + "–" + p.dinner, mid) +
+    '<i class="dot" style="bottom:16px;background:var(--g3);box-shadow:0 0 10px var(--g3)"></i>' + tile("var(--ocean,#2563eb)", "moon", "EVENING · RELEASE", "wrap up, kal ka plan", p.dinner + "–" + p.bed, eve) +
+    "</div></div>";
+}
+function balanceCard() {
+  const td = today(), ss = db.sessions.filter((x) => x.day === td);
+  const by = {};
+  ss.forEach((x) => { const k2 = x.subject || "Study"; by[k2] = (by[k2] || 0) + x.ms / 3600000; });
+  let en = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  if (!en.length) en = [["Study", 0]];
+  const tot = en.reduce((a, e) => a + e[1], 0) || 1;
+  const cols = { Physics: "var(--physics)", Chemistry: "var(--chemistry)", Biology: "var(--biology)", Maths: "var(--ocean)", Study: "var(--g2)" };
+  const fall = ["var(--g1)", "var(--g3)", "var(--xp)", "var(--mint)"];
+  const parts = en.map((e, i) => [e[1] / tot, cols[e[0]] || fall[i % 4], e[0], e[1]]);
+  const C = Math.PI * 70;
+  let off = 0;
+  const segs = parts.map((pp) => { const g = '<path d="M24 96 A70 70 0 0 1 176 96" stroke="' + pp[1] + '" stroke-dasharray="' + Math.max(2, C * pp[0] - 8).toFixed(1) + ' ' + (C + 60).toFixed(1) + '" stroke-dashoffset="' + (-off * C - 4).toFixed(1) + '"/>'; off += pp[0]; return g; }).join("");
+  return '<div class="card"><span class="tag">' + icon("gauge") + ' Aaj ka balance</span><svg class="arcg" viewBox="0 0 200 104" aria-hidden="true">' + segs + '</svg><div class="stat2">' + parts.map((pp) => '<div class="st"><i style="background:' + pp[1] + ";color:" + pp[1] + '"></i><small>' + pp[2] + '</small><b class="tnum">' + pp[3].toFixed(1) + "h</b></div>").join("") + "</div></div>";
+}
+function nightScene() {
+  return '<svg class="scene" viewBox="0 0 320 96" aria-hidden="true"><rect width="320" height="96" rx="14" fill="#141731"/><circle cx="272" cy="22" r="10" fill="#f5f3ce"/><circle cx="268" cy="19" r="9" fill="#141731"/><g fill="#ffffff" opacity=".8"><circle cx="40" cy="16" r="1.3"/><circle cx="90" cy="30" r="1"/><circle cx="150" cy="12" r="1.2"/><circle cx="210" cy="26" r="1"/><circle cx="300" cy="44" r="1.1"/></g><path d="M0 78c60-14 120-10 170-4s110 4 150-2v24H0z" fill="#1d2140"/><path d="M150 96l14-26h6l16 26z" fill="#2a2f52"/><path d="M168 96l8-18h4l9 18z" fill="#3b4170" opacity=".8"/><g stroke="#5eead4" stroke-width="3" stroke-linecap="round" fill="none"><path d="M52 78v-14M52 70c-6 0-8-4-8-8M52 68c6 0 8-4 8-8"/></g><g stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M250 80v-10M250 74c-4 0-6-3-6-6M250 72c4 0 6-3 6-6"/></g><rect x="120" y="52" width="26" height="18" rx="6" fill="#e8e4f4"/><circle cx="128" cy="60" r="2.6" fill="#141731"/><circle cx="138" cy="60" r="2.6" fill="#141731"/><path d="M129 65c2 2 6 2 8 0" stroke="#141731" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M133 52v-5M130 47h6" stroke="#e8e4f4" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+const PRESETS = {
+  minimal: { hex: "#64748b", style: "flat", rad: 14, dens: 0.95, mode: "Light" },
+  pastel: { hex: "#f472b6", style: "glass", rad: 24, dens: 1, mode: "Light" },
+  bold: { hex: "#2563eb", style: "flat", rad: 10, dens: 1.05, mode: "Light" },
+  dark: { hex: "#a78bfa", style: "glass", rad: 20, dens: 1, mode: "Dark" },
+  gradient: { hex: "#7c3aed", style: "glass", rad: 26, dens: 1, mode: "Light" },
+  neutral: { hex: "#0f766e", style: "glass", rad: 18, dens: 1, mode: "Light" }
+};
+function applyPreset(k2) {
+  const p = PRESETS[k2]; if (!p) return;
+  ui.hex = p.hex; ui.style = p.style; ui.rad = p.rad; ui.dens = p.dens;
+  saveUI();
+  save((d) => { d.profile.theme = p.mode; });
+}
+function presetGrid() {
+  const pv = { minimal: "linear-gradient(120deg,#f8fafc,#e2e8f0)", pastel: "linear-gradient(120deg,#fdf2f8,#dbeafe)", bold: "linear-gradient(120deg,#1d4ed8,#3b82f6)", dark: "linear-gradient(120deg,#0f111a,#252a3d)", gradient: "linear-gradient(120deg,#e14fae,#7c3aed,#0891b2)", neutral: "linear-gradient(120deg,#f0fdfa,#e7e5e4)" };
+  const cur = Object.keys(PRESETS).find((k2) => PRESETS[k2].hex === ui.hex && PRESETS[k2].style === ui.style);
+  return '<div class="tgrid">' + Object.keys(PRESETS).map((k2) => '<button type="button" class="tcard' + (cur === k2 ? " on" : "") + '" data-a="ui:preset:' + k2 + '"><span class="pv" style="background:' + pv[k2] + '"></span><b>' + k2[0].toUpperCase() + k2.slice(1) + "</b><small>" + PRESETS[k2].hex + "</small></button>").join("") + "</div>";
+}
+function paletteStack() {
+  const hexes = [ui.hex || "#7c3aed", "#e14fae", "#7c3aed", "#0891b2", "#eef1fa"];
+  const names = ["Accent", "Magenta", "Violet", "Cyan", "Base"];
+  return '<div class="pstack">' + hexes.map((h, i) => '<i style="background:' + h + ";color:" + (i === 4 ? "#171a2e" : "#fff") + ";width:" + (100 - i * 9) + '%"><span>' + names[i] + "</span><span>" + h + "</span></i>").join("") + "</div>";
+}
+function botPicker() {
+  const bots = ["m1", "m2", "m3", "m4", "m5", "guru", "skelly", "hero"];
+  const cols = [["#7c3aed", "Violet"], ["#e14fae", "Magenta"], ["#0891b2", "Cyan"], ["#f59e0b", "Amber"], ["#22c55e", "Green"], ["#f43f5e", "Rose"], ["#64748b", "Slate"], ["#0f766e", "Teal"]];
+  return '<div class="botgrid">' + bots.map((b) => '<button type="button" class="' + (ui.bot === b ? "on" : "") + '" data-a="ui:bot:' + b + '" aria-label="bot face ' + b + '">' + icon(b) + "</button>").join("") + '</div><div class="swrow" style="margin-top:8px">' + cols.map((c) => '<button class="sw' + (ui.botCol === c[0] ? " on" : "") + '" data-a="ui:botcol:' + c[0] + '" style="background:' + c[0] + '" title="' + c[1] + '" aria-label="' + c[1] + '"></button>').join("") + "</div>";
 }
 function deckCard() {
   const affirm = affirmCard(), rot = rotCard();
