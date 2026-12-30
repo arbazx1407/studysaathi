@@ -95,3 +95,4 @@ All live at https://arbazx1407.github.io/studysaathi/ (single index.html, SW cac
   - **Focus waveform**: 28 animated bars jo timer chalne par pulse karte hain (ref: waveform silhouettes)
   - **Neon stat numbers**: gradient-clipped 32px bold figures (ref: habit-tracker dark widgets)
   - Card radius 20px unified; 31/31 E2E tests.
+- **v28 GRAPHICS + CUSTOMISATION** (md5 2375815e, LIVE): Settings → "🎨 Look & feel": 6 accent presets (incl. PacBuck #0f6b5b) + free color-picker, card styles Flat/Glass/Neon (backdrop-blur / neon glow borders), text zoom 92/100/108%, ambient animated orb background (main::before), neon heatmap glow. Persisted in localStorage `ss-ui` {hex,style,zoom}; `applyUI()` runs in render() after theme(). 32/32 tests.
