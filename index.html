@@ -2201,6 +2201,12 @@ input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#
 
 /* ===== v27 PREMIUM UI ===== */
 /* ===== v29 management + micro ===== */
+/* ===== v31 tour + milestones ===== */
+.tour{position:fixed;left:12px;right:12px;bottom:86px;z-index:80;background:var(--card,#1c2030);border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 50%,transparent);border-radius:18px;padding:14px 16px;box-shadow:var(--sh3);animation:cin .3s ease both}
+.tour b{color:var(--accent,#7c3aed)}
+.tour .row{margin-top:8px}
+@media(min-width:901px){.tour{left:auto;right:18px;max-width:380px;bottom:18px}}
+
 button:active{transform:scale(.96)}
 .card,section.card{animation:cin .28s ease both}
 @keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -5814,7 +5820,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             Practice: practiceView,
             Settings: settings,
           }[page]() +
-          "</main>" + bottomNav();
+          "</main>" + bottomNav() + tourCard();
         pulse();
         decorate();
         if ($("#scroll"))
@@ -6323,6 +6329,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             render(true); return;
           }
           case "guide": openGuide(); return;
+          case "tour": {
+            if (k === "next") tourI = Math.min(TOUR.length - 1, tourI + 1);
+            else if (k === "prev") tourI = Math.max(0, tourI - 1);
+            else { try { localStorage.setItem("ss-tour", "1"); } catch (e) { } }
+            render(true); return;
+          }
           case "pal": openPal(); return;
           case "ui": {
             const parts = b.dataset.a.split(":");
@@ -6941,6 +6953,26 @@ function openPal() {
   l.addEventListener("click", (e) => { const b = e.target.closest("[data-pal]"); if (!b) return; pop.close(); const tmp = document.createElement("button"); tmp.dataset.a = b.dataset.pal; document.body.appendChild(tmp); tmp.dispatchEvent(new MouseEvent("click", { bubbles: true })); tmp.remove(); });
   q.focus();
 }
+const TOUR = [
+  ["👋 Swagat hai!", "Yeh tera personal study OS hai. Neeche <b>floating nav</b> se pages jump karo — Home, My Day, Focus, Practice, Analytics."],
+  ["⌘ Command palette", "<b>Ctrl+K</b> (ya Home par ⌘ Khojo button) — koi bhi feature, theme ya test ek search me. Try karo: 'mock', 'neon', 'print'."],
+  ["🃏 Coach deck", "Home par wellness/plan/badges/pep ek hi <b>deck</b> me tabs se — scroll kam, kaam zyada. Practice me blueprint <b>📐 section</b> kholo-band karo."],
+  ["📖 Feature guide", "Palette me 'guide' likho — poora app tour milta hai. Streak 7/14/21 par <b>celebration</b> bhi hai 🔥"],
+];
+let tourI = 0;
+function tourCard() {
+  if (localStorage.getItem("ss-tour")) return "";
+  const t = TOUR[tourI];
+  return '<div class="tour" role="dialog" aria-label="App tour"><b>' + t[0] + "</b> " + (tourI + 1) + "/" + TOUR.length + "<p style='margin:6px 0 0'><small>" + t[1] + "</small></p>" +
+    '<div class="row">' + (tourI ? btn("tour:prev", "‹ Peeche", "") : "") + (tourI < TOUR.length - 1 ? btn("tour:next", "Aage ›", "arrow-right", "primary") : btn("tour:done", "Shuru karte hain 🚀", "sparkles", "primary")) + btn("tour:skip", "Skip", "", "flat") + "</div></div>";
+}
+function milestoneOverlay(st) {
+  const el = document.createElement("div");
+  el.className = "lvlup";
+  el.innerHTML = "<div><small>STREAK MILESTONE</small><b>🔥 " + st + " DIN</b><small>tu rukne wala nahi hai</small></div>";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2000);
+}
 function lvlOverlay(lv) {
   const el = document.createElement("div");
   el.className = "lvlup";
@@ -7040,9 +7072,15 @@ try { hi = localStorage.getItem("ss-lang") === "hi"; } catch (e) { }
         } catch (e) { }
       }, 1500);
 routeHash();
+let cfStreak = 0;
 setInterval(() => {
   if (!db.ready || locked) return;
   try { const lv = stats().level; if (cfLast && lv > cfLast) { confetti(); lvlOverlay(lv); } cfLast = lv; } catch (e) { }
+  try {
+    const st = stats().runs[8] ? stats().runs[8].current : 0;
+    if (cfStreak && st > cfStreak && [7, 14, 21, 30, 50].includes(st)) { confetti(); milestoneOverlay(st); }
+    cfStreak = st;
+  } catch (e) { }
 }, 2000);
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => { });
