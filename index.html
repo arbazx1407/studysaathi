@@ -6553,6 +6553,13 @@ function frzCard() {
     "<p>Kal ya usse pehle padhai miss hui? " + cost + " XP de kar us din ko freeze karo — streak nahi tootegi.</p>" +
     '<div class="row">' + btn("frz:" + miss, "Freeze " + miss.slice(5) + " · " + cost + " XP", can ? "shield" : "lock", can ? "primary" : "flat") + "</div></div>";
 }
+const FORMULAS = {"Physics": [["Kinematics", "v=u+at · s=ut+½at² · v²=u²+2as"], ["Projectile", "R=u²sin2θ/g · T=2u sinθ/g · H=u²sin²θ/2g"], ["Newton", "F=ma · J=FΔt=Δp · f≤μN"], ["WEP", "W=Fs cosθ · KE=½mv² · PE=mgh · P=Fv"], ["Rotation", "τ=rF sinθ · L=Iω · I ring=MR², disc=½MR², sphere=⅖MR²"], ["Gravitation", "F=Gm₁m₂/r² · g=GM/R² · v_esc=√(2gR) · T²∝r³"], ["Bulk Matter", "Y=F L/(A ΔL) · P=F/A · F_b=ρVg · v_t jab W=drag+buoyancy"], ["Thermo", "ΔU=Q−W · η=1−Tc/Th · ΔG=ΔH−TΔS"], ["Kinetic Theory", "PV=nRT · v_rms=√(3RT/M) · KE=3/2 kT"], ["Waves", "T=2π√(L/g) · v=fλ · beats=|f₁−f₂|"]], "Chemistry": [["Mole", "n=m/M · V=22.4L/mol STP · N=n×6.022×10²³"], ["Atom", "Eₙ=−13.6/n² eV · mvr=nh/2π · 2n² max e⁻"], ["Periodicity", "radius↓ period, ↑group · EN: F max · IE↑ period"], ["Bonding", "VSEPR shapes · μ=q×d · sp/sp²/sp³ · H₂O 104.5°"], ["Thermo", "ΔH=ΣH_p−ΣH_r · ΔG=ΔH−TΔS · Hess"], ["Equilibrium", "Kp=Kc(RT)^Δn · pH=−log[H⁺] · buffer, Le Chatelier"], ["Redox", "Ox no rules · OIL RIG · n-factor"], ["Organic", "IUPAC · isomerism · inductive/hyperconjugation · Lassaigne"], ["Hydrocarbons", "CₙH₂ₙ₊₂/₂ₙ/₂ₙ₋₂ · Markovnikov · benzene resonance"]], "Biology": [["Cell", "Fluid mosaic · cristae · Golgi packing · ribosome protein"], ["Division", "Mitosis: PMAT · Meiosis I crossing over (Prophase I)"], ["Photosynthesis", "Light: thylakoid · Calvin: stroma → G3P"], ["Respiration", "Glycolysis cytoplasm · Krebs matrix · ~30-32 ATP"], ["Plant Physio", "Stomata guard-cell turgor · transpiration pull"], ["Human", "Alveoli gas exchange · Hb O₂ · insulin pancreas · diaphragm"], ["Classification", "Monera prokaryote · fungi chitin · virus DNA ya RNA"], ["Diversity", "Bryophyta=amphibians of plants · Pteridophyta first vascular · gymno naked seeds"]]};
+function formulaCard() {
+  const f = FORMULAS[rbseSub] || FORMULAS.Physics;
+  return '<div class="card"><span class="tag">Formula sheet ⚡ ' + rbseSub + '</span><div class="row">' + Object.keys(FORMULAS).map((k) => btn("rbse:" + k, k, "", k === rbseSub ? "chip on" : "chip")).join("") + "</div>" +
+    f.map((r) => "<p><b>" + r[0] + ":</b> <span class='tnum'>" + esc(r[1]) + "</span></p>").join("") +
+    "<p><small>HY se pehle roz 10 min yeh sheet padho — direct formula-based sawal pakde jaate hain.</small></p></div>";
+}
 function badges() {
   const s6 = stats(), pr = db.practice;
   const acc = pr.quiz.length ? pr.quiz.reduce((a, q) => a + q.score, 0) / pr.quiz.reduce((a, q) => a + q.total, 0) : 0;
@@ -6668,6 +6675,7 @@ function practiceView() {
   return '<div class="spread"><h1>Practice</h1>' + btn("pt:" + (ptab === "Quiz" ? "Cards" : "Quiz"), ptab === "Quiz" ? "Cards" + (dueN ? " (" + dueN + ")" : "") : "Quiz", "graduation-cap") + "</div>" +
     '<div class="row">' + tabs.map((t) => btn("pt:" + t, t + (t === "Cards" && dueN ? " ·" + dueN : ""), "", ptab === t ? "chip on" : "chip")).join("") + "</div>" +
     rbseCard() +
+    formulaCard() +
     (ptab === "Quiz" ? quizBody() : ptab === "Cards" ? cardsBody() : ptab === "Doubts" ? doubtsBody() : attBody());
 }
 function ritualCard() {
