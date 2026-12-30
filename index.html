@@ -2306,7 +2306,7 @@ button:active{transform:scale(.96)}
 :root{--r:20px}
 .card{border-radius:var(--r)}
 .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:2px;background:var(--card,#1c2030);border:1px solid var(--divider,#2b3043);border-radius:28px;padding:8px 10px;box-shadow:var(--sh3,0 8px 20px #000a);backdrop-filter:blur(10px)}
-.bnav button{border:0;background:transparent;color:var(--muted,#94a3b8);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:8px 12px;border-radius:18px;cursor:pointer;transition:all .18s}
+.bnav button{border:0;background:transparent;color:var(--muted,#94a3b8);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:600;padding:8px 8px;border-radius:16px;cursor:pointer;transition:all .18s}
 .bnav button svg{width:20px;height:20px}
 .bnav button.on{background:var(--accent,#7c3aed);color:#fff;box-shadow:0 6px 18px #7c3aed66}
 @media(min-width:901px){.bnav{display:none}}
@@ -7260,6 +7260,8 @@ const PAL = [
   ["Feature guide", "guide", "help"],
 ];
 const GUIDE = [
+  ["❄️ Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
+  ["🦴 Skelly · Manager", "Apna page: schedule health % · pending/overdue/free-time KPI · day-score + habit bars · smart suggestions (backlog, weak chapter, exam ≤7 din, low quiz) · Preview Plan → Apply · Fix Backlog (overdue tasks aaj par) · time-clash detection"],
   ["📅 Plan", "My Day timeline · Auto Plan (sparkles) · week strip se kisi bhi din jump · Sunday reset card Home par 4 tasks banata hai · Print week (A4)"],
   ["⏱ Focus", "Pomodoro timer · Focus room me Guru + brown/rain noise · waveform timer ke saath pulse · sessions XP dete hain"],
   ["📚 Practice", "207 MCQs (Phy/Chem/Bio/Maths) chapter chips se · PCB Mock 24Q timed · Galti Drill (galat sawal retry) · 87 flashcards SRS boxes · doubts log · attendance"],
@@ -7310,7 +7312,7 @@ function lvlOverlay(lv) {
   setTimeout(() => el.remove(), 1900);
 }
 function bottomNav() {
-  const items = [["Home", "house"], ["My Day", "calendar-days"], ["Focus", "timer"], ["Practice", "graduation-cap"], ["Analytics", "bar-chart-3"]];
+  const items = [["Home", "house"], ["My Day", "calendar-days"], ["Guru", "sparkles"], ["Skelly", "list-checks"], ["Focus", "timer"], ["More", "menu"]];
   return '<nav class="bnav" aria-label="Quick nav">' + items.map(([a, ic]) => '<button data-a="' + a + '" class="' + (page === a ? "on" : "") + '">' + icon(ic) + "<span>" + L(a) + "</span></button>").join("") + "</nav>";
 }
 function weekStrip() {
