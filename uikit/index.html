@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-mode="Light" data-a="violet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudySaathi UI Kit · visual contract v1</title>
+<style>
+:root{color-scheme:light;--bg:#F7F7FC;--card:#FFFFFF;--text:#172033;--secondary:#526078;
+--border:#e6e8f2;--divider:#eef0f7;--tint2:#f1f2fa;--success:#15803d;--error:#dc2626;--now:#e11d48;
+--violet:#7c3aed;--violet-pressed:#5b21b6;--ocean:#1d4ed8;--ocean-pressed:#1e40af;--mint:#0f766e;--mint-pressed:#115e59;
+--rose:#be185d;--rose-pressed:#9d174d;--sunset:#c2410c;--sunset-pressed:#9a3412;
+--ease:cubic-bezier(.22,1,.36,1);--d1:120ms;--d2:200ms;--d3:320ms;--stagger:40ms;--r:18px;
+--sh1:0 1px 2px #16143810,0 4px 14px #16143808;--sh2:0 2px 6px #16143814,0 12px 32px #16143818;--sh3:0 8px 20px #16143822,0 24px 60px #16143828}
+:root[data-mode=Dark]{color-scheme:dark;--bg:#0F111A;--card:#1C2030;--text:#f8fafc;--secondary:#b0b8cc;
+--border:#2a3040;--divider:#242a3a;--tint2:#232839;--success:#4ade80;--error:#fb7185;--now:#fb7185;
+--violet:#8b5cf6;--violet-pressed:#a78bfa;--ocean:#60a5fa;--ocean-pressed:#93c5fd;--mint:#5eead4;--mint-pressed:#99f6e4;
+--rose:#f9a8d4;--rose-pressed:#fbcfe8;--sunset:#fdba74;--sunset-pressed:#fed7aa;
+--sh1:0 1px 2px #0006,0 4px 14px #0004;--sh2:0 2px 6px #0008,0 12px 32px #0006;--sh3:0 8px 20px #000a,0 24px 60px #0008}
+:root[data-a=violet]{--accent:var(--violet);--press:var(--violet-pressed)}
+:root[data-a=ocean]{--accent:var(--ocean);--press:var(--ocean-pressed)}
+:root[data-a=mint]{--accent:var(--mint);--press:var(--mint-pressed)}
+:root[data-a=rose]{--accent:var(--rose);--press:var(--rose-pressed)}
+:root[data-a=sunset]{--accent:var(--sunset);--press:var(--sunset-pressed)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif;transition:background var(--d3) var(--ease)}
+.tnum{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.2;margin:0 0 12px}
+h1{font-size:32px}h2{font-size:22px}h3{font-size:17px}
+.tag{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin:16px 0;box-shadow:var(--sh1);animation:enter var(--d3) var(--ease) both}
+.card:nth-child(2){animation-delay:calc(var(--stagger)*1)}.card:nth-child(3){animation-delay:calc(var(--stagger)*2)}
+.card:nth-child(4){animation-delay:calc(var(--stagger)*3)}.card:nth-child(5){animation-delay:calc(var(--stagger)*4)}
+.card:nth-child(6){animation-delay:calc(var(--stagger)*5)}.card:nth-child(7){animation-delay:calc(var(--stagger)*6)}
+@keyframes enter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background var(--d1) var(--ease),transform var(--d1) var(--ease),box-shadow var(--d2) var(--ease)}
+button:hover{background:var(--tint2)}button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border:none;box-shadow:var(--sh1)}:root[data-mode=Dark] .primary{color:#0F111A}
+.primary:active{background:var(--press)}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+.loading{position:relative;color:transparent!important;pointer-events:none}
+.loading::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2.5px solid #fff8;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flat{border:none;background:transparent;min-height:40px;padding:0 10px;color:var(--secondary)}
+.chip{border-radius:999px;min-height:36px;padding:0 14px;font-size:13.5px}
+.chip.on{background:var(--accent);color:#fff;border-color:transparent}:root[data-mode=Dark] .chip.on{color:#0F111A}
+.sw{width:52px;height:30px;border-radius:999px;background:var(--divider);border:none;padding:0;position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:var(--sh1);transition:transform var(--d2) var(--ease)}
+.sw.on{background:var(--accent)}.sw.on::after{transform:translateX(22px)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat b{font-size:26px;display:block}
+.bar{height:10px;border-radius:999px;background:var(--divider);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--press));transition:width .6s var(--ease)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:var(--card);padding:0;position:relative;transition:all var(--d2) var(--ease)}
+.tick svg{position:absolute;inset:0;margin:auto;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tick .chk{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset var(--d3) var(--ease) 60ms}
+.tick .cir{stroke-dasharray:76;stroke-dashoffset:0;transition:stroke-dashoffset var(--d3) var(--ease)}
+.tick.done{border-color:var(--success);background:color-mix(in srgb,var(--success) 14%,var(--card));color:var(--success)}
+.tick.done .chk{stroke-dashoffset:0}.tick.done .cir{stroke-dashoffset:76}
+.tick:active{transform:scale(.9)}
+.block{border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--accent) 16%,var(--card));border-left:4px solid var(--accent);cursor:grab;transition:box-shadow var(--d2) var(--ease),transform var(--d2) var(--ease);font-size:14px}
+.block:hover,.block.drag{box-shadow:var(--sh3);transform:scale(1.02) rotate(.4deg);cursor:grabbing}
+.rail{position:relative;border-radius:14px;background:var(--tint2);padding:14px 12px 40px;overflow:hidden}
+#now{position:absolute;left:0;right:0;border-top:2px solid var(--now);color:var(--now);font-size:12px;font-weight:700;pointer-events:none}
+#now span{background:var(--card);padding:0 5px;position:absolute;top:-11px;left:8px;border-radius:6px}
+.dots{display:flex;gap:8px}.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--divider);color:var(--secondary)}
+.dot.on{background:var(--success);color:#fff;animation:pop var(--d2) var(--ease)}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh2);padding:12px 16px;display:flex;gap:12px;align-items:center;transition:transform var(--d3) var(--ease);z-index:9}
+#toast.show{transform:translate(-50%,0)}
+#ring{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,1)*360deg),var(--divider) 0);display:grid;place-items:center}
+#ring::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--card)}
+#cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+#cf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;background:var(--c);left:var(--x);animation:fall 1.1s var(--ease) forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 10px;border-top:1px solid var(--divider);text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--secondary)}
+code{background:var(--tint2);padding:2px 6px;border-radius:6px;font-size:13px}
+.empty{display:grid;place-items:center;padding:26px;color:var(--secondary);gap:8px;text-align:center}
+.empty svg{width:72px;height:72px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:5}
+nav .in{max-width:980px;margin:auto;display:flex;gap:8px;align-items:center;padding:10px 16px;overflow-x:auto}
+.pill{border-radius:999px;min-height:38px;padding:0 14px;border:none;background:transparent;color:var(--secondary);position:relative}
+.pill.on{background:var(--accent);color:#fff}:root[data-mode=Dark] .pill.on{color:#0F111A}
+small{color:var(--secondary)}
+</style>
+<body>
+<nav><div class="in">
+<b class="tag" style="margin-right:auto">◈ StudySaathi UI Kit · visual contract v1</b>
+<button class="pill on" data-acc="violet">Violet</button><button class="pill" data-acc="ocean">Ocean</button><button class="pill" data-acc="mint">Mint</button><button class="pill" data-acc="rose">Rose</button><button class="pill" data-acc="sunset">Sunset</button>
+<button class="pill" id="mode">☾ Dark</button>
+</div></nav>
+<div class="wrap">
+
+<div class="card"><span class="tag">01 · Motion &amp; depth tokens</span>
+<h2>Ek zinda, shaant workspace</h2>
+<table><tr><th>Token</th><th>Value</th><th>Use</th></tr>
+<tr><td><code>--ease</code></td><td class="tnum">cubic-bezier(.22,1,.36,1)</td><td>har transition ka ek hi curve</td></tr>
+<tr><td><code>--d1/d2/d3</code></td><td class="tnum">120 / 200 / 320 ms</td><td>press / hover-state / page-card entry</td></tr>
+<tr><td><code>--stagger</code></td><td class="tnum">40 ms</td><td>cards ek ke baad ek enter (upar dekhiye)</td></tr>
+<tr><td><code>--sh1/sh2/sh3</code></td><td>ambient→lift</td><td>card / toast+modal / drag elevation</td></tr>
+<tr><td><code>--r</code></td><td class="tnum">18 px</td><td>card radius (frozen)</td></tr></table>
+<p><small>Sab motion <code>prefers-reduced-motion</code> par band. Koi bounce/overshoot nahi — sirf fade+rise.</small></p></div>
+
+<div class="card"><span class="tag">02 · Buttons &amp; controls (44px targets)</span>
+<div class="row">
+<button class="primary">▶ Start Focus</button><button>Secondary</button><button class="flat">Flat action</button>
+<button disabled>Disabled</button><button class="primary loading">.</button><button class="sw" id="sw1" aria-label="toggle"></button>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="chip on">Today</button><button class="chip">Week</button><button class="chip">Month</button>
+<small>· pressed = scale(.97) + --press bg · focus = 3px accent ring</small></div></div>
+
+<div class="card"><span class="tag">03 · Tick morph (circle → check draw)</span>
+<div class="row">
+<button class="tick" id="t1" aria-label="complete"><svg viewBox="0 0 24 24"><circle class="cir" cx="12" cy="12" r="10.5" stroke="currentColor" opacity=".35"/><path class="chk" d="M7 12.5l3.2 3.2L17 9"/></svg></button>
+<button class="tick done" id="t2" aria-label="undo"><svg viewBox="0 0 24 24"><circle class="cir" cx="12" cy="12" r="10.5" stroke="currentColor" opacity=".35"/><path class="chk" d="M7 12.5l3.2 3.2L17 9"/></svg></button>
+<div><b>Physics — Motion</b><br><small>50 min · High priority</small></div>
+</div><p><small>Tap karke dekhiye: check stroke 60ms delay ke saath draw hota hai, circle fade-out; undo par reverse. Haptic: <code>navigator.vibrate(8)</code>.</small></p></div>
+
+<div class="card"><span class="tag">04 · Timeline block + now-line + drag elevation</span>
+<div class="rail"><div id="now" style="top:86px"><span class="tnum">14:20</span></div>
+<div class="block" style="margin:6px 0">07:30 · Biology revision ✓</div>
+<div class="block drag" style="margin:6px 0;position:relative;top:34px">10:00 · School (protected 🔒)</div>
+<div class="block" style="margin:6px 0;position:relative;top:68px">16:30 · Chemistry DPP — <b>hold to drag</b></div>
+</div>
+<p><small>Drag start par <code>--sh3</code> + scale(1.02) + 0.4° tilt; drop par undo-toast. Now-line device time se, pulse nahi — shaant.</small></p></div>
+
+<div class="card"><span class="tag">05 · Gamification surfaces</span>
+<div class="grid">
+<div class="card" style="margin:0"><small>Level 4</small><b class="tnum">320/500 XP</b><div class="bar"><i id="xp" style="width:64%"></i></div></div>
+<div class="card" style="margin:0"><small>Streak</small><b class="tnum">🔥 7 days</b><div class="dots" style="margin-top:6px"><span class="dot on">M</span><span class="dot on">T</span><span class="dot on">W</span><span class="dot on">T</span><span class="dot">F</span><span class="dot">S</span><span class="dot">S</span></div></div>
+<div class="card" style="margin:0"><small>Countdown</small><b class="tnum" id="cd">062:14:35</b><br><small>DAYS:HRS:MIN · tabular-nums, no jitter</small></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="primary" id="lvl">🏆 Level-up demo</button><small>confetti = 18 CSS particles, 1.1s, reduced-motion par skip</small></div></div>
+
+<div class="card"><span class="tag">06 · Undo toast + 8s progress ring</span>
+<div class="row"><button id="toastbtn">Move task → 17:00</button><small>toast slide-up --d3; ring conic-gradient 8s me khali; tap = undo</small></div></div>
+
+<div class="card"><span class="tag">07 · Empty states (inline SVG, stroke style)</span>
+<div class="grid">
+<div class="empty"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5z"/><path d="M16 8h1.5M16 11h1.5"/></svg><b>Koi chapter nahi</b><small>＋ Add chapter se shuru karo</small></div>
+<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><b>Aaj sab done!</b><small>Kal ka plan 10:30 PM par banayenge</small></div>
+<div class="empty"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg><b>Abhi koi badge nahi</b><small>3-day streak par pehla badge 🔥</small></div>
+</div></div>
+
+<div class="card"><span class="tag">08 · Type &amp; colour contract</span>
+<p style="font-family:Poppins,system-ui,sans-serif;font-size:32px;letter-spacing:-.03em;margin:4px 0">Display 32 / Poppins</p>
+<p style="font-size:17px;margin:4px 0">Body 17 / Inter · Hinglish theek lage</p>
+<p class="tnum" style="font-size:22px;margin:4px 0">0123456789 : timers, XP, countdown — tabular</p>
+<div class="row" id="swatches"></div>
+<p><small>Accent sirf tokens se (<code>--accent/--press/--tint</code>); koi hard-coded hex nahi. Dark mode par accent ka light pair use hota hai (contrast ≥ 4.5).</small></p></div>
+
+<p style="text-align:center"><small>Ye kit sirf visual target hai. App code (M4.5+) iske components, motion aur states ko exactly match karega. · StudySaathi · aaj ki mehnat, kal ki success.</small></p>
+</div>
+<div id="toast"><span id="ring"></span><b>Task 17:00 par move hua</b><button class="flat" id="undobtn">Undo</button></div>
+<div id="cf"></div>
+<script>
+const R=document.documentElement;
+document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{R.dataset.a=b.dataset.acc;document.querySelectorAll('[data-acc]').forEach(x=>x.classList.toggle('on',x===b))});
+const m=document.getElementById('mode');m.onclick=()=>{const d=R.dataset.mode==='Dark';R.dataset.mode=d?'Light':'Dark';m.textContent=d?'☾ Dark':'☀ Light'};
+document.querySelectorAll('.tick').forEach(t=>t.onclick=()=>{t.classList.toggle('done');navigator.vibrate&&navigator.vibrate(8)});
+document.getElementById('sw1').onclick=e=>e.currentTarget.classList.toggle('on');
+const names=['violet','ocean','mint','rose','sunset'],hexL=['#7c3aed','#1d4ed8','#0f766e','#be185d','#c2410c'],hexD=['#8b5cf6','#60a5fa','#5eead4','#f9a8d4','#fdba74'];
+document.getElementById('swatches').innerHTML=names.map((n,i)=>`<div style="text-align:center"><div style="width:52px;height:52px;border-radius:14px;background:${hexL[i]};box-shadow:var(--sh1)"></div><small>${n}<br>${hexL[i]} / ${hexD[i]}</small></div>`).join('');
+document.getElementById('lvl').onclick=()=>{const cf=document.getElementById('cf');for(let i=0;i<18;i++){const p=document.createElement('i');p.style.setProperty('--x',(5+Math.random()*90)+'vw');p.style.setProperty('--c',[...hexL,'#fbbf24','#34d399'][i%7]);p.style.animationDelay=(Math.random()*.25)+'s';cf.append(p);setTimeout(()=>p.remove(),1500)}let x=64;const bar=document.getElementById('xp');x=Math.min(100,x+12);bar.style.width=x+'%'};
+const toast=document.getElementById('toast');let tid;
+document.getElementById('toastbtn').onclick=()=>{toast.classList.add('show');let p=1;toast.style.setProperty('--p',1);const t0=performance.now();cancelAnimationFrame(tid);(function f(t){p=Math.max(0,1-(t-t0)/8000);toast.style.setProperty('--p',p);if(p>0&&toast.classList.contains('show'))tid=requestAnimationFrame(f)})(t0)};
+document.getElementById('undobtn').onclick=()=>toast.classList.remove('show');
+setInterval(()=>{const d=new Date();document.getElementById('cd').textContent=String(62).padStart(3,'0')+':'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
+</script>
+</body></html>
