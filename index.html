@@ -6589,8 +6589,27 @@ const AC = { ctx: null, node: null, gain: null };
 function practice0() { return { quiz: [], cards: [], doubts: [], cseed: 0 }; }
 function dial(w) { const L = DIAL[w], i = db.say[w] % L.length; save((d) => { d.say[w]++; }); return L[i]; }
 function stageImg(src, alt, px) { return '<div class="stage" style="width:' + px + 'px"><img src="' + src + '" alt="' + alt + '"></div>'; }
-function skellyLine() { return '<div class="comp">' + stageImg("assets/skelly-manager.png", "Skelly manager", 58) + '<div class="bub grow"><b>Skelly · Manager:</b> ' + esc(dial("s")) + "</div></div>"; }
-function guruLine() { return '<div class="comp">' + stageImg("assets/guru-tutor.png", "Guru tutor", 58) + '<div class="bub grow"><b>Guru · Tutor:</b> ' + esc(dial("g")) + "</div></div>"; }
+function ctxLine(w) {
+  const hr = new Date().getHours();
+  const tod = hr < 5 ? "raat ke ullu" : hr < 12 ? "subah ke suraj" : hr < 17 ? "dopahar ke soldier" : "shaam ke champion";
+  const s6 = stats(), st = s6.runs[8] ? s6.runs[8].current : 0;
+  const tl = tasks(today()), dn = tl.filter(done).length;
+  const qzr = db.practice.quiz.slice(-1)[0];
+  const fh = Math.round(db.sessions.filter((x) => x.day === today()).reduce((a, x) => a + x.ms, 0) / 60000);
+  if (w === "g") {
+    if (qzr && qzr.total && qzr.score / qzr.total < 0.5) return "Pichhle quiz me " + qzr.score + "/" + qzr.total + " — galtiyo ko Galti Drill se pakdo, yahi active recall hai. " + tod + ", himmat mat haaro.";
+    if (st >= 7) return st + " din ki streak! Memory sleep me pakki hoti hai — aaj 8 ghante sona, varna sab bhool jayega.";
+    if (qzr && qzr.score === qzr.total) return "Perfect set! Ab interleaving karo — agla set kisi aur chapter ka, dimaag tez rahega.";
+    if (fh >= 45) return fh + " min focus ho gaya — ab 5 min break, eyes ko 20-20-20 rule do.";
+    return "Chhote chunks: 25 min padho, 5 min bina notes ke recall. " + tod + ", yahi Feynman trick hai.";
+  }
+  if (!tl.length) return "Aaj ka schedule khaali hai — Auto Plan dabao, main slots laga dunga. Bina plan ke din paani jaisa beh jaata hai.";
+  if (dn === tl.length) return "Saare " + tl.length + " tasks done! Manager main hoon par aaj boss tu laga 😎 Kal ka plan Sunday reset se bana lena.";
+  const nxt = tl.find((t) => !done(t));
+  return dn + "/" + tl.length + " tasks done · agla: " + (nxt ? nxt.title : "—") + ". Time block todna mat, " + tod + ".";
+}
+function skellyLine() { return '<div class="comp">' + stageImg("assets/skelly-manager.png", "Skelly manager", 58) + '<div class="bub grow"><b>Skelly · Manager:</b> ' + esc(ctxLine("s")) + "</div></div>"; }
+function guruLine() { return '<div class="comp">' + stageImg("assets/guru-tutor.png", "Guru tutor", 58) + '<div class="bub grow"><b>Guru · Tutor:</b> ' + esc(ctxLine("g")) + "</div></div>"; }
 function gaugeHTML(p, label, sub) {
   p = Math.max(0, Math.min(1, p));
   const N = 52, cx = 115, cy = 115, r = 78, R2 = 98, a0 = 135, a1 = 405;
