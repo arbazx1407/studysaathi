@@ -2200,6 +2200,22 @@ main::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#343a50);border-radius:10px;background:var(--input,#151927);padding:2px;cursor:pointer}
 
 /* ===== v27 PREMIUM UI ===== */
+/* ===== v29 management + micro ===== */
+button:active{transform:scale(.96)}
+.card,section.card{animation:cin .28s ease both}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row.item.subj{border-left:3px solid var(--sc,#7c3aed);background:color-mix(in srgb,var(--sc,#7c3aed) 7%,transparent);border-radius:10px;padding:2px 6px}
+#palq{width:100%;margin:6px 0}
+.pal{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.pal button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--divider,#2b3043);background:var(--input,#151927);color:var(--text,#f8fafc);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14px}
+.pal button small{color:var(--muted,#94a3b8)}
+.pal button:hover,.pal button.sel{border-color:var(--accent,#7c3aed);background:color-mix(in srgb,var(--accent,#7c3aed) 12%,var(--input,#151927))}
+.lvlup{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.lvlup div{background:linear-gradient(135deg,var(--accent,#7c3aed),#000c);border:2px solid #fff3;border-radius:24px;padding:26px 44px;text-align:center;box-shadow:0 0 60px color-mix(in srgb,var(--accent,#7c3aed) 70%,transparent);animation:lvp 1.8s ease both}
+.lvlup b{display:block;font-size:44px;font-weight:900;color:#fff;letter-spacing:-1px}
+.lvlup small{color:#fffd;text-transform:uppercase;letter-spacing:3px;font-size:11px}
+@keyframes lvp{0%{opacity:0;transform:scale(.7)}18%{opacity:1;transform:scale(1.05)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.04)}}
+
 :root{--r:20px}
 .card{border-radius:var(--r)}
 .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:2px;background:var(--card,#1c2030);border:1px solid var(--divider,#2b3043);border-radius:28px;padding:8px 10px;box-shadow:var(--sh3,0 8px 20px #000a);backdrop-filter:blur(10px)}
@@ -5247,6 +5263,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         document.body.style.zoom = ui.zoom || 1;
       }
       function saveUI() { try { localStorage.setItem("ss-ui", JSON.stringify(ui)); } catch (e) { } applyUI(); }
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (db.ready && !locked) openPal(); }
+      });
       mq.onchange = () => theme();
       function modal(title, body) {
         pop.innerHTML =
@@ -5443,6 +5462,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("My Day", "See timeline", "calendar-days") +
           btn("plan", "Auto Plan", "sparkles") +
+          btn("pal", "⌘ Khojo", "search", "") +
           '</div></div>' + climbBanner() + weekStrip() + ssGaugeRow() + deckCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
           '</small><b class="stat">' +
@@ -5467,7 +5487,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           (list
             .map(
               (t) =>
-                '<div class="row item">' +
+                '<div class="row item subj" style="--sc:' + subjColor(t.subject) + '">' +
                 tick(t) +
                 '<div class="grow ' +
                 (done(t) ? "done" : "") +
@@ -6302,6 +6322,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             toast(add.length + " HY exams add hue — countdown chalu 🎯");
             render(true); return;
           }
+          case "guide": openGuide(); return;
+          case "pal": openPal(); return;
           case "ui": {
             const parts = b.dataset.a.split(":");
             const what = parts[1], val = parts.slice(2).join(":");
@@ -6863,6 +6885,50 @@ function shareCard() {
   const a = document.createElement("a"); a.download = "studysaathi-week.png"; a.href = cv.toDataURL("image/png"); a.click();
   toast("Share card download ho gayi");
 }
+const SUBJC = { Physics: "#8b5cf6", Chemistry: "#14b8a6", Biology: "#22c55e", Maths: "#f59e0b", Hindi: "#f43f5e", English: "#38bdf8", Revision: "#94a3b8", Personal: "#f9a8d4", PW: "#fb923c", Planning: "#a78bfa" };
+function subjColor(x) { return SUBJC[x] || "var(--accent,#7c3aed)"; }
+const PAL = [
+  ["Home page", "Home", "page"], ["My Day timeline", "My Day", "page"], ["Focus room", "Focus", "page"], ["Studies syllabus", "Studies", "page"],
+  ["Habits tracker", "Habits", "page"], ["Exams & countdown", "Exams", "page"], ["Goals", "Goals", "page"], ["Rewards shop", "Rewards", "page"],
+  ["Analytics report", "Analytics", "page"], ["Practice quiz", "Practice", "page"], ["Settings", "Settings", "page"],
+  ["PCB Mock test shuru", "qzs:-2", "action"], ["Mixed quiz set", "qzs:-1", "action"], ["Galti drill retry", "qzs:-3", "action"],
+  ["Auto plan banao", "plan", "action"], ["Week print karo", "prnt", "action"], ["Summary copy karo", "csum", "action"],
+  ["HY exams bharo (RBSE)", "hyseed", "action"], ["Sunday plan tasks", "sunadd", "action"],
+  ["Neon style", "ui:style:neon", "look"], ["Glass style", "ui:style:glass", "look"], ["Flat style", "ui:style:flat", "look"],
+  ["PacBuck green accent", "ui:hex:#0f6b5b", "look"], ["Violet accent", "ui:hex:", "look"],
+  ["Hindi nav on", "lang:1", "look"], ["Hinglish nav", "lang:0", "look"],
+  ["Feature guide", "guide", "help"],
+];
+const GUIDE = [
+  ["📅 Plan", "My Day timeline · Auto Plan (sparkles) · week strip se kisi bhi din jump · Sunday reset card Home par 4 tasks banata hai · Print week (A4)"],
+  ["⏱ Focus", "Pomodoro timer · Focus room me Guru + brown/rain noise · waveform timer ke saath pulse · sessions XP dete hain"],
+  ["📚 Practice", "207 MCQs (Phy/Chem/Bio/Maths) chapter chips se · PCB Mock 24Q timed · Galti Drill (galat sawal retry) · 87 flashcards SRS boxes · doubts log · attendance"],
+  ["📐 Exam prep", "RBSE blueprint 4 subjects unit-marks ke saath · formula sheets · HY exam seeder · exam-day ritual D-1 checklist · countdown"],
+  ["📊 Progress", "Analytics: week score gauge · readiness predictor · heatmap (❄ frozen days) · subject meters · share card PNG · parent report print"],
+  ["🔥 Motivation", "Streaks + freeze shield (25 XP) · badge wall 10 badges · CLIMB banner · level-up overlay · affirmation card"],
+  ["💧 Life", "Wellness counters (paani/neend/mood) + 7-din dots · habits tracker · goals · rewards shop"],
+  ["🎨 Look", "Settings: 5 themes + custom accent picker · Glass/Neon/Flat styles · text zoom · Devanagari nav · Ctrl+K command palette"],
+  ["🔒 Data", "Sab kuch isi device par (localStorage) · PIN lock · export/import JSON backup · offline PWA (install prompt browser se)"],
+];
+function openGuide() {
+  modal("📖 Feature guide", GUIDE.map((g) => '<div class="card" style="margin:8px 0"><h3>' + g[0] + "</h3><p><small>" + g[1] + "</small></p></div>").join("") + "<p><small>Ctrl+K = command palette · har feature ek tap door.</small></p>");
+}
+function openPal() {
+  modal("⌘ Command palette", '<input id="palq" placeholder="Type karo: mock, neon, print, exams…" autocomplete="off"><div class="pal" id="pall"></div>');
+  const q = document.getElementById("palq"), l = document.getElementById("pall");
+  const draw = (f) => { l.innerHTML = f.map((p) => '<button data-pal="' + p[1] + '"><span>' + p[0] + "</span><small>" + p[2] + "</small></button>").join("") || "<p>Kuch nahi mila.</p>"; };
+  draw(PAL);
+  q.addEventListener("input", () => { const v = q.value.toLowerCase(); draw(PAL.filter((p) => (p[0] + " " + p[2]).toLowerCase().includes(v))); });
+  l.addEventListener("click", (e) => { const b = e.target.closest("[data-pal]"); if (!b) return; pop.close(); const tmp = document.createElement("button"); tmp.dataset.a = b.dataset.pal; document.body.appendChild(tmp); tmp.dispatchEvent(new MouseEvent("click", { bubbles: true })); tmp.remove(); });
+  q.focus();
+}
+function lvlOverlay(lv) {
+  const el = document.createElement("div");
+  el.className = "lvlup";
+  el.innerHTML = "<div><small>LEVEL UP</small><b>Lv " + lv + "</b><small>🏆 mehnat rang laayi</small></div>";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1900);
+}
 function bottomNav() {
   const items = [["Home", "house"], ["My Day", "calendar-days"], ["Focus", "timer"], ["Practice", "graduation-cap"], ["Analytics", "bar-chart-3"]];
   return '<nav class="bnav" aria-label="Quick nav">' + items.map(([a, ic]) => '<button data-a="' + a + '" class="' + (page === a ? "on" : "") + '">' + icon(ic) + "<span>" + L(a) + "</span></button>").join("") + "</nav>";
@@ -6957,7 +7023,7 @@ try { hi = localStorage.getItem("ss-lang") === "hi"; } catch (e) { }
 routeHash();
 setInterval(() => {
   if (!db.ready || locked) return;
-  try { const lv = stats().level; if (cfLast && lv > cfLast) { confetti(); toast("🏆 Level up! Ab Level " + lv + " — Guru khush hai"); } cfLast = lv; } catch (e) { }
+  try { const lv = stats().level; if (cfLast && lv > cfLast) { confetti(); lvlOverlay(lv); } cfLast = lv; } catch (e) { }
 }, 2000);
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => { });
