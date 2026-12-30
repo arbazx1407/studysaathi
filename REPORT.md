@@ -96,3 +96,6 @@ All live at https://arbazx1407.github.io/studysaathi/ (single index.html, SW cac
   - **Neon stat numbers**: gradient-clipped 32px bold figures (ref: habit-tracker dark widgets)
   - Card radius 20px unified; 31/31 E2E tests.
 - **v28 GRAPHICS + CUSTOMISATION** (md5 2375815e, LIVE): Settings → "🎨 Look & feel": 6 accent presets (incl. PacBuck #0f6b5b) + free color-picker, card styles Flat/Glass/Neon (backdrop-blur / neon glow borders), text zoom 92/100/108%, ambient animated orb background (main::before), neon heatmap glow. Persisted in localStorage `ss-ui` {hex,style,zoom}; `applyUI()` runs in render() after theme(). 32/32 tests.
+- **v29** (md5 4570e477): **Ctrl+K command palette** (26 entries: pages/actions/looks/help, live filter, synthetic dispatch), **Feature guide** modal (9 groups), **subject-tinted task rows** (SUBJC pastel map), micro-interactions (press scale, card enter anim), **level-up overlay**.
+- **v30** (md5 9422dc18): **data-driven Guru/Skelly** — ctxLine() composes lines from last quiz accuracy, streak, today's tasks/focus, time-of-day (no more static rotation).
+- **v31** (md5 91ae2718, LIVE): **first-launch 4-step tour** (bottom nav → palette → deck → guide; ss-tour flag), **streak milestone overlays** at 7/14/21/30/50 din + confetti. 36/36 E2E tests (tests/smoke-v31.js).
