@@ -6096,9 +6096,19 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           switch (a) {
           case "pt": ptab = k; qzFlip = false; render(true); return;
           case "qzs": {
-            const ci = +k; const pool = ci < 0 ? BANK : BANK.filter((b) => b[0] === CHS[ci]);
-            const qs = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(8, pool.length));
-            qz = { ch: ci < 0 ? "Mixed" : CHS[ci], qs, i: 0, sel: null, score: 0, wrong: [] };
+            const ci = +k;
+            let pool, label, n = 8;
+            if (ci === -2) {
+              const pick = (pre, cnt) => BANK.filter((b) => b[0].indexOf(pre) === 0).slice().sort(() => Math.random() - 0.5).slice(0, cnt);
+              pool = pick("Chem:", 8).concat(pick("Bio:", 8)).concat(BANK.filter((b) => b[0].indexOf("Chem:") && b[0].indexOf("Bio:")).slice().sort(() => Math.random() - 0.5).slice(0, 8));
+              pool = pool.slice().sort(() => Math.random() - 0.5);
+              label = "PCB Mock"; n = 24;
+            } else {
+              pool = ci < 0 ? BANK : BANK.filter((b) => b[0] === CHS[ci]);
+              label = ci < 0 ? "Mixed" : CHS[ci];
+            }
+            const qs = pool.slice(0, Math.min(n, pool.length));
+            qz = { ch: label, qs, i: 0, sel: null, score: 0, wrong: [], t0: Date.now() };
             render(true); return;
           }
           case "qz": {
@@ -6110,7 +6120,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           case "qznext": {
             if (!qz) return;
             if (qz.i + 1 < qz.qs.length) { qz.i++; qz.sel = null; }
-            else { const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) confetti(); qz = null; }
+            else { const secs = Math.round((Date.now() - (qz.t0 || Date.now())) / 1000); const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length, s: secs }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) confetti(); toast(qz.ch + " · " + r.score + "/" + r.total + " · " + Math.floor(secs / 60) + "m " + (secs % 60) + "s"); qz = null; }
             render(true); return;
           }
           case "cflip": qzFlip = !qzFlip; render(true); return;
@@ -6578,8 +6588,9 @@ function analyticsView() {
 function quizBody() {
   if (!qz) {
     const best = db.practice.quiz.slice(-6).reverse();
-    return '<div class="row">' + btn("qzs:-1", "Mixed set", "sparkles", "chip on") + CHS.map((c, i) => btn("qzs:" + i, c, "", "chip")).join("") + "</div>" +
-      '<div class="card"><h3>Recent attempts</h3>' + (best.length ? best.map((q) => "<p>" + esc(q.ch) + " · <b class='tnum'>" + q.score + "/" + q.total + "</b> · " + q.day + "</p>").join("") : "<p>Abhi koi attempt nahi — Mixed set se shuru karo.</p>") + "</div>" +
+    return '<div class="card"><span class="tag">Full mock 🧪</span><h3>PCB Mock · 24 sawal</h3><p>Physics + Chemistry + Biology mixed, exam jaisa. Timer chalega — result par time bhi dikhega. HY se pehle har Sunday ek mock maaro.</p><div class="row">' + btn("qzs:-2", "PCB Mock shuru karo", "timer", "primary") + "</div></div>" +
+      '<div class="row">' + btn("qzs:-1", "Mixed set", "sparkles", "chip on") + CHS.map((c, i) => btn("qzs:" + i, c, "", "chip")).join("") + "</div>" +
+      '<div class="card"><h3>Recent attempts</h3>' + (best.length ? best.map((q) => "<p>" + esc(q.ch) + " · <b class='tnum'>" + q.score + "/" + q.total + "</b>" + (q.s ? " · <small class='tnum'>" + Math.floor(q.s / 60) + "m" + (q.s % 60) + "s</small>" : "") + " · " + q.day + "</p>").join("") : "<p>Abhi koi attempt nahi — Mixed set se shuru karo.</p>") + "</div>" +
       guruLine();
   }
   const q = qz.qs[qz.i];

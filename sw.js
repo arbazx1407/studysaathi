@@ -1,4 +1,4 @@
-const CACHE = 'ss-v9-1';
+const CACHE = 'ss-v10-1';
 const PRE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './assets/guru-tutor.png', './assets/skelly-manager.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
