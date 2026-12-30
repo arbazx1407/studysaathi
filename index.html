@@ -1046,6 +1046,8 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
         --english: #be185d;
         --pw: #a16207;
         --revision: #0f766e;
+        --ice: #087eaa;
+        --bone: #b45309;
         --personal: #526078;
         --label: #ffffff;
       }
@@ -1097,6 +1099,8 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
         --english: #f9a8d4;
         --pw: #fbbf24;
         --revision: #5eead4;
+        --ice: #67e8f9;
+        --bone: #fbbf24;
         --personal: #b0b8cc;
         --label: #0f111a;
       }
@@ -2202,6 +2206,83 @@ input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#
 /* ===== v27 PREMIUM UI ===== */
 /* ===== v29 management + micro ===== */
 /* ===== v31 tour + milestones ===== */
+/* ===== v32 companion rail: motion + emotions ===== */
+/* ===== v33 companion stage: motion states ===== */
+.cstage{position:relative;width:150px;margin:0 auto 6px}
+.cstage .stage{width:100%}
+.cstage img{width:100%;height:auto;display:block;margin:0 auto;position:relative;z-index:2;animation:bob 3s ease-in-out infinite;transform-origin:50% 92%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.cstage .halo{position:absolute;left:50%;top:52%;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--ice,#67e8f9) 0%,transparent 68%);opacity:.22;animation:zenpulse 3s ease-in-out infinite}
+.cstage.sk .halo{background:radial-gradient(circle,var(--bone,#fbbf24) 0%,transparent 68%)}
+.fx{position:absolute;inset:-14px 0 0;z-index:3;pointer-events:none}
+.fx i{position:absolute;font-style:normal;font-size:15px;opacity:.9;animation:floaty 3s ease-in-out infinite}
+.fx i:nth-child(1){left:6%;top:12%}
+.fx i:nth-child(2){right:8%;top:4%;animation-delay:.5s}
+.fx i:nth-child(3){left:20%;bottom:8%;animation-delay:1s}
+.fx i:nth-child(4){right:16%;bottom:14%;animation-delay:1.5s}
+.fx i:nth-child(5){left:44%;top:-6%;animation-delay:.8s}
+.st-think img{animation:bob 1.1s ease-in-out infinite}
+.st-think .fx i{animation:orbit 2.4s linear infinite}
+.st-teach img{animation:tilt 2.4s ease-in-out infinite}
+.st-teach .halo{opacity:.4;animation:zenpulse 1.4s ease-in-out infinite}
+.st-good img{animation:jump .8s ease-in-out infinite}
+.st-good .halo{opacity:.5;background:radial-gradient(circle,#34d399 0%,transparent 68%)}
+.st-bad img{animation:shake .9s ease-in-out infinite}
+.st-bad .halo{background:radial-gradient(circle,#fb7185 0%,transparent 68%);opacity:.34}
+.st-done img{animation:jump 1.1s ease-in-out infinite}
+.st-focus img{animation:breathe 4.2s ease-in-out infinite}
+.st-focus .fx i{opacity:.35}
+.st-plan img{animation:tilt 1.8s ease-in-out infinite}
+.st-plan .fx i{animation:orbit 3s linear infinite}
+.st-level img{animation:jump .6s ease-in-out infinite}
+@keyframes orbit{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-12px) rotate(180deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.mrow b{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--input,#151927);color:var(--secondary,#b0b8cc);font-weight:600}
+.gans{background:var(--input,#151927);border-left:3px solid var(--ice,#67e8f9);border-radius:14px;padding:12px 14px;margin-top:10px;animation:cin .3s ease both}
+.gans h4{margin:8px 0 4px;font-size:13px;color:var(--ice,#67e8f9)}
+.gans ol{margin:4px 0 4px 18px;padding:0}
+.gans li{font-size:13px;margin:3px 0}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.kpi div{background:var(--input,#151927);border-radius:14px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px}
+.kpi small{color:var(--secondary,#b0b8cc);font-size:11px}
+.bar{height:8px;border-radius:99px;background:var(--input,#151927);overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent,#7c3aed),var(--ice,#67e8f9))}
+.sug{list-style:none;margin:6px 0;padding:0}
+.sug li{background:var(--input,#151927);border-radius:12px;padding:9px 11px;margin:6px 0;font-size:13px;border-left:3px solid var(--bone,#fbbf24)}
+.slot .cstage{width:96px;margin:2px auto 4px}
+.slot .cstage .halo{opacity:.18}
+.slot .fx i{font-size:11px}
+@media(prefers-reduced-motion:reduce){.cstage img,.cstage .halo,.fx i,.slot .stage img{animation:none!important}}
+
+.rail{display:none}
+@media(min-width:1100px){
+ .rail{display:flex;flex-direction:column;gap:14px;position:fixed;right:14px;top:76px;width:252px;z-index:40;max-height:calc(100vh - 96px);overflow:auto;scrollbar-width:none}
+ .rail::-webkit-scrollbar{display:none}
+ main{margin-right:272px}
+}
+.slot{position:relative;background:var(--card,#1c2030);border:1px solid var(--divider,#2b3043);border-radius:20px;padding:14px;text-align:center;box-shadow:var(--sh2)}
+.slot .stage{margin:2px auto 6px;width:96px}
+.slot .stage img{width:96px;height:auto;display:block;margin:0 auto;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
+.slot b{display:block;font-size:14px}
+.mchip{display:inline-block;margin:4px 0 6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--accent,#7c3aed) 18%,transparent);color:var(--accent,#7c3aed);border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 40%,transparent)}
+.rstats{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+.rstats small{color:var(--secondary,#b0b8cc);font-size:11.5px;text-align:left}
+.slot .bub{font-size:12px;color:var(--secondary,#b0b8cc);text-align:left;background:var(--input,#151927);border-radius:12px;padding:8px 10px;margin:6px 0;min-height:44px}
+.slot .face{position:absolute;top:8px;right:12px;font-size:22px;animation:floaty 2.6s ease-in-out infinite}
+.mood-happy .stage img{animation:jump 1s ease-in-out infinite}
+.mood-worry .stage img{animation:shake .8s ease-in-out infinite}
+.mood-worry{border-color:#fb718566}
+.mood-sleep .stage img{animation:breathe 4s ease-in-out infinite;filter:saturate(.55) brightness(.8)}
+.mood-zen .stage img{animation:zenpulse 2.2s ease-in-out infinite}
+.mood-proud .stage img{animation:tilt 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes jump{0%,100%{transform:translateY(0) scaleY(1)}30%{transform:translateY(-16px) scaleY(1.06)}60%{transform:translateY(0) scaleY(.94)}}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes breathe{50%{transform:scale(1.05)}}
+@keyframes tilt{50%{transform:rotate(4deg) translateY(-5px)}}
+@keyframes zenpulse{50%{filter:drop-shadow(0 0 16px var(--accent,#7c3aed))}}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+
 .tour{position:fixed;left:12px;right:12px;bottom:86px;z-index:80;background:var(--card,#1c2030);border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 50%,transparent);border-radius:18px;padding:14px 16px;box-shadow:var(--sh3);animation:cin .3s ease both}
 .tour b{color:var(--accent,#7c3aed)}
 .tour .row{margin-top:8px}
@@ -5040,12 +5121,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return true;
       }
       /* == RESPONSIVE NAVIGATION == */
-      const extraItems = ["Habits", "Exams", "Goals", "Rewards", "Analytics", "Practice", "Settings"];
+      const extraItems = ["Guru", "Skelly", "Habits", "Exams", "Goals", "Rewards", "Analytics", "Practice", "Settings"];
       const navIcons = {
         Home: "house",
         "My Day": "calendar-days",
         Studies: "library-big",
         Focus: "timer",
+        Guru: "sparkles",
+        Skelly: "list-checks",
         Habits: "flame",
         Exams: "clipboard-list",
         Goals: "target",
@@ -5468,6 +5551,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("add", "Add activity", "plus", "primary") +
           btn("My Day", "See timeline", "calendar-days") +
           btn("plan", "Auto Plan", "sparkles") +
+          btn("Guru", "❄ Guru", "sparkles", "") +
+          btn("Skelly", "🦴 Skelly", "list-checks", "") +
           btn("pal", "⌘ Khojo", "search", "") +
           '</div></div>' + climbBanner() + weekStrip() + ssGaugeRow() + deckCard() + '<div class="grid"><div class="card"><small>Tasks · ' +
           (db.days[d] ? "Holiday" : "School day") +
@@ -5818,9 +5903,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             Rewards: rewardView,
             Analytics: analyticsView,
             Practice: practiceView,
+            Guru: guruPage,
+            Skelly: skellyPage,
             Settings: settings,
           }[page]() +
-          "</main>" + bottomNav() + tourCard();
+          "</main>" + rail() + bottomNav() + tourCard();
         pulse();
         decorate();
         if ($("#scroll"))
@@ -6329,6 +6416,45 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             render(true); return;
           }
           case "guide": openGuide(); return;
+          case "gsub": guruSub = k; guruAns = null; render(true); return;
+          case "gask": {
+            const el = document.getElementById("gdoubt");
+            guruQ = el ? el.value : guruQ;
+            guruBusy = true; guruAns = null; render(true);
+            setTimeout(() => {
+              guruBusy = false; guruAns = askGuru(guruQ);
+              try { localStorage.setItem("ss-guru", JSON.stringify([guruQ].concat(guruHist).slice(0, 12))); } catch (e) { }
+              render(true);
+            }, 420);
+            return;
+          }
+          case "ghint": {
+            const el = document.getElementById("gdoubt");
+            guruQ = el ? el.value : guruQ;
+            const r = askGuru(guruQ);
+            guruAns = r.ok ? { ok: true, q: r.q, sub: r.sub, ch: r.ch, concept: "Hint: pehle yeh socho — " + (r.forms.length ? r.forms[0][1] : r.steps[0]), forms: r.forms.slice(0, 1), steps: r.steps.slice(0, 2), drill: [], weak: [], due: r.due } : r;
+            render(true); return;
+          }
+          case "gdrill": {
+            const w0 = weakChapters(guruSub)[0];
+            const nm = (guruAns && guruAns.ok && guruAns.ch) || (w0 ? w0.ch : null);
+            const ci = nm ? CHS.indexOf(nm) : -1;
+            const tmp = document.createElement("button");
+            tmp.dataset.a = "qzs:" + (ci >= 0 ? ci : -2);
+            document.body.appendChild(tmp);
+            tmp.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+            tmp.remove();
+            return;
+          }
+          case "skprev": skelPreview = !skelPreview; render(true); return;
+          case "skfix": {
+            const odl = db.tasks.filter((t) => t.day < today() && !done(t));
+            if (!odl.length) { toast("Koi backlog nahi \u{1F389}"); return; }
+            save((d) => { const m = {}; odl.forEach((t) => { m[t.id] = 1; }); d.tasks.forEach((t) => { if (m[t.id]) t.day = today(); }); });
+            page = "Skelly"; render();
+            toast(odl.length + " backlog tasks aaj par move ho gaye");
+            return;
+          }
           case "tour": {
             if (k === "next") tourI = Math.min(TOUR.length - 1, tourI + 1);
             else if (k === "prev") tourI = Math.max(0, tourI - 1);
@@ -6367,6 +6493,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
 
             case "Analytics":
+            case "Guru":
+            case "Skelly":
             case "Practice":
             case "Home":
             case "Studies":
@@ -6595,12 +6723,213 @@ const SRS = [1, 3, 7, 16, 35];
 const CHS = [...new Set(BANK.map((b) => b[0]))];
 let ptab = "Quiz", qz = null, qzFlip = false, curCard = null, cfLast = 0, rbseSub = "Physics", homeDeck = "well";
       let hi = false;
-      const HI = {"Home": "होम", "My Day": "मेरा दिन", "Focus": "फोकस", "Studies": "पढ़ाई", "Habits": "आदतें", "Exams": "परीक्षा", "Goals": "लक्ष्य", "Rewards": "इनाम", "Analytics": "रिपोर्ट", "Practice": "अभ्यास", "Settings": "सेटिंग", "More": "और"};
+      const HI = {"Guru": "गुरु", "Skelly": "स्केली", "Home": "होम", "My Day": "मेरा दिन", "Focus": "फोकस", "Studies": "पढ़ाई", "Habits": "आदतें", "Exams": "परीक्षा", "Goals": "लक्ष्य", "Rewards": "इनाम", "Analytics": "रिपोर्ट", "Practice": "अभ्यास", "Settings": "सेटिंग", "More": "और"};
       const L = (s0) => (hi && HI[s0]) || s0;
 const AC = { ctx: null, node: null, gain: null };
 function practice0() { return { quiz: [], cards: [], doubts: [], cseed: 0 }; }
 function dial(w) { const L = DIAL[w], i = db.say[w] % L.length; save((d) => { d.say[w]++; }); return L[i]; }
 function stageImg(src, alt, px) { return '<div class="stage" style="width:' + px + 'px"><img src="' + src + '" alt="' + alt + '"></div>'; }
+const MINS = (t) => { const p = String(t || "0:0").split(":"); return (+p[0]) * 60 + (+p[1] || 0); };
+function cstage(who, st, px) {
+  const sk = who === "s";
+  const fx = sk ? ["\u{1F9B4}", "\u2699\uFE0F", "\u{1F4C5}", "\u2705", "\u2699\uFE0F"] : ["\u2744\uFE0F", "\u2728", "\u2744\uFE0F", "\u{1F4D0}", "\u2728"];
+  return '<div class="cstage tap ' + (sk ? "sk " : "") + 'st-' + st + '" style="width:' + px + 'px">' +
+    '<span class="halo" style="width:' + px + 'px;height:' + px + 'px;margin:' + (-px / 2) + 'px 0 0 ' + (-px / 2) + 'px"></span>' +
+    stageImg(sk ? "assets/skelly-manager.png" : "assets/guru-tutor.png", sk ? "Skelly manager" : "Guru tutor", px) +
+    '<span class="fx">' + fx.map((f) => "<i>" + f + "</i>").join("") + "</span></div>";
+}
+function overdueCount() { return db.tasks.filter((t) => t.day < today() && !done(t)).length; }
+function guruState() {
+  if (db.timer) return "focus";
+  if (guruBusy) return "think";
+  if (guruAns && guruAns.ok) return "teach";
+  const q = db.practice.quiz.slice(-1)[0];
+  if (q && q.total && q.score === q.total) return "good";
+  if (q && q.total && q.score / q.total < 0.5) return "bad";
+  const tl = tasks(today());
+  if (tl.length && tl.every(done)) return "done";
+  return "idle";
+}
+function skellyState() {
+  if (db.timer) return "focus";
+  if (skelPreview) return "plan";
+  const tl = tasks(today());
+  if (tl.length && tl.every(done)) return "done";
+  const st = stats().runs[8] ? stats().runs[8].current : 0;
+  if (st >= 7) return "good";
+  if (overdueCount() >= 3) return "bad";
+  return "idle";
+}
+function moodOf() {
+  const hr = new Date().getHours();
+  const tl = tasks(today()), dn = tl.filter(done).length;
+  const st = stats().runs[8] ? stats().runs[8].current : 0;
+  const yMiss = dayScore(addDays(today(), -1)) < 0.5;
+  if (db.timer) return ["zen", "\u{1F9D8}", "focus mode on"];
+  if (tl.length && dn === tl.length) return ["happy", "\u{1F929}", "saare tasks done!"];
+  if (yMiss && dn === 0) return ["worry", "\u{1F630}", "streak khatre me!"];
+  if (hr >= 23 || hr < 5) return ["sleep", "\u{1F4A4}", "sone ka time hai"];
+  if (st >= 7) return ["proud", "\u{1F60E}", st + " din streak"];
+  if (dn > 0) return ["happy", "\u{1F60A}", dn + "/" + tl.length + " tasks"];
+  return ["idle", "\u{1F642}", "ready hai"];
+}
+let guruSub = "Physics", guruQ = "", guruAns = null, guruBusy = false, guruHist = [], skelPreview = false;
+try { guruHist = JSON.parse(localStorage.getItem("ss-guru") || "[]"); } catch (e) { guruHist = []; }
+function weakChapters(sub) {
+  const acc = {};
+  db.practice.quiz.forEach((r) => { if (!r.ch || ["Mixed", "PCB Mock", "Galti Drill"].indexOf(r.ch) >= 0) return; acc[r.ch] = acc[r.ch] || [0, 0]; acc[r.ch][0] += r.score; acc[r.ch][1] += r.total; });
+  return Object.keys(acc).map((k) => ({ ch: k, pct: Math.round(100 * acc[k][0] / acc[k][1]), n: acc[k][1] })).filter((x) => x.n >= 3 && (!sub || matchSub(x.ch, sub))).sort((a, b) => a.pct - b.pct);
+}
+function matchSub(ch, sub) {
+  return sub === "Physics" ? (ch.indexOf("Chem:") && ch.indexOf("Bio:") && ch.indexOf("Maths:")) :
+    sub === "Chemistry" ? ch.indexOf("Chem:") === 0 || ["Mole Concept", "Atomic Structure", "Periodicity"].some((k) => ch.indexOf(k) >= 0) :
+    sub === "Biology" ? ch.indexOf("Bio:") === 0 : ch.indexOf("Maths:") === 0;
+}
+function dueCount(sub) {
+  try {
+    const nm = sub === "Biology" ? "Bio" : sub;
+    return records("Revision").filter((x) => !sub || x.subject === sub || x.subject === nm).reduce((a, x) => a + remaining(x).length, 0);
+  } catch (e) { return 0; }
+}
+function askGuru(text) {
+  const q = String(text || "").trim();
+  if (!q) return { ok: false, msg: "Pehle doubt likho — 3-4 shabd bhi kaafi hain (jaise 'projectile range formula')." };
+  const toks = q.toLowerCase().replace(/[^\w\s\u0900-\u097F]/g, " ").split(/\s+/).filter((w) => w.length > 2);
+  if (!toks.length) return { ok: false, msg: "Thoda detail me likho — 'kya' aur 'kis chapter me'." };
+  const hit = (s0) => { const l = String(s0).toLowerCase(); return toks.filter((t) => l.indexOf(t) >= 0).length / toks.length; };
+  const sub = guruSub;
+  let best = null;
+  BANK.forEach((b) => { const sc = hit(b[0]) * 1.2 + hit(b[1]); if (sc > 0.25 && (!best || sc > best.sc)) best = { sc, b }; });
+  const cards = FCARDS.filter((c) => matchSub(c[0], sub) && (hit(c[1]) > 0.2 || hit(c[2]) > 0.2 || hit(c[0]) > 0.2));
+  const forms = (FORMULAS[sub] || []).filter((f) => hit(f[0]) > 0.25 || hit(f[1]) > 0.2);
+  const ch = best ? best.b[0] : cards.length ? cards[0][0] : null;
+  if (!best && !cards.length && !forms.length) return { ok: false, q, msg: "Iska match offline bank me nahi mila. Chapter ka naam likh ke try karo (jaise '" + (sub === "Physics" ? "Laws of Motion" : sub === "Chemistry" ? "Mole Concept" : sub === "Biology" ? "Human Physiology" : "Trigonometry") + " me ...'). Ya Practice me quiz khelo — galat sawal yahan analysis me aa jayenge." };
+  const pool = BANK.filter((b) => matchSub(b[0], sub) && (!ch || b[0] === ch));
+  return {
+    ok: true, q, sub, ch,
+    concept: best ? best.b[4] : forms.length ? forms[0][1] : cards[0][2],
+    forms: forms.length ? forms.slice(0, 3) : cards.length ? [[cards[0][1], cards[0][2]]] : [],
+    steps: (sub === "Physics" || sub === "Maths") ?
+      ["Diya hua likho: quantities + units (SI me convert karo).", "Woh formula chuno jo unknown se direct jude — unit/dimension check kar lo.", "Values daalo; round sirf last step me (sig figs).", "Sense check: magnitude, sign aur unit sahi lag rahe hain?"] :
+      ["Definition/keyword pehle likho (exam me marks wahin se milte hain).", "Process ya diagram ko 3-4 labelled steps me todo.", "Ek example + ek exception yaad karo — RBSE yahi poochta hai.", "Bina notes ke bol kar explain karo (Feynman) — jahan atko, wahi gap hai."],
+    drill: pool.length ? pool.slice().sort(() => Math.random() - 0.5).slice(0, 3).map((b) => ({ q: b[1], a: b[2][b[3]], why: b[4] })) : [],
+    weak: weakChapters(sub).slice(0, 3),
+    due: dueCount(sub),
+  };
+}
+function mistakesCard() {
+  const ws = [];
+  db.practice.quiz.slice(-15).forEach((r) => (r.w || []).forEach((t) => ws.push({ ch: r.ch, t })));
+  if (!ws.length) return '<div class="card"><span class="tag">\u{1F50D} Wrong-answer analysis</span><p><small>Pichhle 15 quizzes me koi galat sawal nahi. Naya quiz khelo — mistakes yahan aa jayengi.</small></p>' + btn("qzs:-2", "PCB Mock", "graduation-cap", "primary") + "</div>";
+  const byCh = {};
+  ws.forEach((w) => { byCh[w.ch] = (byCh[w.ch] || 0) + 1; });
+  const top = Object.keys(byCh).sort((a, b) => byCh[b] - byCh[a]).slice(0, 5);
+  return '<div class="card"><span class="tag">\u{1F50D} Wrong-answer analysis · ' + ws.length + ' mistakes</span>' +
+    "<p><small>In chapters me sabse zyada galtiyan — pehle inhe theek karo:</small></p><ul class='sug'>" +
+    top.map((c) => "<li><b>" + esc(c) + "</b> · " + byCh[c] + " galat</li>").join("") + "</ul>" +
+    "<p><small>Recent: " + esc(ws.slice(-3).map((w) => w.t.slice(0, 44)).join(" · ")) + "</small></p>" +
+    btn("qzs:-3", "Galti Drill chalao", "refresh-cw", "primary") + "</div>";
+}
+function guruPage() {
+  const acc = db.practice.quiz.reduce((a, r) => [a[0] + r.score, a[1] + r.total], [0, 0]);
+  const pct = acc[1] ? Math.round(100 * acc[0] / acc[1]) : 0;
+  const lvl = pct >= 80 ? "Advanced · hard sets" : pct >= 55 ? "Medium · concept + numerical" : "Basic · definition + formula";
+  const wk = weakChapters(guruSub), a = guruAns;
+  return '<div class="spread"><h1>' + L("Guru") + ' \u2744\uFE0F</h1>' + btn("Settings", "", "settings", "flat") + "</div>" +
+    '<div class="card" style="text-align:center">' + cstage("g", guruState(), 150) +
+    "<h2 style='margin:2px 0 0'>Kya samajhna hai aaj?</h2>" +
+    '<div class="mrow"><b>\u{1F9D8} ' + guruState() + "</b><b>\u{1F3AF} accuracy " + pct + "%</b><b>\u{1F4CA} " + lvl + "</b><b>\u{1F501} " + dueCount(guruSub) + " revision due</b></div>" +
+    '<div class="row centered">' + ["Physics", "Chemistry", "Biology", "Maths"].map((k) => btn("gsub:" + k, k, "", k === guruSub ? "chip on" : "chip")).join("") + "</div>" +
+    '<textarea id="gdoubt" rows="2" placeholder="Apna doubt likho — jaise: projectile ka range formula kaise aata hai?" style="width:100%;margin-top:10px">' + esc(guruQ) + "</textarea>" +
+    '<div class="row centered" style="margin-top:8px">' + btn("gask", "Explain", "sparkles", "primary") + btn("ghint", "Hint", "book-open") + btn("gdrill", "Practice", "graduation-cap") + "</div>" +
+    (a ? (a.ok ?
+      '<div class="gans"><h4>\u{1F4D8} Concept' + (a.ch ? " · " + esc(a.ch) : "") + "</h4><p style='margin:0'><small>" + esc(a.concept) + "</small></p>" +
+      (a.forms.length ? "<h4>\u26A1 Formula</h4>" + a.forms.map((f) => "<p style='margin:2px 0'><b>" + esc(f[0]) + ":</b> <span class='tnum'>" + esc(f[1]) + "</span></p>").join("") : "") +
+      "<h4>\u{1F9ED} Step-by-step method</h4><ol>" + a.steps.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol>" +
+      (a.drill.length ? "<h4>\u{1F4DD} Isi type ke sawal</h4>" + a.drill.map((d0) => "<p style='margin:4px 0'><small><b>Q:</b> " + esc(d0.q) + "<br><b>A:</b> " + esc(d0.a) + " — " + esc(d0.why) + "</small></p>").join("") : "") +
+      (a.weak && a.weak.length ? "<h4>\u26A0\uFE0F Weak chapters (" + esc(a.sub) + ")</h4><ul class='sug'>" + a.weak.map((w) => "<li>" + esc(w.ch) + " · " + w.pct + "% (" + w.n + " sawal)</li>").join("") + "</ul>" : "") +
+      '<div class="row centered">' + btn("gdrill", "Is chapter ka quiz", "graduation-cap", "primary") + btn("qzs:-3", "Galti Drill", "refresh-cw") + "</div></div>"
+      : '<div class="gans"><h4>\u{1F914} Guru</h4><p style="margin:0"><small>' + esc(a.msg) + "</small></p></div>") : "") +
+    (guruHist.length ? '<details class="ref"><summary>Pichhle doubts (' + guruHist.length + ")</summary>" + guruHist.slice(0, 8).map((h) => "<p><small>" + esc(h) + "</small></p>").join("") + "</details>" : "") +
+    "</div>" +
+    '<div class="card"><span class="tag">\u{1F4DA} Continue learning</span>' +
+    (wk.length ? "<ul class='sug'>" + wk.slice(0, 4).map((w) => "<li>" + esc(w.ch) + " · " + w.pct + "% accuracy — revision chahiye</li>").join("") + "</ul>" : "<p><small>Abhi koi weak chapter nahi — naya quiz khelo.</small></p>") +
+    '<div class="row">' + btn("qzs:-2", "PCB Mock", "graduation-cap") + btn("qzs:-3", "Galti Drill", "refresh-cw") + "</div></div>" +
+    mistakesCard() + formulaCard();
+}
+function skelStats() {
+  const tl = tasks(today()), dn = tl.filter(done).length, od = overdueCount();
+  const busy = tl.reduce((a, t) => a + (t.duration || 0), 0);
+  const p = db.profile, wd = new Date().getDay();
+  const school = wd === 0 ? 0 : Math.max(0, MINS(p.end) - MINS(p.school));
+  const awake = Math.max(60, MINS(p.bed) - MINS(p.wake));
+  const free = Math.max(0, awake - school - busy - 90);
+  const hp = Math.round(habitsDuePct(today()) * 100), ds = Math.round(dayScore(today()) * 100);
+  return { tl, dn, od, busy, free, hp, ds, health: Math.round(0.45 * ds + 0.3 * hp + 0.25 * Math.max(0, 100 - od * 20)) };
+}
+function skelSuggestions() {
+  const k = skelStats(), out = [], q = db.practice.quiz.slice(-1)[0];
+  if (k.od) out.push(["\u26A0\uFE0F", k.od + " overdue tasks — Fix Backlog se aaj/kal me baant do, warna streak tootegi."]);
+  if (k.tl.length - k.dn > 5) out.push(["\u{1F9F9}", "Aaj " + (k.tl.length - k.dn) + " pending — 2 chhote tasks kal shift karo (realistic plan > perfect plan)."]);
+  if (k.free < 60 && k.tl.length - k.dn > 2) out.push(["\u23F3", "Sirf " + k.free + " min free — 25-min Pomodoro se top-2 task nipta lo."]);
+  weakChapters().slice(0, 2).forEach((w) => out.push(["\u{1F4D6}", w.ch + " me " + w.pct + "% accuracy — 20 min revision + 5 sawal slot karo."]));
+  if (dueCount()) out.push(["\u{1F501}", dueCount() + " spaced-repetition revision due — 10 min me ho jayega, aaj hi kar lo."]);
+  if (q && q.total && q.score / q.total < 0.6) out.push(["\u{1F3AF}", "Last quiz (" + q.ch + ") " + q.score + "/" + q.total + " — Galti Drill ka 12-sawal plan banao."]);
+  const ex = records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0];
+  if (ex && delta(ex.day, today()) <= 7) out.push(["\u{1F525}", ex.title + " me " + delta(ex.day, today()) + " din — sirf PYQ + formula sheet + weak chapters; naya topic band."]);
+  if (!out.length) out.push(["\u2705", "Schedule healthy hai. Agle 7 din ka plan Sunday reset se bana lo."]);
+  return out.slice(0, 6);
+}
+function skellyPage() {
+  const k = skelStats(), s6 = stats(), st = s6.runs[8] ? s6.runs[8].current : 0;
+  const ex = records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0];
+  const nxt = k.tl.find((t) => !done(t));
+  const od = db.tasks.filter((t) => t.day < today() && !done(t));
+  const clash = (function () { const a = k.tl, c = []; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (a[i].start < a[j].start + (a[j].duration || 0) && a[j].start < a[i].start + (a[i].duration || 0)) c.push(a[i].title + " \u2194 " + a[j].title); return c; })();
+  return '<div class="spread"><h1>' + L("Skelly") + ' \u{1F9B4}</h1>' + btn("My Day", "Today", "calendar-days", "flat") + "</div>" +
+    '<div class="card" style="text-align:center">' + cstage("s", skellyState(), 150) +
+    "<h2 style='margin:2px 0 0'>" + (k.free >= 60 ? "Tumhare paas " + Math.floor(k.free / 60) + "h " + (k.free % 60) + "m free hain." : "Free time tight hai (" + k.free + " min).") + "</h2>" +
+    "<p style='margin:4px 0 0'><small>" + (nxt ? "Agla task: <b>" + esc(nxt.title) + "</b> (" + nxt.start + ")" : "Aaj sab done \u{1F389}") + "</small></p>" +
+    '<div class="mrow"><b>\u{1F525} streak ' + st + "</b><b>\u2705 " + k.dn + "/" + k.tl.length + " tasks</b><b>\u26A0\uFE0F " + k.od + " overdue</b><b>\u{1F3AF} habits " + k.hp + "%</b></div>" +
+    '<div class="row centered">' + btn("plan", "Manage Today", "sparkles", "primary") + btn("skfix", "Fix Backlog", "refresh-cw") + btn("skprev", skelPreview ? "Preview chhupao" : "Preview Plan", "list-checks") + "</div></div>" +
+    (skelPreview ? '<div class="card"><span class="tag">\u{1F440} Preview · aaj ka plan</span><ul class="sug">' +
+      (k.tl.length ? k.tl.map((t) => "<li>" + t.start + " · " + esc(t.title) + " (" + (t.duration || 0) + " min)" + (done(t) ? " \u2705" : "") + "</li>").join("") : "<li>Koi task nahi — Auto Plan slots bana dega.</li>") +
+      "<li>Free: " + k.free + " min · Busy: " + k.busy + " min · School: " + (new Date().getDay() === 0 ? "holiday" : "counted") + "</li></ul>" +
+      '<div class="row">' + btn("apply", "Apply Plan", "circle-check", "primary") + btn("skprev", "Cancel", "", "flat") + "</div></div>" : "") +
+    '<div class="card"><span class="tag">\u{1F4CA} Schedule health</span>' +
+    '<div class="kpi"><div><b>' + k.health + '%</b><small>health</small></div><div><b>' + (k.tl.length - k.dn) + "</b><small>pending</small></div>" +
+    "<div><b>" + k.od + '</b><small>overdue</small></div><div><b>' + Math.floor(k.free / 60) + "h " + (k.free % 60) + 'm</b><small>free time</small></div></div>' +
+    "<p><small>Day score " + k.ds + "%</small></p><div class='bar'><i style='width:" + k.ds + "%'></i></div>" +
+    "<p><small>Habits " + k.hp + "%</small></p><div class='bar'><i style='width:" + k.hp + "%'></i></div>" +
+    (ex ? "<p><small>Next: <b>" + esc(ex.title) + "</b> · " + delta(ex.day, today()) + " din</small></p>" : "") + "</div>" +
+    '<div class="card"><span class="tag">\u{1F4A1} Suggestions</span><ul class="sug">' +
+    skelSuggestions().map((x) => "<li>" + x[0] + " " + esc(x[1]) + "</li>").join("") + "</ul>" +
+    '<div class="row">' + btn("plan", "Preview Plan", "list-checks") + btn("apply", "Apply", "circle-check", "primary") + "</div></div>" +
+    '<div class="card"><span class="tag">\u{1F9ED} Backlog & conflicts</span>' +
+    (clash.length ? "<p><small>\u26A0\uFE0F Time clash: " + esc(clash.join(", ")) + " — ek ko shift karo.</small></p>" : "<p><small>\u2705 Koi time clash nahi.</small></p>") +
+    (od.length ? "<ul class='sug'>" + od.slice(0, 6).map((t) => "<li>" + t.day + " · " + esc(t.title) + "</li>").join("") + "</ul>" + btn("skfix", "Sabko aaj par lao", "refresh-cw", "primary") : "<p><small>\u2705 Koi overdue task nahi.</small></p>") + "</div>";
+}
+function rail() {
+  const m = moodOf(), s6 = stats();
+  const tl = tasks(today()), dn = tl.filter(done).length;
+  const fh = Math.round(db.sessions.filter((x) => x.day === today()).reduce((a, x) => a + x.ms, 0) / 60000);
+  const qzr = db.practice.quiz.slice(-1)[0];
+  const nxt = tl.find((t) => !done(t));
+  const wd = weekDays();
+  const planned = wd.reduce((a, d0) => a + tasks(d0).length, 0);
+  const doneN = wd.reduce((a, d0) => a + db.events.filter((e) => date(new Date(e.at)) === d0).length, 0);
+  const climb = planned ? Math.round(100 * doneN / planned) : 0;
+  return '<aside class="rail" aria-label="Companions">' +
+    '<div class="slot mood-' + m[0] + '"><span class="face">' + m[1] + '</span>' + cstage("g", guruState(), 96) +
+    '<b>Guru · Tutor</b><span class="mchip">' + m[2] + '</span>' +
+    '<div class="rstats"><small>\u{1F525} streak ' + (s6.runs[8] ? s6.runs[8].current : 0) + ' din · best ' + (s6.runs[8] ? s6.runs[8].best : 0) + '</small><small>\u23F1\uFE0F aaj ' + fh + ' min focus · Lv ' + s6.level + '</small><small>\u{1F3AF} last quiz ' + (qzr ? qzr.score + '/' + qzr.total + ' (' + qzr.ch + ')' : 'abhi nahi') + '</small></div>' +
+    '<p class="bub">' + esc(ctxLine("g")) + '</p><div class="row centered">' + btn("Guru", "Doubt poochho", "sparkles", "primary") + btn("Focus", "", "timer", "flat") + '</div></div>' +
+    '<div class="slot mood-' + m[0] + '"><span class="face">' + m[1] + '</span>' + cstage("s", skellyState(), 96) +
+    '<b>Skelly · Manager</b><span class="mchip">' + m[2] + '</span>' +
+    '<div class="rstats"><small>\u2705 aaj ' + dn + '/' + tl.length + ' tasks' + (nxt ? ' · agla: ' + nxt.title.slice(0, 18) : '') + '</small><small>\u26F0\uFE0F week climb ' + climb + '% · ' + doneN + '/' + planned + '</small><small>\u{1F4C5} ' + (records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0] ? records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0].title + ' · ' + delta(records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0].day, today()) + ' din' : 'koi exam nahi') + '</small></div>' +
+    '<p class="bub">' + esc(ctxLine("s")) + '</p><div class="row centered">' + btn("Skelly", "Plan banao", "list-checks", "primary") + btn("plan", "", "sparkles", "flat") + '</div></div>' +
+    '</aside>';
+}
 function ctxLine(w) {
   const hr = new Date().getHours();
   const tod = hr < 5 ? "raat ke ullu" : hr < 12 ? "subah ke suraj" : hr < 17 ? "dopahar ke soldier" : "shaam ke champion";
@@ -6919,7 +7248,7 @@ function shareCard() {
 const SUBJC = { Physics: "#8b5cf6", Chemistry: "#14b8a6", Biology: "#22c55e", Maths: "#f59e0b", Hindi: "#f43f5e", English: "#38bdf8", Revision: "#94a3b8", Personal: "#f9a8d4", PW: "#fb923c", Planning: "#a78bfa" };
 function subjColor(x) { return SUBJC[x] || "var(--accent,#7c3aed)"; }
 const PAL = [
-  ["Home page", "Home", "page"], ["My Day timeline", "My Day", "page"], ["Focus room", "Focus", "page"], ["Studies syllabus", "Studies", "page"],
+  ["Guru se doubt poochho", "Guru", "page"], ["Skelly manager plan", "Skelly", "page"], ["Home page", "Home", "page"], ["My Day timeline", "My Day", "page"], ["Focus room", "Focus", "page"], ["Studies syllabus", "Studies", "page"],
   ["Habits tracker", "Habits", "page"], ["Exams & countdown", "Exams", "page"], ["Goals", "Goals", "page"], ["Rewards shop", "Rewards", "page"],
   ["Analytics report", "Analytics", "page"], ["Practice quiz", "Practice", "page"], ["Settings", "Settings", "page"],
   ["PCB Mock test shuru", "qzs:-2", "action"], ["Mixed quiz set", "qzs:-1", "action"], ["Galti drill retry", "qzs:-3", "action"],
