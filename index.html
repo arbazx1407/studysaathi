@@ -3,8 +3,995 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
-    <title>StudySaathi v2 · Daily planner</title>
+    <title>StudySaathi v3 · Daily planner</title>
     <style>
+      /* == EMBEDDED TYPEFACES == */
+/* Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face {
+ font-family: Poppins;
+ font-weight: 700;
+ font-display: swap;
+ src: url("data:font/woff2;base64,d09GMgABAAAAAB0YAAwAAAAAO9gAABzGAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cLgZgAIFUCuRIzn4LgzYAATYCJAOG\
+aAQgBYMCByAbgS6zom6QWkJk/0UCb0j9IzEhRgSJRai0FscJFuNEHNBl02+zz2UGMN73Xh9j2Z4zjZBklue/34/fOvs+XNP/\
+UL2LaLNEiRoZqmdr4tMJ1SQUTWZ3iJ/TPwheMfAQQxIiRsQIgSiEABGII5YQCEEtmP1Sh9XQymPUViortD7/66zzlpnXp9BD\
+/967NTeWVDBPhcYvF0TyUvj/6f73Z5Iri71neBSVV3QsihY60clMhEvwi3nAk/amRb6JVFp5XlD/agrWOaTOAZr02v/pLNsx\
+HbCP0S8VUBuHapWpwzXPfnkljcazJ8OCV4veA+2h7SXtoaSQd0POhbBMiWQI2MEDxOqSGqhL0QEXTc9mU8srgcNlrAE5JNK4\
++qL8a62yWtzzdFOGOMg4gIDSCiqIyStbqAATwcF5bNqSpgN+vAB6Bw4hvigM4kOPF9fTBXqUz3NNHT98aKW5whvIuRgAO6uE\
+OoZe6VA23ivXOCu9/ZAsAxwFFs3xCv8/rWhwpWYEOA8LZVmuA0a0jAugkdmeelRuL9foEt6e3AiYot2LopU2V3Inn+WLkUBU\
+OAqBwqBiUTyUBHUTXYjZjgmyFle6UY521UzYgQpFwb25v6lW/9av9Rt9vFf9N+vWPq/9urq0em717Oqp1YXVydXxVfyD8/fv\
+3L8FPLzSN25GD9v7BEw5DMyUZ2zTgfpKaB6vCsabJw+wDENsMs+PehjP3vsoUczpYU2Y5/UF9UCexqcOHl1vniAF1xZ2IE/e\
+csdwo6MhnnECk1TPfssLWIEV91EWWNf7pomeRytGkMEqa8xAlQg8pYcHgRaLUqo3dDeNMIyHIreevmwe7jg1VA3ZUgKy5N/T\
+x8CY1tX1syPTOOnZkJ5JGcl716nyaKyGVkBCkmpbsFLpyJQgHZY05FVj6N3TrCq/tj/8SmLYWhbAhz+PMGwiSvyq8xW8rUdx\
+QhYl0KyAO0rRZz3ckWV4fAUeK60D878p3jsSzDkmClFzgyLZJ+GVhDdX/KU9qOrmGOmFL6y+qf6E8oMdsnBGtN2WAqUeeir2\
+pFVEX3jwZ625xI07ko9OhAIOVlYpSmMEHmttfsAGboZK1BNBOHOO1VmpXLJUGyg1Gzm4fQM2X4aS6ghW7MbJ0jZ4Gw2zMdfg\
+ZQaei3vooJl83O/v8nuhDFVEq6tpc8i+0i+uzg1RKD/JbI/mD6t/pXz3czrVrxBEqv33+JOKza/2wzdH1nm6CN46f+rI0e6G\
+QCE+k9DHyBpHSPsHk81jrzlspBXz2aX/tpgr00G3TW7tGludsdEFwBR3nM2NaHUZXFU2yxffIJ5e8sFLqs+xemNQA30XynKS\
+Da+GDCiGtM4sCy3PvwACsYW895Tqa0uuChvTEZrvb1Rr/rIm3jBaQUIBvvuA0riMWH2xzcuRa2XOJQRZtN0MAdfgVNt3JZSn\
+9piEikprLD5zjqiDt4O2XDoqMq1xnjYqZKLaKok5Iwv/PUS5hRPnxxYBPIbk824t+9tIC+W+8MD30LRhBu09UIoAznCFkaKE\
+Der590Qha3tzrtEWOQdwafy7m1TdNUaGhh2+6Mx/xs2q8NwAKgVeUsmX1baOGNDvDeEvpRe0ZkLAXCgQI+eoFKKpJwfo7iZt\
+mqCMvOJGXnZj0UGoa2IYmDDvaHhzEDR+oquGJm3RZVy7zlP0Qg4Vh2IwZiXZGNb/zFwX8oo8n1XgX4JW8vses4QWWvzfDVET\
+bnVvsFlgJo9+MyhWgkltZ+Z0WbLeOcHGCUfHqXr21LqKfSj5H/KL6lfRGJCjEHTQhcqDsc/AkEEQ6cNiOVZwkB8KgTQeAkk2\
+roBxFlnKyDNOilig0gvZrwppSKtq5JCgR9ETVh3kgVVasQ9l/FzSNIyqxKkJk2riqMP7iGH9wXPS987B18FaQTW5aROmu+S1\
+kjWVgsoLEs76PV0/+nkue+RKcCh1Ib9w9pAFCKGI0kIp8ukJCL83UVjgwXtf1xCoFS7t0NgcMPDm1VAIhSe/bOnSwlCizoWJ\
+VgeljhRKAOtCxo0R8ATvSv5fjlkdlY2BNHhLTTa5vU1oWSB6yQH6FBhoTQ8hbsrVk37cwwWUl49UP1/jLUuiqUyarQsdP+hp\
+9NN1ouK+szie8DjyiTEFfQXXSCFE4rYCKX1UTA+Emi82RcM1GeEmXkf3I1tR2tg9Q9Pss3Os5Ipnhyg6qYgSAfmEglz3Ayxo\
+ldMiVvyoQJ+3TkrIMgnYBysJkTH1aSCqhPpZQOTkaFQ3AucsN33seHKXauVpdU+dT+15lbNLk0hHE7qIZYJrx1lMn6a0Kfpp\
+k+2i3cfWDQasbA+hi9B2jltOpdtvdS/hS99Zlc7FctlHWPUtVdH7VLd4sfjDmCBs69puip0lxUlOmS0Bi/A9eIgBBgj5c1qS\
+GoNNlf9tMi0YepXGzWwofa8TAZE6Pi6XXCLpnKTTlXvCaiGaCoGPF3iEK/AybA20XuEVNrrC6nqNHGbwWr7UY9MBZAD1geiM\
+5pTqR+pTDeUX2Z1dplZaks8EcULrLY6YGzOYJNuRPS3DZtEqoRdZY/oLDiVYptL/5Ox3xX/JzVbYKBuPX1L6MS5adVIsCiC4\
+sSnxhAJ/bqt05FZ53x1TGqDfdgxddBDaW2oa/+LF7e6Q5KNPurQ+re0MZm6npWu+fB3hSOXfOMULegqdZY6TZLe5ywajuBGp\
+yd+HMj0fvIpnj1t/gV0hPrpXqBQ4MwcsNo/J2jC+lnAflks9WH7PsUzP4p4MG21JuC/7FIbXuPwNdzNsVHyIztzexcx/pCRR\
+LPGXhuHRTfRa49rDuCWkzYdSeCO6WLvoPu5dC/TQz4U4Tk9XPT1aEvWRuucj/yYgskHkXTJdP2qofs5i+hG3eyFCMtk15IcG\
+lJr/XWDeq2tNbhBL9lpJ/y4NUr/hRLjW4ryPOjlTwdzz6jrc2kEuLlqdYbslzJDd8O45RR+vZ3j/8DbT+pK+DzW/jPtWGzvs\
+OGz3sehB6js+0ECPOiX/km908n8KvVvvB24p7fn4Wn4sKZkB1syDIrl0oA3D+IFf9k1C7CWqd0uedPlAHrPRvdKn3N5ceLdM\
+VIdkUmXImDOGF6hZQrNhE6rO2sTn21B8SylabMBmD+VJOwnFk1ilBZNfatUUHG9JCo190VBu1iOCx6EAzsIJQkZ+KFpNdpzP\
+HffHx+Wi3e/B4npJxF4ctocINmhRG7+oaajyLh1483xEV+PkBOrAUdB5COyZPMaMT55B7j5KdL6oa50UzJ9PxHmQuYdjqeAp\
+PdUiTamfuxxmXTJTD6t2WGKk2hRzn7PURy1S232bSn2sF7LefUkTbIySaRSusK/eHn7lYeREcww8HPw7BhDVFn1qqlmvVpsV\
+WbT5Q51X5/i9hw1SCTVkHCOlMRvMXL5oGJW4o9gnCWZXCNCLhHkp/eoGhigvKVnmkKGPmKLo8eoCskSaS6Not00FvB0a+m9w\
+0MvvnJwPdHLSIUr2yejjc7PtzJf2yaMTY6fpDlg/cKOmLObkggtfYj2+1W6rwkxOOCMKbVtPgC13txJelYnJs2TfS8dzOK8s\
+nKz7k+VZwL4ldnEzvjmOX1qoD3XXhbgLDAllzfgmLKfElh3W3RDWDThbF89On12cWDw3fW4RPDtUgXByESDPdw7iI84tbb1V\
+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") format("woff2");
+}
+
+/* Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face {
+ font-family: Inter;
+ font-weight: 100 900;
+ font-display: swap;
+ src: url("data:font/woff2;base64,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") format("woff2");
+}
+
       /* == V2 SYSTEM TYPOGRAPHY AND THEME TOKENS == */
       :root {
         --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -195,7 +1182,6 @@
         cursor: pointer;
         font-weight: 600;
         background: var(--card);
-        transition: background 0.2s;
       }
       button:hover,
       .active {
@@ -344,25 +1330,8 @@
       .bad {
         color: var(--error);
       }
-      #notice {
-        position: fixed;
-        bottom: 100px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 9;
-        width: max-content;
-        max-width: 94%;
-        background: var(--text);
-        color: var(--bg);
-        border-radius: 16px;
-        padding: 12px;
-      }
       #notice:empty {
         display: none;
-      }
-      #notice button {
-        color: var(--text);
-        margin-left: 10px;
       }
       #scroll {
         height: 65vh;
@@ -517,6 +1486,659 @@
         }
         nav {
           overflow-x: auto;
+        }
+      }
+      /* == MOTION, PRODUCTIVITY AND ACCESSIBILITY == */
+      :root {
+      }
+      body,
+      .dial,
+      .stat,
+      progress,
+      .xp {
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select,
+      .resource {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .resource {
+        display: block;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .resource p {
+        margin-bottom: 0;
+      }
+      .resource:focus-visible {
+        outline: 3px solid var(--accent);
+      }
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        padding: 12px;
+        border-radius: 12px;
+        background: var(--input);
+        color: var(--text);
+        font: inherit;
+      }
+      .centered {
+        justify-content: center;
+      }
+      .centeredText {
+        text-align: center;
+      }
+      .more {
+        display: none;
+      }
+      @media (orientation: portrait), (max-width: 740px) {
+        nav .extra {
+          display: none;
+        }
+        nav .more {
+          display: block;
+          flex: 1;
+        }
+        nav > button {
+          flex: 1;
+        }
+      }
+      .dial {
+        --percent: 0%;
+        width: min(300px, 70vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        margin: 22px auto;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(closest-side, var(--card) 91%, transparent 92%),
+          conic-gradient(var(--accent) var(--percent), var(--track) 0);
+        font: bold clamp(36px, 7vw, 65px) var(--font-heading);
+        font-variant-numeric: tabular-nums;
+      }
+      .frame {
+        display: inline-block;
+        padding: 10px 20px;
+        border: 3px double var(--frame);
+        border-radius: 20px;
+      }
+      .frame2 {
+        --frame: var(--streak);
+      }
+      .frame8 {
+        --frame: var(--ocean);
+      }
+      .frame9 {
+        --frame: var(--xp);
+      }
+      .frame12 {
+        --frame: var(--mint);
+      }
+      .frame14 {
+        --frame: var(--violet);
+      }
+      .moving {
+        box-shadow: 0 18px 32px var(--overlay);
+      }
+      .visuallyHidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .emptyIcon {
+        width: 44px;
+        height: 44px;
+        color: var(--accent);
+        display: block;
+        margin: 0 0 12px;
+      }
+      /* == UI KIT V1 CONTRACT == */
+      :root {
+        color-scheme: light;
+        --bg: #f7f7fc;
+        --card: #ffffff;
+        --text: #172033;
+        --secondary: #526078;
+        --border: #e6e8f2;
+        --divider: #eef0f7;
+        --tint2: #f1f2fa;
+        --success: #15803d;
+        --error: #dc2626;
+        --now: #e11d48;
+        --violet: #7c3aed;
+        --violet-pressed: #5b21b6;
+        --ocean: #1d4ed8;
+        --ocean-pressed: #1e40af;
+        --mint: #0f766e;
+        --mint-pressed: #115e59;
+        --rose: #be185d;
+        --rose-pressed: #9d174d;
+        --sunset: #c2410c;
+        --sunset-pressed: #9a3412;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --d1: 120ms;
+        --d2: 200ms;
+        --d3: 320ms;
+        --stagger: 40ms;
+        --r: 18px;
+        --sh1: 0 1px 2px #16143810, 0 4px 14px #16143808;
+        --sh2: 0 2px 6px #16143814, 0 12px 32px #16143818;
+        --sh3: 0 8px 20px #16143822, 0 24px 60px #16143828;
+      }
+      :root[data-mode="Dark"] {
+        color-scheme: dark;
+        --bg: #0f111a;
+        --card: #1c2030;
+        --text: #f8fafc;
+        --secondary: #b0b8cc;
+        --border: #2a3040;
+        --divider: #242a3a;
+        --tint2: #232839;
+        --success: #4ade80;
+        --error: #fb7185;
+        --now: #fb7185;
+        --violet: #8b5cf6;
+        --violet-pressed: #a78bfa;
+        --ocean: #60a5fa;
+        --ocean-pressed: #93c5fd;
+        --mint: #5eead4;
+        --mint-pressed: #99f6e4;
+        --rose: #f9a8d4;
+        --rose-pressed: #fbcfe8;
+        --sunset: #fdba74;
+        --sunset-pressed: #fed7aa;
+        --sh1: 0 1px 2px #0006, 0 4px 14px #0004;
+        --sh2: 0 2px 6px #0008, 0 12px 32px #0006;
+        --sh3: 0 8px 20px #000a, 0 24px 60px #0008;
+      }
+      :root[data-a="violet"] {
+        --accent: var(--violet);
+        --press: var(--violet-pressed);
+      }
+      :root[data-a="ocean"] {
+        --accent: var(--ocean);
+        --press: var(--ocean-pressed);
+      }
+      :root[data-a="mint"] {
+        --accent: var(--mint);
+        --press: var(--mint-pressed);
+      }
+      :root[data-a="rose"] {
+        --accent: var(--rose);
+        --press: var(--rose-pressed);
+      }
+      :root[data-a="sunset"] {
+        --accent: var(--sunset);
+        --press: var(--sunset-pressed);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          17px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        transition: background var(--d3) var(--ease);
+      }
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Poppins, system-ui, sans-serif;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      .tag {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        padding: 20px;
+        margin: 16px 0;
+        box-shadow: var(--sh1);
+      }
+      .enterCard {
+        animation-delay: 0s;
+        animation: enter var(--d3) var(--ease) both;
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        font:
+          600 15px/1 Inter,
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+        transition:
+          background var(--d1) var(--ease),
+          transform var(--d1) var(--ease),
+          box-shadow var(--d2) var(--ease);
+      }
+      button:hover {
+        background: var(--tint2);
+      }
+      button:active {
+        transform: scale(0.97);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        box-shadow: var(--sh1);
+      }
+      :root[data-mode="Dark"] .primary {
+        color: #0f111a;
+      }
+      .primary:active {
+        background: var(--press);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+        box-shadow: none;
+      }
+      .loading {
+        position: relative;
+        color: transparent !important;
+        pointer-events: none;
+      }
+      .loading::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 18px;
+        height: 18px;
+        border: 2.5px solid #fff8;
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .flat {
+        border: none;
+        background: transparent;
+        min-height: 40px;
+        padding: 0 10px;
+        color: var(--secondary);
+      }
+      .chip {
+        border-radius: 999px;
+        min-height: 36px;
+        padding: 0 14px;
+        font-size: 13.5px;
+      }
+      .chip.on {
+        background: var(--accent);
+        color: #fff;
+        border-color: transparent;
+      }
+      :root[data-mode="Dark"] .chip.on {
+        color: #0f111a;
+      }
+      .sw {
+        width: 52px;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--divider);
+        border: none;
+        padding: 0;
+        position: relative;
+      }
+      .sw::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--card);
+        box-shadow: var(--sh1);
+        transition: transform var(--d2) var(--ease);
+      }
+      .sw.on {
+        background: var(--accent);
+      }
+      .sw.on::after {
+        transform: translateX(22px);
+      }
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background: var(--divider);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--press));
+        transition: width 0.6s var(--ease);
+      }
+      .tick {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        background: var(--card);
+        padding: 0;
+        position: relative;
+        transition: all var(--d2) var(--ease);
+      }
+      .tick svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tick .chk {
+        stroke-dasharray: 26;
+        stroke-dashoffset: 26;
+        transition: stroke-dashoffset var(--d3) var(--ease) 60ms;
+      }
+      .tick .cir {
+        stroke-dasharray: 76;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset var(--d3) var(--ease);
+      }
+      .tick.done {
+        border-color: var(--success);
+        background: color-mix(in srgb, var(--success) 14%, var(--card));
+        color: var(--success);
+      }
+      .tick.done .chk {
+        stroke-dashoffset: 0;
+      }
+      .tick.done .cir {
+        stroke-dashoffset: 76;
+      }
+      .tick:active {
+        transform: scale(0.9);
+      }
+      .block {
+        border-radius: 14px;
+        padding: 10px 12px;
+        background: color-mix(in srgb, var(--accent) 16%, var(--card));
+        border-left: 4px solid var(--accent);
+        cursor: grab;
+        transition:
+          box-shadow var(--d2) var(--ease),
+          transform var(--d2) var(--ease);
+        font-size: 14px;
+      }
+      .block:hover,
+      .block.moving {
+        box-shadow: var(--sh3);
+        transform: scale(1.02) rotate(0.4deg);
+        cursor: grabbing;
+      }
+      #now {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 2px solid var(--now);
+        color: var(--now);
+        font-size: 12px;
+        font-weight: 700;
+        pointer-events: none;
+      }
+      #now span {
+        background: var(--card);
+        padding: 0 5px;
+        position: absolute;
+        top: -11px;
+        left: 8px;
+        border-radius: 6px;
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+      .dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--divider);
+        color: var(--secondary);
+      }
+      .dot.on {
+        background: var(--success);
+        color: #fff;
+        animation: pop var(--d2) var(--ease);
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.6);
+        }
+        70% {
+          transform: scale(1.15);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      #notice {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translate(-50%, calc(100% + 100px));
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--sh2);
+        padding: 12px 16px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        transition: transform var(--d3) var(--ease);
+        z-index: 9;
+      }
+      #notice.show {
+        transform: translate(-50%, 0);
+      }
+      #ring {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: conic-gradient(var(--accent) calc(var(--p, 1) * 360deg), var(--divider) 0);
+        display: grid;
+        place-items: center;
+      }
+      #ring::after {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--card);
+      }
+      .empty {
+        display: grid;
+        place-items: center;
+        padding: 26px;
+        color: var(--secondary);
+        gap: 8px;
+        text-align: center;
+      }
+      .empty svg {
+        width: 72px;
+        height: 72px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.8;
+      }
+
+      :root {
+        --font-body: Inter, system-ui, sans-serif;
+        --font-heading: Poppins, system-ui, sans-serif;
+      }
+      body,
+      button,
+      input,
+      select {
+        font-variant-numeric: tabular-nums;
+      }
+      .enterCard {
+        animation-delay: calc(var(--stagger) * var(--order, 0));
+      }
+      dialog {
+        box-shadow: var(--sh2);
+      }
+      .grid > .card {
+        margin: 0;
+      }
+      button.flat,
+      button.chip {
+        min-height: 44px;
+      }
+      button.primary:hover {
+        background: var(--accent);
+      }
+      button.primary:active {
+        background: var(--press);
+      }
+      button.active {
+        background: var(--tint);
+        color: var(--accent);
+      }
+      nav button {
+        padding: 0 10px;
+        justify-content: flex-start;
+        background: transparent;
+      }
+      #notice button {
+        color: var(--secondary);
+        margin: 0;
+      }
+      #notice {
+        color: var(--text);
+        pointer-events: none;
+      }
+      #notice.show {
+        pointer-events: auto;
+      }
+      #ring {
+        flex: none;
+      }
+      .block {
+        padding: 6px 8px;
+      }
+      .block button.tick {
+        background: var(--card);
+        border: 2px solid var(--border);
+      }
+      .block button.tick.done {
+        border-color: var(--success);
+        background: color-mix(in srgb, var(--success) 14%, var(--card));
+      }
+      .tick.done {
+        text-decoration: none;
+      }
+      .dial {
+        font-family: var(--font-body);
+      }
+      .tag {
+        font-size: 12px;
+      }
+      @media (orientation: portrait), (max-width: 740px) {
+        #notice {
+          bottom: calc(82px + env(safe-area-inset-bottom));
+        }
+        nav button {
+          justify-content: center;
+          padding: 4px 2px;
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+        .block:hover,
+        .block.moving,
+        button:active,
+        .tick:active {
+          transform: none;
+        }
+        .loading::after {
+          border-color: currentColor;
+          border-top-color: var(--accent);
         }
       }
     </style>
@@ -735,14 +2357,40 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         <path d="M13 12h8" />
         <path d="M13 18h8" />
       </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path
+          d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"
+        />
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+        <path d="M4 22h16" />
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <line x1="4" x2="20" y1="12" y2="12" />
+        <line x1="4" x2="20" y1="6" y2="6" />
+        <line x1="4" x2="20" y1="18" y2="18" />
+      </symbol>
+      <symbol id="i-book-open" viewBox="0 0 24 24">
+        <path d="M12 7v14" />
+        <path
+          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+        />
+      </symbol>
     </svg>
     <div id="app"></div>
     <dialog id="pop"></dialog>
-    <div id="notice" role="status"></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="xpLive" class="visuallyHidden" aria-live="polite" aria-atomic="true"></div>
     <script>
       "use strict";
 
       /* == DOM AND FORMATTERS == */
+      /* M6 production scope: https://arbazx1407.github.io/studysaathi/ */
       const $ = (s) => document.querySelector(s),
         app = $("#app"),
         pop = $("#pop"),
@@ -826,8 +2474,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         delay: "5",
       };
       const fresh = () => ({
-        schemaVersion: 2,
+        schemaVersion: 3,
         academic: seed(),
+        productivity: productivity(),
         profile: structuredClone(defaults),
         ready: false,
         step: 0,
@@ -876,7 +2525,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           d.schemaVersion = 2;
         }
 
-        check(d && d.schemaVersion === 2, "Unsupported schema version");
+        if (d?.schemaVersion === 2) upgradeClock(d);
+        check(d && d.schemaVersion === 3, "Unsupported schema version");
         const p = d.profile;
         const exact = (o, keys) =>
           o && Object.keys(o).length === keys.length && keys.every((k) => Object.hasOwn(o, k));
@@ -953,17 +2603,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               e.points === 10 &&
               range(e.at, 1, Date.now() + 86400000),
           );
-        for (const s of d.sessions)
-          check(exact(s, ["id", "day", "ms"]) && validDay(s.day) && range(s.ms, 0, 1500000));
-        const t = d.timer;
-        check(
-          t === null ||
-            (exact(t, ["id", "startTimestamp", "accumulatedMs"]) &&
-              id(t.id) &&
-              !seen.has(t.id) &&
-              range(t.accumulatedMs, 0, 1500000) &&
-              (t.startTimestamp === null || range(t.startTimestamp, 1, Number.MAX_SAFE_INTEGER))),
-        );
+        validateProductivity(d, seen, exact);
         return d;
       }
       /* == ACADEMIC DATA MODEL == */
@@ -978,13 +2618,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const words = { L: "Lecture", N: "Notes", D: "DPP", R: "Revision", T: "Test" };
       const difficulty = ["Hard", "Moderate", "Easy"];
       const seed = () => ({
-        courses: subjects
-          .slice(0, 5)
-          .map((name, i) => ({
-            name,
-            weight: [30, 25, 25, 10, 10][i],
-            level: difficulty[Math.min(i, 2)],
-          })),
+        courses: subjects.slice(0, 5).map((name, i) => ({
+          name,
+          weight: [30, 25, 25, 10, 10][i],
+          level: difficulty[Math.min(i, 2)],
+        })),
         records: [],
         links: {},
         buffer: 10,
@@ -1291,7 +2929,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                   '"></progress><div class="spread">' +
                   btn(
                     "filter:" + i,
-                    list.length ? Math.round((n * 20) / list.length) + "% · Open" : "Add chapters",
+                    list.length ? Math.round((n * 20) / list.length) + "% · Open" : "Open subject",
                   ) +
                   btn("course:" + i, "Edit", "pencil", "flat") +
                   "</div></section>"
@@ -1311,6 +2949,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           (filter ? btn("filter", "Show all") : "") +
           btn("new:" + kind, "Add " + kind, "plus", "primary") +
           "</div></div>" +
+          (kind === "Chapter" && filter === "Physics" ? physicsResource() : "") +
           "<p>L · Lecture &nbsp; N · Notes &nbsp; D · DPP &nbsp; R · Revision &nbsp; T · Test</p>" +
           (list.map(card).join("") ||
             '<div class="card">Yahaan abhi koi entry nahi hai. Add ' +
@@ -1406,7 +3045,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function queue(d) {
         const jobs = [];
         for (const t of db.tasks) {
-          if (done(t) || ["PW", "Personal"].includes(t.subject)) continue;
+          if (activeLink(t.id) || done(t) || ["PW", "Personal"].includes(t.subject)) continue;
           if (t.day < today() || (t.day === today() && t.start + t.duration <= minute())) {
             jobs.push({
               id: t.id,
@@ -1515,6 +3154,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           (t) =>
             !week &&
             options.replace &&
+            !activeLink(t.id) &&
             t.day === first &&
             !done(t) &&
             !a.links[t.id]?.manual &&
@@ -2026,6 +3666,1348 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         );
       }
 
+      /* == V3 PRODUCTIVITY SCHEMA == */
+      const habits = [
+        "Study target complete",
+        "PW lecture attend",
+        "Daily revision",
+        "Homework aur DPP",
+        "Phone distractions kam",
+        "Meditation ya prayer",
+        "Kal ka plan",
+      ];
+      const baseClock = () => ({
+        focus: 25,
+        short: 5,
+        long: 20,
+        cycles: 4,
+        autoBreak: true,
+        autoFocus: false,
+        sound: true,
+      });
+      const productivity = () => ({
+        since: today(),
+        prefs: baseClock(),
+        logs: {},
+        goals: [],
+        stages: {},
+        reviews: [],
+        frame: "",
+      });
+      const stageKeys = (d) =>
+        d.academic.records.flatMap((x) => Array.from(x.checked, (s) => x.id + s));
+      function syncStages(d) {
+        const dates = d.productivity.stages;
+        const keys = new Set(stageKeys(d));
+        for (const k of Object.keys(dates)) if (!keys.has(k)) delete dates[k];
+        for (const k of keys) dates[k] ??= today();
+      }
+      function upgradeClock(d) {
+        check(!Object.hasOwn(d, "productivity"));
+        d.productivity = productivity();
+        syncStages(d);
+        for (const s of d.sessions) {
+          check(Object.keys(s).length === 3 && range(s.ms, 0, 1500000));
+          Object.assign(s, {
+            goalMs: 1500000,
+            subject: "Legacy",
+            task: "",
+            label: "Quick focus",
+            complete: s.ms === 1500000,
+          });
+        }
+        if (d.timer) {
+          check(Object.keys(d.timer).length === 3);
+          Object.assign(d.timer, {
+            mode: "focus",
+            round: 1,
+            goalMs: 1500000,
+            subject: "General",
+            task: "",
+            label: "Quick focus",
+          });
+        }
+        d.schemaVersion = 3;
+      }
+      const plain = (o) => o && Object.getPrototypeOf(o) === Object.prototype;
+      const shortText = (x, max = 100) =>
+        typeof x === "string" && x.trim().length > 0 && x.length <= max;
+      const goalTerms = ["1 month", "6 months", "1 year"];
+      const reviewTerms = ["Weekly", "Monthly"];
+      const bonus = new Map([
+        [3, 15],
+        [7, 50],
+        [14, 100],
+        [30, 200],
+        [60, 350],
+        [90, 500],
+        [180, 750],
+        [365, 1500],
+      ]);
+      const titles = {
+        1: "Beginner",
+        2: "Explorer",
+        3: "Rising Learner",
+        4: "Consistent Learner",
+        5: "Focus Builder",
+        6: "Dedicated Student",
+        7: "Knowledge Seeker",
+        8: "Focus Expert",
+        9: "Academic Achiever",
+        10: "Study Master",
+        15: "Discipline Champion",
+        20: "Academic Legend",
+        30: "Learning Legend",
+      };
+      const ranks = (x) => 50 * (x - 1) * (x + 2);
+      const badgeNames = [
+        "First Step",
+        "Focus Starter",
+        "Consistent",
+        "Chapter Master",
+        "Science Explorer",
+        "Practice Hero",
+        "Lecture Legend",
+        "Revision Hero",
+        "Perfect Planner",
+        "Monthly Champion",
+        "Focus Master",
+        "Goal Achiever",
+        "Diamond Discipline",
+        "Syllabus Champion",
+        "Study Legend",
+      ];
+      const frames = { 2: "Flame", 8: "Planner", 9: "Golden", 12: "Diamond", 14: "Crown" };
+      function validateProductivity(d, seen, exact) {
+        const p = d.productivity;
+        check(plain(p) && exact(p, Object.keys(productivity())) && validDay(p.since));
+        const f = p.prefs;
+        check(
+          exact(f, Object.keys(baseClock())) &&
+            range(f.focus, 1, 180) &&
+            range(f.short, 1, 60) &&
+            range(f.long, 1, 120) &&
+            range(f.cycles, 1, 12) &&
+            ["autoBreak", "autoFocus", "sound"].every((k) => typeof f[k] === "boolean"),
+        );
+        check(
+          plain(p.logs) && plain(p.stages) && Array.isArray(p.goals) && Array.isArray(p.reviews),
+        );
+        check(p.frame === "" || Object.values(frames).includes(p.frame));
+        for (const [day, row] of Object.entries(p.logs)) {
+          check(
+            validDay(day) && day >= p.since && typeof row === "string" && /^[01r]{7}$/.test(row),
+          );
+        }
+        const keys = stageKeys(d);
+        check(exact(p.stages, keys) && Object.values(p.stages).every(validDay));
+        const unique = (x) => {
+          check(id(x) && !seen.has(x));
+          seen.add(x);
+        };
+        for (const g of p.goals) {
+          unique(g.id);
+          check(
+            exact(g, ["id", "title", "term", "deadline", "steps", "finished"]) &&
+              shortText(g.title) &&
+              goalTerms.includes(g.term) &&
+              validDay(g.deadline),
+          );
+          check(
+            Array.isArray(g.steps) &&
+              range(g.steps.length, 1, 30) &&
+              g.steps.every(
+                (x) =>
+                  exact(x, ["name", "done"]) && shortText(x.name) && typeof x.done === "boolean",
+              ),
+          );
+          check(g.steps.every((x) => x.done) ? validDay(g.finished) : g.finished === "");
+        }
+        const periods = new Set();
+        for (const r of p.reviews) {
+          unique(r.id);
+          check(
+            exact(r, ["id", "day", "kind", "note"]) &&
+              validDay(r.day) &&
+              reviewTerms.includes(r.kind) &&
+              shortText(r.note, 1500),
+          );
+          const k = period(r.kind, r.day);
+          check(!periods.has(k));
+          periods.add(k);
+        }
+        const meta = ["id", "subject", "task", "label", "goalMs"];
+        function validMeta(t) {
+          return (
+            shortText(t.subject) &&
+            shortText(t.label) &&
+            (!t.task ? t.task === "" : id(t.task)) &&
+            range(t.goalMs, 60000, 10800000) &&
+            t.goalMs % 60000 === 0
+          );
+        }
+        for (const s of d.sessions)
+          check(
+            exact(s, meta.concat(["day", "ms", "complete"])) &&
+              validMeta(s) &&
+              validDay(s.day) &&
+              range(s.ms, 1, s.goalMs) &&
+              s.complete === (s.ms === s.goalMs),
+          );
+        const t = d.timer;
+        if (t !== null) {
+          unique(t.id);
+          check(
+            exact(t, meta.concat(["mode", "round", "startTimestamp", "accumulatedMs"])) &&
+              validMeta(t) &&
+              ["focus", "short", "long"].includes(t.mode),
+          );
+          check(
+            t.goalMs === f[t.mode] * 60000 &&
+              range(t.round, 1, f.cycles) &&
+              range(t.accumulatedMs, 0, t.goalMs),
+          );
+          check(t.startTimestamp === null || range(t.startTimestamp, 1, Number.MAX_SAFE_INTEGER));
+          check(
+            !t.task || d.tasks.some((x) => x.id === t.task),
+            "Pause and finish the linked timer before deleting its task.",
+          );
+        }
+      }
+      /* == STREAK CALENDAR AND XP LEDGER == */
+      function period(kind, d) {
+        return kind === "Monthly"
+          ? d.slice(0, 7)
+          : shift(d, -((new Date(d + "T12:00").getDay() + 6) % 7));
+      }
+      function habitRow(d, day) {
+        const pw =
+          d.academic.records.some((x) => x.kind === "PW" && x.day === day) || !!d.profile.pw;
+        const raw = d.productivity.logs[day] || "0000000";
+        // A past attendance check-in remains valid when a recurring PW schedule changes.
+        return pw || raw[1] === "1" ? raw : raw[0] + "r" + raw.slice(2);
+      }
+      function streakStep(run, state, day) {
+        if (state === "r") return;
+        if (state === "1") {
+          run.current++;
+          run.best = Math.max(run.best, run.current);
+        } else if (day !== today()) run.current = 0;
+      }
+      function stats(d = db) {
+        const p = d.productivity,
+          now = today();
+        const daily = new Map(),
+          special = new Map(),
+          study = new Set(),
+          minutes = new Map(),
+          events = new Map();
+        const add = (key, day, xp, extra = false) => {
+          if (events.has(key) || day > now) return;
+          events.set(key, { day, xp, extra });
+          const bucket = extra ? special : daily;
+          bucket.set(day, (bucket.get(day) || 0) + xp);
+        };
+        const totals = {
+          lecture: 0,
+          dpp: 0,
+          revision: 0,
+          chapter: 0,
+          plan: 0,
+          focus: 0,
+          goal: 0,
+          task: 0,
+        };
+        const stamps = new Map(),
+          plans = new Map(),
+          completed = new Map(d.events.map((e) => [e.task, date(new Date(e.at))]));
+        for (const t of d.tasks) {
+          const day = completed.get(t.id),
+            key = d.academic.links[t.id]?.key;
+          if (t.day <= now && t.subject !== "Personal") {
+            if (!plans.has(t.day)) plans.set(t.day, true);
+            if (!day) plans.set(t.day, false);
+          }
+          if (!day) continue;
+          totals.task++;
+          if (!["Personal", "PW"].includes(t.subject)) study.add(day);
+          if (key) stamps.set(key, day);
+          else {
+            if (t.subject === "PW") totals.lecture++;
+            if (t.subject === "Revision") totals.revision++;
+            add("task:" + t.id, day, t.subject === "PW" ? 20 : 10);
+          }
+        }
+        for (const [day, ok] of plans)
+          if (ok) {
+            totals.plan++;
+            add("plan:" + day, day, 25);
+          }
+        const chapters = d.academic.records.filter((x) => x.kind === "Chapter");
+        const finishedSubjects = new Set();
+        for (const x of d.academic.records) {
+          const dates = [];
+          for (const stage of phases[x.kind]) {
+            const key = x.id + stage,
+              day = p.stages[key] || stamps.get(key);
+            if (!day) continue;
+            dates.push(day);
+            if (stage === "L" && x.kind === "PW") totals.lecture++;
+            if (stage === "D" && x.kind !== "Backlog") totals.dpp++;
+            if (stage === "R") totals.revision++;
+            if (x.kind !== "PW" || stage !== "L") study.add(day);
+            add("stage:" + key, day, stage === "L" && x.kind === "PW" ? 20 : 10);
+          }
+          if (x.kind === "Chapter" && dates.length === 5) {
+            totals.chapter++;
+            finishedSubjects.add(x.subject);
+            add("chapter:" + x.id, dates.sort().at(-1), 50, true);
+          }
+        }
+        for (const s of d.sessions) {
+          minutes.set(s.day, (minutes.get(s.day) || 0) + s.ms);
+          if (s.complete) {
+            totals.focus++;
+            if (s.ms >= 900000) add("focus:" + s.id, s.day, 15);
+          }
+        }
+        for (const [day, ms] of minutes) if (ms >= 1200000) study.add(day);
+        for (const g of p.goals)
+          if (g.finished) {
+            totals.goal++;
+            add("goal:" + g.id, g.finished, 100, true);
+          }
+        for (const r of p.reviews) add(period(r.kind, r.day), r.day, r.kind === "Weekly" ? 30 : 50);
+        const runs = Array.from({ length: 9 }, () => ({ current: 0, best: 0 }));
+        // Only logged days can earn XP. Missing days break the run unless neutral.
+        const logDates = Object.keys(p.logs)
+          .concat(Array.from(study))
+          .filter((x) => x <= now);
+        const classes = new Set(
+          d.academic.records.filter((x) => x.kind === "PW").map((x) => x.day),
+        );
+        let previous = null;
+        for (const day of Array.from(new Set(logDates.concat(now))).sort()) {
+          if (previous && delta(day, previous) > 1) {
+            for (const [i, run] of runs.entries()) {
+              if (
+                i === 1 &&
+                !d.profile.pw &&
+                !Array.from(classes).some((x) => x > previous && x < day)
+              )
+                continue;
+              run.current = 0;
+            }
+          }
+          previous = day;
+          const row = day >= p.since ? habitRow(d, day) : "rrrrrrr";
+          let hit = 0,
+            eligible = 0;
+          for (let i = 0; i < 7; i++) {
+            streakStep(runs[i], row[i], day);
+            if (row[i] !== "r") eligible++;
+            if (row[i] === "1") {
+              hit++;
+              add("habit:" + day + ":" + i, day, 5);
+            }
+          }
+          const ok = eligible && hit * 5 >= eligible * 4;
+          streakStep(runs[7], study.has(day) ? "1" : eligible || day < p.since ? "0" : "r", day);
+          streakStep(runs[8], !eligible ? "r" : ok ? "1" : "0", day);
+          if (ok && bonus.has(runs[8].current))
+            add("streak:" + day, day, bonus.get(runs[8].current), true);
+        }
+        let xp = 0;
+        for (const n of daily.values()) xp += Math.min(300, n);
+        for (const n of special.values()) xp += n;
+        let level = 1;
+        while (ranks(level + 1) <= xp) level++;
+        const title =
+          titles[
+            Object.keys(titles)
+              .filter((n) => Number(n) <= level)
+              .at(-1)
+          ];
+        const best = runs[8].best;
+        const badges = [
+          totals.task > 0,
+          totals.focus > 0,
+          best >= 7,
+          totals.chapter >= 5,
+          ["Physics", "Chemistry", "Biology"].every((name) => finishedSubjects.has(name)),
+          totals.dpp >= 25,
+          totals.lecture >= 30,
+          totals.revision >= 20,
+          totals.plan >= 7,
+          best >= 30,
+          d.sessions.reduce((a, s) => a + s.ms, 0) >= 180000000,
+          totals.goal > 0,
+          best >= 90,
+          chapters.length > 0 &&
+            totals.chapter === chapters.length &&
+            d.academic.courses.every((c) => finishedSubjects.has(c.name)),
+          level >= 20,
+        ];
+        return {
+          xp,
+          level,
+          title,
+          runs,
+          badges,
+          events,
+          totals,
+          todayXP: Math.min(300, daily.get(now) || 0) + (special.get(now) || 0),
+        };
+      }
+      /* == HABITS AND REST DAYS == */
+      let habitDay = today(),
+        term = goalTerms[0],
+        goalId = null,
+        selectedTask = "";
+      const meter = (n, m) =>
+        '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' +
+        Math.max(1, m) +
+        '" aria-valuenow="' +
+        n +
+        '"><i style="width:' +
+        (100 * n) / Math.max(m, 1) +
+        '%"></i></div>';
+      function habitView() {
+        const p = db.productivity,
+          s = stats();
+        habitDay = habitDay > today() || habitDay < p.since ? today() : habitDay;
+        const row = habitRow(db, habitDay);
+        const scheduled = row.replaceAll("r", "").length;
+        const count = row.split("1").length - 1;
+        const days = Array.from({ length: 7 }, (_, i) => shift(habitDay, i - 6)).filter(
+          (x) => x >= p.since,
+        );
+        const cards = habits
+          .map((name, i) => {
+            const run = s.runs[i],
+              state = row[i];
+            const noClass =
+              i === 1 &&
+              state !== "1" &&
+              !db.profile.pw &&
+              !records("PW").some((x) => x.day === habitDay);
+            const history = days.map((d) => habitRow(db, d)[i]).filter((x) => x !== "r");
+            const pct = history.length
+              ? Math.round((100 * history.filter((x) => x === "1").length) / history.length) + "%"
+              : "Rest";
+            return (
+              '<div class="item spread"><div class="grow"><b>' +
+              name +
+              "</b>" +
+              "<br><small>Streak " +
+              run.current +
+              " · Best " +
+              run.best +
+              " · 7 days " +
+              pct +
+              "</small></div>" +
+              (noClass
+                ? "<small>PW class scheduled nahi hai</small>"
+                : '<div class="row">' +
+                  (state === "r"
+                    ? ""
+                    : btn(
+                        "habit:" + i,
+                        state === "1" ? "Done" : "Check in",
+                        state === "1" ? "circle-check" : "circle",
+                        state === "1" ? "good" : "",
+                      )) +
+                  btn("rest:" + i, state === "r" ? "Resume" : "Rest day") +
+                  "</div>") +
+              "</div>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="spread"><h1>Habits</h1><input id="habitDate" type="date" aria-label="Habit date" min="' +
+          p.since +
+          '" max="' +
+          today() +
+          '" value="' +
+          habitDay +
+          '"></div>' +
+          '<section class="card hero"><span class="tag">' +
+          heading(habitDay) +
+          "</span><h2>" +
+          count +
+          " / " +
+          scheduled +
+          " done</h2>" +
+          meter(count, scheduled) +
+          "<p>Study streak " +
+          s.runs[7].current +
+          " · Consistency " +
+          s.runs[8].current +
+          " days</p>" +
+          btn("restAll", scheduled ? "Rest all day" : "Resume day") +
+          "</section>" +
+          '<section class="card">' +
+          cards +
+          "</section><p>Rest skips the day. 80% of scheduled habits maintains consistency. Change the date to correct a check-in.</p>"
+        );
+      }
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "habitDate" && validDay(e.target.value)) {
+          habitDay = e.target.value;
+          render();
+        }
+        if (e.target.name === "term" && e.target.form?.id === "goalForm")
+          e.target.form.elements.deadline.value = deadline(e.target.value);
+      });
+      function markHabit(action, k) {
+        save((d) => {
+          const p = d.productivity,
+            row = Array.from(habitRow(d, habitDay));
+          if (action === "restAll") row.fill(row.every((x) => x === "r") ? "0" : "r");
+          else if (action === "rest") row[k] = row[k] === "r" ? "0" : "r";
+          else row[k] = row[k] === "1" ? "0" : "1";
+          p.logs[habitDay] = row.join("");
+        });
+      }
+      /* == PERSONAL GOALS == */
+      function deadline(t) {
+        const a = new Date(),
+          day = a.getDate();
+        a.setDate(1);
+        a.setMonth(a.getMonth() + [1, 6, 12][goalTerms.indexOf(t)]);
+        a.setDate(Math.min(day, new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate()));
+        return date(a);
+      }
+      function goalView() {
+        const list = db.productivity.goals.filter((g) => g.term === term);
+        return (
+          '<div class="spread"><h1>Goals</h1>' +
+          btn("goal", "New goal", "plus", "primary") +
+          "</div>" +
+          '<div class="row">' +
+          goalTerms
+            .map((x, i) => btn("term:" + i, x, "", term === x ? "chip on" : "chip"))
+            .join("") +
+          "</div>" +
+          (list
+            .map((g) => {
+              const n = g.steps.filter((x) => x.done).length;
+              return (
+                '<section class="card"><div class="spread"><h2>' +
+                esc(g.title) +
+                "</h2>" +
+                btn("goal:" + g.id, "Edit", "pencil") +
+                "</div>" +
+                "<small>" +
+                n +
+                " / " +
+                g.steps.length +
+                " · " +
+                (g.finished
+                  ? "Achieved " + g.finished
+                  : (g.deadline < today() ? "Overdue " : "Due ") + g.deadline) +
+                "</small>" +
+                meter(n, g.steps.length) +
+                g.steps
+                  .map(
+                    (x, i) =>
+                      '<div class="item">' +
+                      btn(
+                        "step:" + g.id + "_" + i,
+                        esc(x.name),
+                        x.done ? "circle-check" : "circle",
+                        x.done ? "good" : "flat",
+                      ) +
+                      "</div>",
+                  )
+                  .join("") +
+                "</section>"
+              );
+            })
+            .join("") ||
+            emptyMessage("Apna pehla goal set karo. Add milestones to track progress.", "target"))
+        );
+      }
+      function goalEditor(k) {
+        goalId = k;
+        const g = db.productivity.goals.find((x) => x.id === k);
+        modal(
+          "My goal",
+          '<form id="goalForm">' +
+            field("title", "Goal", g?.title || "", "text", 'required maxlength="100"') +
+            select("term", "Horizon", g?.term || term, goalTerms) +
+            field("deadline", "Deadline", g?.deadline || deadline(term), "date", "required") +
+            '<label>Milestones · one per line<textarea required rows="5" name="steps">' +
+            esc(g?.steps.map((x) => x.name).join("\n") || "") +
+            "</textarea></label>" +
+            '<div class="row">' +
+            submit("Save goal") +
+            (g ? btn("deleteGoal", "Delete", "trash-2") : "") +
+            "</div></form>",
+        );
+      }
+      function finishGoal(g) {
+        g.finished = g.steps.every((x) => x.done) ? g.finished || today() : "";
+      }
+      function storeGoal(v) {
+        const names = v.steps
+          .split("\n")
+          .map((x) => x.trim())
+          .filter(Boolean);
+        check(
+          names.length &&
+            names.length <= 30 &&
+            names.every((x) => x.length <= 100) &&
+            names.length === new Set(names).size,
+          "Use 1–30 unique milestones, up to 100 characters each.",
+        );
+        save((d) => {
+          const list = d.productivity.goals;
+          const g = list.find((x) => x.id === goalId) || { id: uid(), steps: [] };
+          if (!goalId) list.push(g);
+          g.title = v.title.trim();
+          g.term = v.term;
+          g.deadline = v.deadline;
+          g.steps = names.map(
+            (name) => g.steps.find((x) => x.name === name) || { name, done: false },
+          );
+          finishGoal(g);
+        });
+        term = v.term;
+      }
+      /* == LEVELS, BADGES AND REFLECTIONS == */
+      function levelCard(s) {
+        const earned = s.xp - ranks(s.level),
+          cost = 100 * s.level + 100;
+        const current = Object.entries(frames).find(
+          ([i, f]) => s.badges[i] && f === db.productivity.frame,
+        );
+        return (
+          '<div class="card hero"><div class="spread"><span class="tag">' +
+          icon("trophy") +
+          " Level " +
+          s.level +
+          "</span>" +
+          "<b>" +
+          s.xp +
+          ' XP</b></div><h2 class="' +
+          (current ? "frame frame" + current[0] : "") +
+          '">' +
+          s.title +
+          "</h2>" +
+          meter(earned, cost) +
+          "<small>" +
+          earned +
+          " / " +
+          cost +
+          " XP · " +
+          (cost - earned) +
+          " XP to next level</small></div>"
+        );
+      }
+      function rewardView() {
+        const s = stats();
+        const requirements = [
+          "Complete a task",
+          "Finish a focus session",
+          "7 consistent days",
+          "Complete 5 chapters",
+          "One chapter in each PCB subject",
+          "25 DPPs",
+          "30 PW lectures",
+          "20 revisions",
+          "7 complete daily plans",
+          "30 consistent days",
+          "50 hours of focus",
+          "Achieve a goal",
+          "90 consistent days",
+          "Complete all chapters across subjects",
+          "Reach level 20",
+        ];
+        const catalog = badgeNames
+          .map(
+            (name, i) =>
+              '<article class="card ' +
+              (s.badges[i] ? "accentline" : "") +
+              '"><span class="tag">' +
+              icon(s.badges[i] ? "trophy" : "lock-keyhole") +
+              " " +
+              (s.badges[i] ? "Unlocked" : "Locked") +
+              "</span><h3>" +
+              name +
+              "</h3><p>" +
+              requirements[i] +
+              "</p>" +
+              (frames[i] && s.badges[i]
+                ? btn(
+                    "frame:" + i,
+                    (db.productivity.frame === frames[i] ? "Remove " : "Use ") +
+                      frames[i] +
+                      " frame",
+                  )
+                : "") +
+              "</article>",
+          )
+          .join("");
+        return (
+          "<h1>Rewards</h1>" +
+          levelCard(s) +
+          '<section class="card"><h3>Reflection</h3><div class="row">' +
+          reviewTerms.map((t, i) => btn("review:" + i, t + " review", "pencil")).join("") +
+          "</div>" +
+          "<p>Daily actions · up to 300 XP. Chapter, goal and consistency bonuses count separately.</p>" +
+          "<details><summary>XP guide</summary><p>Task, notes, DPP, revision or test 10 · PW lecture 20 · Habit 5 · Full focus ≥15 min 15 · Daily plan 25 · Weekly review 30 · Monthly review 50 · Chapter 50 · Goal 100.</p>" +
+          "<p>" +
+          Array.from(bonus, ([n, x]) => n + " days +" + x).join(" · ") +
+          "</p></details></section>" +
+          "<h2>Achievements · " +
+          s.badges.filter(Boolean).length +
+          ' / 15</h2><div class="grid">' +
+          catalog +
+          "</div>"
+        );
+      }
+      let reviewKind;
+      const reviewFor = (d, k) =>
+        d.productivity.reviews.find((x) => x.kind === k && period(k, x.day) === period(k, today()));
+      function reviewEditor(k) {
+        reviewKind = reviewTerms[k];
+        const r = reviewFor(db, reviewKind);
+        modal(
+          reviewKind + " review",
+          '<form id="reflect"><label>Kya achha raha? Agla step kya hai?<textarea rows="6" name="note" required maxlength="1500">' +
+            esc(r?.note || "") +
+            "</textarea></label>" +
+            submit("Save reflection") +
+            "</form>",
+        );
+      }
+      /* == FOCUS ENGINE AND RECOVERY == */
+      const elapsed = (t, now = Date.now()) =>
+        Math.min(
+          t.goalMs,
+          t.accumulatedMs + (t.startTimestamp ? Math.max(0, now - t.startTimestamp) : 0),
+        );
+      const modeName = { focus: "Focus", short: "Short break", long: "Long break" };
+      const activeLink = (k) =>
+        db.timer?.task === k && db.timer?.mode === "focus" && !!db.timer.startTimestamp;
+      let audioCtx,
+        lastBeat = Date.now(),
+        gapMs = null;
+      function prepareSound() {
+        if (!db.productivity.prefs.sound || !window.AudioContext) return;
+        try {
+          audioCtx ??= new AudioContext();
+          audioCtx.resume().catch(() => {});
+        } catch {}
+      }
+      function chime() {
+        if (!db.productivity.prefs.sound || !audioCtx) return;
+        const note = audioCtx.createOscillator(),
+          gain = audioCtx.createGain();
+        note.connect(gain);
+        gain.connect(audioCtx.destination);
+        note.frequency.value = 660;
+        gain.gain.value = 0.12;
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+        note.start();
+        note.stop(audioCtx.currentTime + 0.6);
+      }
+      function newPhase(d, meta, mode, round, run) {
+        const { label, task, subject } = meta;
+        d.timer = {
+          id: uid(),
+          task,
+          label,
+          subject,
+          mode,
+          round,
+          goalMs: d.productivity.prefs[mode] * 60000,
+          startTimestamp: run ? Date.now() : null,
+          accumulatedMs: 0,
+        };
+      }
+      function finishPhase(ms, auto = true) {
+        const initial = db.timer;
+        check(initial && range(ms, 0, initial.goalMs));
+        save((d) => {
+          const t = d.timer,
+            p = d.productivity.prefs;
+          if (t.mode === "focus") {
+            const complete = ms === t.goalMs;
+            if (ms > 0)
+              d.sessions.push({
+                id: t.id,
+                day: today(),
+                ms,
+                goalMs: t.goalMs,
+                complete,
+                subject: t.subject,
+                task: t.task,
+                label: t.label,
+              });
+            if (complete)
+              newPhase(d, t, t.round === p.cycles ? "long" : "short", t.round, p.autoBreak && auto);
+            else d.timer = null;
+          } else {
+            const next = t.round === p.cycles ? 1 : t.round + 1;
+            newPhase(d, t, "focus", next, auto && p.autoFocus && (!t.task || !done(task(t.task))));
+          }
+        });
+        recovery = false;
+        gapMs = null;
+        if (!locked && initial.mode === "focus" && ms === initial.goalMs)
+          toast("Focus complete · Break time");
+      }
+      function checkpoint() {
+        if (
+          recovery ||
+          !db.timer?.startTimestamp ||
+          (document.hidden && Date.now() - lastBeat > 60000)
+        )
+          return;
+        const now = Date.now();
+        if (now < db.timer.startTimestamp) {
+          recovery = true;
+          render(true);
+          return;
+        }
+        save((d) => {
+          const t = d.timer;
+          t.accumulatedMs = elapsed(t, now);
+          t.startTimestamp = now;
+        });
+      }
+      function showClock() {
+        const t = db.timer,
+          el = $("#timer");
+        if (!el || !t) return;
+        const n = Math.ceil((t.goalMs - elapsed(t)) / 1000);
+        el.textContent = pad(Math.floor(n / 60)) + ":" + pad(n % 60);
+        el.style.setProperty("--percent", (100 * elapsed(t)) / t.goalMs + "%");
+      }
+      function driveClock() {
+        const now = Date.now(),
+          t = db.timer,
+          previous = lastBeat;
+        lastBeat = now;
+        if (!t?.startTimestamp || recovery || document.hidden) return;
+        if (
+          now < previous ||
+          now < t.startTimestamp ||
+          now - Math.max(previous, t.startTimestamp) > 60000
+        ) {
+          recovery = true;
+          if (["Home", "Focus"].includes(page)) render(true);
+          return;
+        }
+        if (elapsed(t) < t.goalMs) return;
+        try {
+          finishPhase(t.goalMs, !locked);
+          chime();
+          if (["Home", "Focus"].includes(page) && !locked) render(true);
+        } catch (e) {
+          recovery = true;
+          fail(e);
+        }
+      }
+      function recoverForm() {
+        const t = db.timer;
+        gapMs = elapsed(t);
+        if (!recovery && t.startTimestamp) {
+          save((d) => {
+            d.timer.accumulatedMs = gapMs;
+            d.timer.startTimestamp = null;
+          });
+        }
+        const confirmed = db.timer.accumulatedMs;
+        const expired = gapMs === t.goalMs;
+        const controls =
+          (gapMs < t.goalMs ? btn("resume", "Resume", "play", "primary") : "") +
+          (t.mode === "focus"
+            ? btn("record", expired ? "Confirm full session" : "Save elapsed") +
+              btn("partial", "Save checkpoint")
+            : btn("skipBreak", "Finish break")) +
+          btn("discard", "Discard");
+        modal(
+          "Review " + modeName[t.mode],
+          "<p>" +
+            esc(t.label) +
+            " · " +
+            Math.floor(gapMs / 60000) +
+            " min elapsed · " +
+            Math.floor(confirmed / 60000) +
+            ' min saved at checkpoint.</p><div class="row">' +
+            controls +
+            "</div>" +
+            (t.mode === "focus"
+              ? '<form id="actual">' +
+                field(
+                  "minutes",
+                  "Actual focused minutes",
+                  "",
+                  "number",
+                  'required min="1" max="' + Math.floor(gapMs / 60000) + '"',
+                ) +
+                submit("Save actual time") +
+                "</form>"
+              : ""),
+        );
+      }
+      function clockControls() {
+        const t = db.timer;
+        if (!t) return "";
+        if (recovery) return btn("recover", "Review interrupted session");
+        return (
+          btn(
+            "pause",
+            t.startTimestamp ? "Pause" : "Resume",
+            t.startTimestamp ? "pause" : "play",
+            "primary",
+          ) +
+          (t.mode === "focus" ? btn("recover", "Finish") : btn("skipBreak", "Skip break")) +
+          btn("discard", "Reset")
+        );
+      }
+      function focus() {
+        const t = db.timer;
+        return (
+          '<div class="card"><div class="tag">' +
+          icon("timer") +
+          " " +
+          (t ? modeName[t.mode] : "Quick focus") +
+          "</div>" +
+          '<strong id="timer" class="stat">' +
+          pad(db.productivity.prefs.focus) +
+          ':00</strong><div class="row">' +
+          (t ? clockControls() : btn("start", "Start", "play", "primary")) +
+          btn("Focus", "Focus room") +
+          "</div></div>"
+        );
+      }
+      function focusRoom() {
+        const p = db.productivity.prefs,
+          t = db.timer;
+        const taskOptions = db.tasks
+          .filter((x) => !done(x) && !["PW", "Personal"].includes(x.subject))
+          .sort((a, b) => a.day.localeCompare(b.day));
+        const options = taskOptions
+          .map(
+            (x) =>
+              '<option value="' +
+              x.id +
+              '" ' +
+              (x.id === selectedTask ? "selected" : "") +
+              ">" +
+              esc(x.title) +
+              " · " +
+              x.day +
+              "</option>",
+          )
+          .join("");
+        const controls = t
+          ? "<p>" +
+            esc(t.subject) +
+            " · " +
+            esc(t.label) +
+            '</p><div class="row centered">' +
+            clockControls() +
+            "</div>"
+          : '<div class="grid">' +
+            select("focusSubject", "Subject", courses()[0], courses()) +
+            '<label>Link task<select id="focusTask"><option value="">Independent session</option>' +
+            options +
+            "</select></label></div>" +
+            '<div class="row centered">' +
+            btn("start", "Start focus", "play", "primary") +
+            "</div>";
+        const presets = [
+          [25, 5],
+          [50, 10],
+          [90, 15],
+        ];
+        const preferences = t
+          ? ""
+          : '<div class="row centered">' +
+            presets
+              .map(([f, b]) =>
+                btn(
+                  "preset:" + f,
+                  f + " / " + b,
+                  "",
+                  p.focus === f && p.short === b ? "chip on" : "chip",
+                ),
+              )
+              .join("") +
+            btn("custom", "Custom", "settings") +
+            "</div>";
+        const history = db.sessions
+          .slice()
+          .reverse()
+          .map(
+            (s) =>
+              '<div class="spread item"><div class="grow">' +
+              esc(s.label) +
+              "<br><small>" +
+              s.day +
+              " · " +
+              esc(s.subject) +
+              "</small></div><b>" +
+              Math.floor(s.ms / 60000) +
+              "m " +
+              Math.floor((s.ms % 60000) / 1000) +
+              "s</b>" +
+              (s.complete ? "Complete" : "Partial") +
+              (s.task && task(s.task) && !done(task(s.task))
+                ? btn("toggle:" + s.task, "Complete task", "circle")
+                : "") +
+              "</div>",
+          )
+          .join("");
+        return (
+          "<h1>Focus room</h1>" +
+          preferences +
+          '<section class="card hero centeredText"><span class="tag">' +
+          (t ? modeName[t.mode] : "Focus") +
+          " · Round " +
+          (t?.round || 1) +
+          " / " +
+          p.cycles +
+          "</span>" +
+          '<div class="dial" id="timer">' +
+          pad(p.focus) +
+          ":00</div>" +
+          controls +
+          "<p>Focus " +
+          p.focus +
+          "m · Break " +
+          p.short +
+          "m · Long break " +
+          p.long +
+          "m</p></section>" +
+          '<section class="card"><h3>Session history</h3>' +
+          (history || emptyMessage("Pehla focus session shuru karo.", "timer")) +
+          "</section>"
+        );
+      }
+      function customClock() {
+        const p = db.productivity.prefs;
+        const numbers = [
+          ["focus", "Focus minutes", 180],
+          ["short", "Short break", 60],
+          ["long", "Long break", 120],
+          ["cycles", "Rounds per cycle", 12],
+        ];
+        modal(
+          "Custom timer",
+          '<form id="clockForm"><div class="grid">' +
+            numbers
+              .map(([key, name, max]) =>
+                field(key, name, p[key], "number", 'min="1" max="' + max + '" required'),
+              )
+              .join("") +
+            "</div>" +
+            [
+              ["autoBreak", "Auto-start breaks"],
+              ["autoFocus", "Auto-start next focus"],
+              ["sound", "Sound alert"],
+            ]
+              .map(
+                ([k, label]) =>
+                  '<label class="row"><input type="checkbox" name="' +
+                  k +
+                  '" ' +
+                  (p[k] ? "checked" : "") +
+                  ">" +
+                  label +
+                  "</label>",
+              )
+              .join("") +
+            submit("Save preset") +
+            "</form>",
+        );
+      }
+      /* == PRODUCTIVITY ACTIONS == */
+      function productivityAction(a, k) {
+        switch (a) {
+          case "More":
+            modal("More", '<div class="grid">' + extraNav() + "</div>");
+            return true;
+          case "Focus":
+          case "Habits":
+          case "Goals":
+          case "Rewards":
+            page = a;
+            selectedTask = "";
+            habitDay = today();
+            break;
+          case "linkFocus":
+            check(!db.timer, "Finish the current timer first.");
+            selectedTask = k;
+            page = "Focus";
+            break;
+          case "preset":
+            save((d) => {
+              const p = d.productivity.prefs;
+              p.focus = +k;
+              p.short = +k / 5;
+            });
+            break;
+          case "custom":
+            customClock();
+            return true;
+          case "start": {
+            prepareSound();
+            const t = task($("#focusTask")?.value);
+            const subject = t?.subject || $("[name=focusSubject]")?.value || "General";
+            save((d) => {
+              check(!d.timer);
+              newPhase(
+                d,
+                { task: t?.id || "", subject, label: t?.title || "Independent focus" },
+                "focus",
+                1,
+                true,
+              );
+            });
+            recovery = false;
+            lastBeat = Date.now();
+            break;
+          }
+          case "pause": {
+            prepareSound();
+            lastBeat = Date.now();
+            save((d) => {
+              const t = d.timer;
+              t.accumulatedMs = elapsed(t);
+              t.startTimestamp = t.startTimestamp ? null : Date.now();
+            });
+            break;
+          }
+          case "recover":
+            recoverForm();
+            return true;
+          case "resume":
+            prepareSound();
+            save((d) => {
+              d.timer.accumulatedMs = Math.min(gapMs, d.timer.goalMs);
+              d.timer.startTimestamp = Date.now();
+            });
+            recovery = false;
+            lastBeat = Date.now();
+            break;
+          case "record":
+          case "partial":
+            finishPhase(a === "record" ? gapMs : db.timer.accumulatedMs, false);
+            break;
+          case "skipBreak":
+            finishPhase(0, false);
+            break;
+          case "discard":
+            if (!confirm("Discard this timer? Saved sessions will stay.")) return true;
+            save((d) => (d.timer = null));
+            recovery = false;
+            break;
+          case "habit":
+          case "rest":
+          case "restAll":
+            markHabit(a, k);
+            break;
+          case "term":
+            term = goalTerms[k];
+            break;
+          case "goal":
+            goalEditor(k);
+            return true;
+          case "step": {
+            const [key, i] = k.split("_");
+            save((d) => {
+              const g = d.productivity.goals.find((g) => g.id === key);
+              g.steps[i].done = !g.steps[i].done;
+              finishGoal(g);
+            });
+            break;
+          }
+          case "deleteGoal":
+            if (!confirm("Remove goal and its XP?")) return true;
+            save(
+              (d) => (d.productivity.goals = d.productivity.goals.filter((x) => x.id !== goalId)),
+            );
+            break;
+          case "frame":
+            check(stats().badges[k]);
+            save((d) => {
+              const p = d.productivity;
+              p.frame = p.frame === frames[k] ? "" : frames[k];
+            });
+            break;
+          case "review":
+            reviewEditor(k);
+            return true;
+          default:
+            return false;
+        }
+        pop.close();
+        render(true);
+        return true;
+      }
+      function productivityForm(f, v) {
+        switch (f.id) {
+          case "goalForm":
+            storeGoal(v);
+            break;
+          case "reflect":
+            save((d) => {
+              const current = reviewFor(d, reviewKind);
+              if (current) current.note = v.note.trim();
+              else
+                d.productivity.reviews.push({
+                  id: uid(),
+                  day: today(),
+                  kind: reviewKind,
+                  note: v.note.trim(),
+                });
+            });
+            break;
+          case "actual":
+            check(+v.minutes * 60000 <= gapMs);
+            finishPhase(+v.minutes * 60000, false);
+            break;
+          case "clockForm":
+            save((d) => {
+              const p = d.productivity.prefs;
+              for (const k of Object.keys(p))
+                p[k] = typeof p[k] === "boolean" ? !!v[k] : Number(v[k]);
+            });
+            break;
+          default:
+            return false;
+        }
+        pop.close();
+        render(true);
+        return true;
+      }
+      /* == RESPONSIVE NAVIGATION == */
+      const extraItems = ["Habits", "Exams", "Goals", "Rewards", "Settings"];
+      const navIcons = {
+        Home: "house",
+        "My Day": "calendar-days",
+        Studies: "library-big",
+        Focus: "timer",
+        Habits: "flame",
+        Exams: "clipboard-list",
+        Goals: "target",
+        Rewards: "trophy",
+        Settings: "settings",
+        More: "menu",
+      };
+      const navButton = (a) => btn(a, a, navIcons[a], page === a ? "active" : "");
+      const extraNav = () =>
+        extraItems.map(navButton).join("") + (db.pin ? btn("lock", "Lock", "lock-keyhole") : "");
+      function navigation() {
+        return (
+          "<nav>" +
+          brand +
+          ["Home", "My Day", "Focus", "Studies"].map(navButton).join("") +
+          '<div class="extra">' +
+          extraNav() +
+          '</div><div class="more">' +
+          navButton("More") +
+          "</div></nav>"
+        );
+      }
+      function summaryCard() {
+        const s = stats();
+        return (
+          levelCard(s) +
+          '<div class="row">' +
+          btn("Habits", "Consistency · " + s.runs[8].current + " days", "flame") +
+          btn("Goals", "My goals", "target") +
+          btn("Rewards", "Rewards", "trophy") +
+          "</div>"
+        );
+      }
+      /* == FEEDBACK AND RESOURCE LINKS == */
+      function physicsResource() {
+        return (
+          '<a class="resource card accentline" href="https://arbazx1407.github.io/azz1427/" target="_blank" rel="noopener noreferrer">' +
+          icon("book-open") +
+          " <b>HY Notes &amp; Papers</b><p>Physics ke notes aur practice papers yahaan dekho.</p></a>"
+        );
+      }
+      function emptyMessage(msg, iconName) {
+        return (
+          '<div class="empty">' +
+          icon(iconName) +
+          "<b>" +
+          (iconName === "timer" ? "Focus history" : "My goals") +
+          "</b><small>" +
+          msg +
+          "</small></div>"
+        );
+      }
+      let lastView = "",
+        tickAction = "";
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      /* == UI KIT V1: TICK MORPH AND CARD ENTRY == */
+      function decorate() {
+        const view = page + tab + filter + term;
+        if (view !== lastView && !reduced.matches) {
+          document.querySelectorAll("main .card").forEach((c, i) => {
+            c.style.setProperty("--order", Math.min(i, 6));
+            c.classList.add("enterCard");
+          });
+        }
+        lastView = view;
+        for (const b of document.querySelectorAll("button[data-a]")) {
+          const key = b.dataset.a;
+          if (!/^(toggle|step|habit):/.test(key)) continue;
+          const on = b.classList.contains("good");
+          const label = b.textContent.trim();
+          const name = b.closest(".item")?.querySelector("b")?.textContent || label;
+          if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", name);
+          b.setAttribute("aria-pressed", String(on));
+          if (key.startsWith("step:")) {
+            const row = b.parentElement;
+            row.classList.add("row");
+            const text = document.createElement("span");
+            text.className = "grow";
+            text.textContent = label;
+            row.append(text);
+          }
+          b.className = "tick";
+          b.innerHTML =
+            '<svg viewBox="0 0 24 24"><circle class="cir" cx="12" cy="12" r="10.5" stroke="currentColor" opacity=".35"/><path class="chk" d="M7 12.5l3.2 3.2L17 9"/></svg>';
+          if (tickAction === key && !reduced.matches) {
+            b.classList.toggle("done", !on);
+            b.getBoundingClientRect();
+          }
+          b.classList.toggle("done", on);
+        }
+        tickAction = "";
+      }
+      function vibrate(level) {
+        if (
+          !reduced.matches &&
+          typeof navigator.vibrate === "function" &&
+          navigator.userActivation?.hasBeenActive
+        ) {
+          try {
+            navigator.vibrate(level ? [35, 45, 60] : 8);
+          } catch {}
+        }
+      }
+      function feedback(before, after) {
+        if (locked || !after.ready) return;
+        const a = stats(before),
+          b = stats(after);
+        if (a.xp !== b.xp) $("#xpLive").textContent = b.xp + " XP · Level " + b.level;
+        if (b.level > a.level) {
+          toast("Level " + b.level + " · " + b.title);
+          vibrate(true);
+        } else if (b.xp > a.xp || tickAction) vibrate(false);
+      }
+
       /* == PERSISTENCE == */
       let raw, db;
       try {
@@ -2055,6 +5037,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function save(change) {
         const next = structuredClone(db);
         change(next);
+        syncStages(next);
         migrate(next);
         check(
           localStorage.getItem(K) === raw,
@@ -2063,16 +5046,49 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const str = JSON.stringify(next);
         localStorage.setItem(K, str);
         raw = str;
+        const previous = db;
         db = next;
+        if (
+          !next.timer ||
+          next.sessions.length !== previous.sessions.length ||
+          (next.timer?.id === previous.timer?.id &&
+            next.timer?.startTimestamp === previous.timer?.startTimestamp)
+        )
+          feedback(previous, next);
       }
+      let toastFrame;
       function toast(msg, back) {
         clearTimeout(toastId);
+        cancelAnimationFrame(toastFrame);
+        notice.classList.remove("show");
         undo = back;
-        notice.innerHTML = esc(msg) + (back ? btn("undo", "Undo", "undo-2") : "");
+        notice.innerHTML = msg
+          ? (back ? '<span id="ring" aria-hidden="true"></span>' : "") +
+            "<b>" +
+            esc(msg) +
+            "</b>" +
+            (back ? btn("undo", "Undo", "", "flat") : "")
+          : "";
+        if (!msg) return;
+        notice.style.setProperty("--p", 1);
+        notice.getBoundingClientRect();
+        notice.classList.add("show");
+        const begin = performance.now();
+        if (back && !reduced.matches) {
+          function step(t) {
+            const p = Math.max(0, 1 - (t - begin) / 8000);
+            notice.style.setProperty("--p", p);
+            if (p > 0 && !reduced.matches) toastFrame = requestAnimationFrame(step);
+          }
+          toastFrame = requestAnimationFrame(step);
+        }
         toastId = setTimeout(() => {
-          notice.textContent = "";
           undo = null;
+          notice.classList.remove("show");
+          notice.inert = true;
+          toastId = setTimeout(() => notice.replaceChildren(), reduced.matches ? 0 : 320);
         }, 8000);
+        notice.inert = false;
       }
       function fail(e) {
         if (pop.open) pop.querySelector("output").textContent = e.message;
@@ -2083,6 +5099,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const mq = matchMedia("(prefers-color-scheme: dark)");
       function theme(p = db.profile) {
         const el = document.documentElement;
+        el.dataset.a = p.accent.toLowerCase();
         el.dataset.mode = p.theme === "Auto" ? (mq.matches ? "Dark" : "Light") : p.theme;
         const a = p.accent.toLowerCase();
         el.style.setProperty("--accent", "var(--" + a + ")");
@@ -2253,31 +5270,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const empty =
         "<p>Abhi koi study task nahi hai. Pehla task add karo.</p>" +
         btn("add", "Add activity", "plus");
-      const elapsed = (t) =>
-        Math.min(
-          1500000,
-          t.accumulatedMs + (t.startTimestamp ? Math.max(0, Date.now() - t.startTimestamp) : 0),
-        );
-      function focus() {
-        const t = db.timer;
-        return (
-          '<div class="card"><div class="tag">' +
-          icon("timer") +
-          ' Quick focus</div><strong id="timer" class="stat">25:00</strong><div class="row">' +
-          (!t
-            ? btn("start", "Start", "play", "primary")
-            : recovery
-              ? btn("recover", "Review interrupted session")
-              : btn(
-                  "pause",
-                  t.startTimestamp ? "Pause" : "Resume",
-                  t.startTimestamp ? "pause" : "play",
-                ) + btn("recover", "Finish")) +
-          "</div></div>"
-        );
-      }
-
-      /* == DASHBOARD == */
       function home() {
         const p = db.profile,
           d = today(),
@@ -2321,8 +5313,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           '" max="' +
           (list.length || 1) +
           '"></progress><p>' +
-          db.events.filter((e) => date(new Date(e.at)) === d).length * 10 +
-          ' task XP today</p></div><div class="card"><small>Focus · ' +
+          stats().todayXP +
+          ' XP today</p></div><div class="card"><small>Focus · ' +
           (db.days[d] ? p.holidayTarget : p.schoolTarget) +
           'h target</small><b class="stat">' +
           Math.floor(total / 60000) +
@@ -2345,11 +5337,16 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 " · " +
                 t.subject +
                 "</small></div>" +
+                (!done(t) && !["Personal", "PW"].includes(t.subject)
+                  ? btn("linkFocus:" + t.id, "Focus", "timer", "flat")
+                  : "") +
                 btn("edit:" + t.id, "Edit", "pencil", "flat") +
                 "</div>",
             )
             .join("") || empty) +
-          "</section><p>Roz thoda progress bhi progress hai.</p>"
+          "</section>" +
+          summaryCard() +
+          "<p>Roz thoda progress bhi progress hai.</p>"
         );
       }
 
@@ -2440,14 +5437,155 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               b.classList.toggle("current", !n.hidden && b.dataset.start <= m && m < b.dataset.end),
             );
         }
-        const el = $("#timer");
-        if (el && db.timer) {
-          const s = Math.ceil((1500000 - elapsed(db.timer)) / 1000);
-          el.textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+        showClock();
+      }
+      /* == PREFERENCES AND NAVIGATION == */
+      /* == F1 PAPER BANK V1 • INDEPENDENT OF PERSONAL BACKUPS == */
+      const seedURL = "/studysaathi/data/papers.json";
+      const bankKey = "StudySaathi.paperBank.1";
+      const seedLimit = 3000000;
+      function validateBank(bank) {
+        const verify = (ok, msg) => check(ok, "Paper bank · " + msg);
+        verify(
+          plain(bank) &&
+            bank.schemaVersion === 1 &&
+            Array.isArray(bank.papers) &&
+            bank.papers.length,
+          "Expected schemaVersion 1 and papers",
+        );
+        const ids = new Set();
+        for (const paper of bank.papers) {
+          verify(
+            plain(paper) &&
+              shortText(paper.id) &&
+              !ids.has(paper.id) &&
+              shortText(paper.title, 250) &&
+              shortText(paper.subject) &&
+              Array.isArray(paper.questions) &&
+              paper.questions.length,
+            "Invalid or duplicate paper",
+          );
+          ids.add(paper.id);
+          const questions = new Set();
+          for (const q of paper.questions) {
+            verify(
+              plain(q) &&
+                shortText(q.id) &&
+                !questions.has(q.id) &&
+                shortText(q.chapter, 200) &&
+                shortText(q.prompt, 8000),
+              "Invalid question in " + paper.id,
+            );
+            questions.add(q.id);
+            const valid =
+              q.type === "mcq"
+                ? Array.isArray(q.options) &&
+                  range(q.options.length, 2, 10) &&
+                  q.options.every((x) => shortText(x, 2000)) &&
+                  range(q.answerIndex, 0, q.options.length - 1)
+                : q.type === "short" &&
+                  Array.isArray(q.answers) &&
+                  q.answers.length > 0 &&
+                  q.answers.every((x) => shortText(x, 4000));
+            verify(valid, "Check answer key for " + q.id);
+            verify(
+              q.explanation === undefined || shortText(q.explanation, 8000),
+              "Invalid explanation",
+            );
+          }
+        }
+        return bank;
+      }
+      function readBank() {
+        const raw = localStorage.getItem(bankKey);
+        return raw ? validateBank(JSON.parse(raw)) : null;
+      }
+      function bankCount(data) {
+        return (
+          data.papers.length +
+          " papers · " +
+          data.papers.reduce((n, p) => n + p.questions.length, 0) +
+          " questions"
+        );
+      }
+      function bankSettings() {
+        let status = "No paper bank saved.";
+        try {
+          const bank = readBank();
+          if (bank) status = bankCount(bank);
+        } catch {
+          status = "Invalid cache. Import again.";
+        }
+        return (
+          '<section class="card"><h3>Paper Practice · Question bank</h3><p>' +
+          status +
+          "</p>" +
+          btn("bank", "Fetch published bank", "download") +
+          '<label>Import local bank JSON<input type="file" accept=".json,application/json" id="bankFile"></label>' +
+          "<small>Public study material · Stored separately from personal backups.</small></section>"
+        );
+      }
+      let bankBusy = false;
+      async function importBank(file) {
+        if (bankBusy || locked || page !== "Settings") return;
+        bankBusy = true;
+        const button = $('[data-a="bank"]');
+        button.disabled = true;
+        button.classList.add("loading");
+        try {
+          let raw;
+          if (file) {
+            check(file.size <= seedLimit, "Paper bank exceeds 3 MB");
+            raw = await file.text();
+          } else {
+            const abort = new AbortController();
+            const timeout = setTimeout(() => abort.abort(), 15000);
+            try {
+              const response = await fetch(seedURL, {
+                cache: "no-store",
+                redirect: "error",
+                signal: abort.signal,
+                credentials: "omit",
+              });
+              check(
+                response.ok,
+                "Paper bank unavailable (" + response.status + "). Existing bank unchanged.",
+              );
+              raw = await response.text();
+            } finally {
+              clearTimeout(timeout);
+            }
+          }
+          check(new Blob([raw]).size <= seedLimit, "Paper bank exceeds 3 MB");
+          const bank = validateBank(JSON.parse(raw));
+          if (
+            locked ||
+            !button.isConnected ||
+            !confirm(bankCount(bank) + " · Replace the saved question bank?")
+          )
+            return;
+          localStorage.setItem(bankKey, JSON.stringify(bank));
+          button.closest("section").querySelector("p").textContent = bankCount(bank);
+          toast("Question bank saved");
+        } catch (e) {
+          if (!locked)
+            toast(
+              e.name === "SyntaxError" ? "Invalid paper JSON. Existing bank unchanged." : e.message,
+            );
+        } finally {
+          button.disabled = false;
+          button.classList.remove("loading");
+          bankBusy = false;
         }
       }
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "bankFile" && e.target.files.length) {
+          const file = e.target.files[0];
+          e.target.value = "";
+          importBank(file);
+        }
+      });
 
-      /* == PREFERENCES AND NAVIGATION == */
       function settings() {
         return (
           '<h1>Settings</h1><form class="card" id="prefs">' +
@@ -2458,7 +5596,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("export", "Export JSON", "download") +
           "</div><p>Backup mein personal data hai. File safe rakho.</p>" +
           restore +
-          "</section>"
+          "</section>" +
+          bankSettings()
         );
       }
       function render(keep = false) {
@@ -2480,31 +5619,22 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           return;
         }
         app.innerHTML =
-          "<nav>" +
-          brand +
-          ["Home", "My Day", "Studies", "Exams", "Settings"]
-            .map((a, i) =>
-              btn(
-                a,
-                a,
-                ["house", "calendar-days", "library-big", "clipboard-list", "settings"][i],
-                page === a ? "active" : "",
-              ),
-            )
-            .join("") +
-          (db.pin ? btn("lock", "Lock", "lock-keyhole") : "") +
-          "</nav><main>" +
-          (page === "Home"
-            ? home()
-            : page === "My Day"
-              ? timeline()
-              : page === "Studies"
-                ? studies()
-                : page === "Exams"
-                  ? exams()
-                  : settings()) +
+          navigation() +
+          "<main>" +
+          {
+            Home: home,
+            "My Day": timeline,
+            Focus: focusRoom,
+            Studies: studies,
+            Habits: habitView,
+            Exams: exams,
+            Goals: goalView,
+            Rewards: rewardView,
+            Settings: settings,
+          }[page]() +
           "</main>";
         pulse();
+        decorate();
         if ($("#scroll"))
           $("#scroll").scrollTop =
             keep && scroll != null
@@ -2520,6 +5650,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return null;
       }
       function editor(t, start) {
+        check(!t || !activeLink(t.id), "Pause your linked focus session first.");
         const d = t?.day || (page === "Home" ? today() : day),
           s =
             start ??
@@ -2662,7 +5793,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         data.pin = null;
         const payload = {
           appName: "StudySaathi",
-          schemaVersion: 2,
+          schemaVersion: 3,
           backupId: uid(),
           exportedAt: new Date().toISOString(),
           data,
@@ -2685,7 +5816,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const { payload, checksum } = JSON.parse(await file.text());
         check(
           payload?.appName === "StudySaathi" &&
-            [1, 2].includes(payload.schemaVersion) &&
+            [1, 2, 3].includes(payload.schemaVersion) &&
             payload.data?.schemaVersion === payload.schemaVersion &&
             id(payload.backupId) &&
             Number.isFinite(Date.parse(payload.exportedAt)) &&
@@ -2751,8 +5882,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const f = e.target,
           v = Object.fromEntries(new FormData(f)),
           b = e.submitter;
-        if (b) b.disabled = true;
+        if (b) {
+          b.disabled = true;
+          b.classList.add("loading");
+        }
         try {
+          if (productivityForm(f, v)) return;
           switch (f.id) {
             case "tune":
               preview(proposal.first, proposal.week, {
@@ -2836,12 +5971,15 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           fail(x);
         } finally {
           busy = false;
-          if (b) b.disabled = false;
+          if (b) {
+            b.disabled = false;
+            b.classList.remove("loading");
+          }
         }
       });
       let suppress = 0;
       document.addEventListener("click", async (e) => {
-        const b = e.target.closest("[data-a]");
+        const b = e.target.closest("button[data-a]");
         if (!b || busy || (Date.now() < suppress && b.classList.contains("grip"))) return;
         const [a, k] = b.dataset.a.split(":");
         try {
@@ -2868,6 +6006,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             return;
           }
           if (locked) return;
+          if (pop.open && ["Habits", "Goals", "Rewards", "Settings", "Exams"].includes(a))
+            pop.close();
+          tickAction = ["toggle", "habit", "stage", "step"].includes(a) ? b.dataset.a : "";
+          if (a === "bank") {
+            await importBank();
+            return;
+          }
+          if (productivityAction(a, k)) return;
           if (academicAction(a, k)) return;
           switch (a) {
             case "Home":
@@ -2952,71 +6098,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             case "export":
               await backup();
               return;
-            case "start":
-              save((d) => {
-                check(!d.timer);
-                d.timer = { id: uid(), startTimestamp: Date.now(), accumulatedMs: 0 };
-              });
-              recovery = false;
-              break;
-            case "pause":
-              save((d) => {
-                const t = d.timer;
-                t.accumulatedMs = elapsed(t);
-                t.startTimestamp = t.startTimestamp ? null : Date.now();
-              });
-              break;
-            case "recover": {
-              if (db.timer.startTimestamp && !recovery)
-                save((d) => {
-                  d.timer.accumulatedMs = elapsed(d.timer);
-                  d.timer.startTimestamp = null;
-                });
-              const t = db.timer,
-                n = elapsed(t);
-              render(true);
-              modal(
-                "Review focus",
-                "<p>Elapsed estimate " +
-                  Math.floor(n / 60000) +
-                  " min · Checkpoint " +
-                  Math.floor(t.accumulatedMs / 60000) +
-                  ' min. Sirf actual study time save karo.</p><div class="row">' +
-                  (n < 1500000 ? btn("resume", "Resume") : "") +
-                  btn("record", "Save elapsed") +
-                  btn("partial", "Save checkpoint") +
-                  btn("discard", "Discard") +
-                  "</div>",
-              );
-              return;
-            }
-            case "resume":
-              save((d) => {
-                d.timer.accumulatedMs = elapsed(d.timer);
-                d.timer.startTimestamp = Date.now();
-              });
-              recovery = false;
-              pop.close();
-              break;
-            case "record":
-            case "partial":
-            case "discard":
-              save((d) => {
-                const t = d.timer,
-                  ms = a === "record" ? elapsed(t) : t.accumulatedMs;
-                if (a !== "discard" && ms) d.sessions.push({ id: t.id, day: today(), ms });
-                d.timer = null;
-              });
-              pop.close();
-              recovery = false;
-              break;
           }
           render();
         } catch (x) {
           fail(x);
         }
       });
-
       /* == DRAG RESCHEDULING == */
       function moveDrag() {
         if (!drag?.active) return;
@@ -3039,7 +6126,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       }
       document.addEventListener("pointerdown", (e) => {
         const b = e.target.closest(".grip");
-        if (!b || drag) return;
+        if (!b || drag || activeLink(b.dataset.id)) return;
         b.setPointerCapture(e.pointerId);
         const el = b.parentElement,
           g = (drag = {
@@ -3116,6 +6203,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           true,
         );
       document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          try {
+            checkpoint();
+          } catch (e) {
+            fail(e);
+          }
+        } else driveClock();
         if (document.hidden && db.pin && db.profile.delay === "0") lock();
         idle();
         pulse();
@@ -3125,6 +6219,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       });
       setInterval(() => {
         idle();
+        driveClock();
         pulse();
         if (today() !== activeDate && !pop.open && !drag) {
           activeDate = today();
@@ -3132,23 +6227,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
       }, 1000);
       setInterval(() => {
-        if (
-          db.timer?.startTimestamp &&
-          !recovery &&
-          !locked &&
-          !pop.open &&
-          elapsed(db.timer) < 1500000
-        ) {
+        if (!locked && !pop.open)
           try {
-            save((d) => {
-              const t = d.timer;
-              t.accumulatedMs = elapsed(t);
-              t.startTimestamp = Date.now();
-            });
+            checkpoint();
           } catch (e) {
             fail(e);
           }
-        }
       }, 15000);
       render();
       if (!db.ready && db.step && db.step < 5) {
