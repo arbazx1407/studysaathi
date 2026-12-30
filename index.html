@@ -2179,6 +2179,7 @@ nav button.active{position:relative}
 nav button.active::after{content:"";position:absolute;left:20%;right:20%;bottom:6px;height:3px;border-radius:2px;background:currentColor;animation:pillin var(--d2,200ms) cubic-bezier(.22,1,.36,1) both}
 @keyframes pillin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.stage img,#cf i,main,nav button.active::after{animation:none!important}}
+.hm i.fz{outline:2px solid #38bdf8;outline-offset:-2px;border-radius:3px}
 @media print{nav,button,#toast,.no-print{display:none!important}main{animation:none}.card{box-shadow:none;break-inside:avoid}
 body.printing-parent nav,body.printing-parent button,body.printing-parent .spread{display:none!important}body.printing-parent .card:not(#parentsum){display:none!important}body.printing-parent #parentsum{display:block!important;break-inside:avoid;border:1px solid #ccc;padding:16px}}
 @media(max-width:560px){.bento{grid-template-columns:1fr 1fr}.gwrap{width:180px;height:180px}.gdisc{width:100px;height:100px}.gdisc b{font-size:23px}}
@@ -6518,7 +6519,8 @@ function heatHTML() {
       const day = addDays(start, c * 7 + r);
       const v = day > today() ? -1 : dayScore(day);
       const st = v < 0 ? "" : v < 0.5 ? "" : v < 2 ? "v1" : v < 3.5 ? "v2" : v < 5.5 ? "v3" : "v4";
-      h += '<i class="' + st + '"></i>';
+      const fz = ((db.frz && db.frz.days) || []).includes(day);
+      h += '<i class="' + st + (fz ? " fz" : "") + '"' + (fz ? ' title="❄ frozen"' : "") + "></i>";
     }
   }
   return h + "</div><p class='gsub'>" + start + " → " + today() + " · focus hrs + tasks + habits</p></div>";
@@ -6778,7 +6780,8 @@ function shareCard() {
 function wellCard() {
   const w0 = db.well.days[today()] || { w: 0, s: 0, m: 0 };
   const moods = ["😞", "😐", "🙂", "😄", "🤩"];
-  return '<div class="card"><span class="tag">Wellness today</span><div class="row"><b class="tnum">💧 ' + w0.w + '/8</b>' + btn("wel:w+", "+", "", "") + btn("wel:w-", "−", "", "flat") + '<span class="grow"></span><b class="tnum">😴 ' + w0.s + 'h</b>' + btn("wel:s+", "+", "", "") + btn("wel:s-", "−", "", "flat") + '</div><div class="row" style="margin-top:8px">' + moods.map((m, i) => btn("wel:m" + (i + 1), m, "", w0.m === i + 1 ? "chip on" : "chip")).join("") + '</div></div>';
+  const dots = [6, 5, 4, 3, 2, 1, 0].map((i) => { const d0 = addDays(today(), -i), wx = db.well.days[d0]; const on = wx && (wx.w >= 6 || wx.s >= 6 || wx.m >= 3); return '<i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;background:' + (on ? "var(--accent,#7c3aed)" : "rgba(128,128,160,.25)") + '" title="' + d0.slice(5) + '"></i>'; }).join("");
+  return '<div class="card"><span class="tag">Wellness today</span><div style="margin-bottom:6px">' + dots + " <small>7-din wellness</small></div>" + '<div class="row"><b class="tnum">💧 ' + w0.w + '/8</b>' + btn("wel:w+", "+", "", "") + btn("wel:w-", "−", "", "flat") + '<span class="grow"></span><b class="tnum">😴 ' + w0.s + 'h</b>' + btn("wel:s+", "+", "", "") + btn("wel:s-", "−", "", "flat") + '</div><div class="row" style="margin-top:8px">' + moods.map((m, i) => btn("wel:m" + (i + 1), m, "", w0.m === i + 1 ? "chip on" : "chip")).join("") + '</div></div>';
 }
 function affirmCard() {
   let best = null, bs = 0;
@@ -6814,6 +6817,20 @@ const HASHMAP = { "#focus": "Focus", "#day": "My Day", "#practice": "Practice", 
 function routeHash() { const m = HASHMAP[location.hash]; if (m && db.ready && !locked) { page = m; render(true); } }
 window.addEventListener("hashchange", routeHash);
 try { hi = localStorage.getItem("ss-lang") === "hi"; } catch (e) { }
+      // auto-consume one freeze token for a single missed day (cap 3 uses)
+      setTimeout(() => {
+        try {
+          if (!db.ready || locked || !db.frz) return;
+          const yd = addDays(today(), -1);
+          if (db.frz.days.includes(yd)) return;
+          if (dayScore(yd) >= 0.5) return;
+          const pd = addDays(today(), -2);
+          if (dayScore(pd) < 0.5) return;
+          if (db.frz.used >= 3) return;
+          save((d) => { d.frz.days.push(yd); d.frz.used++; });
+          toast("❄ Streak freeze auto-use hua (" + yd.slice(5) + ") — streak safe");
+        } catch (e) { }
+      }, 1500);
 routeHash();
 setInterval(() => {
   if (!db.ready || locked) return;
