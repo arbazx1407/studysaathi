@@ -2210,6 +2210,8 @@ input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#
 /* ===== v33 companion stage: motion states ===== */
 .cstage{position:relative;width:150px;margin:0 auto 6px}
 .cstage .stage{width:100%}
+.cstage canvas.c3d{position:relative;z-index:2;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.cstage canvas.c3d:active{cursor:grabbing}
 .cstage img{width:100%;height:auto;display:block;margin:0 auto;position:relative;z-index:2;animation:bob 3s ease-in-out infinite;transform-origin:50% 92%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 .cstage .halo{position:absolute;left:50%;top:52%;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--ice,#67e8f9) 0%,transparent 68%);opacity:.22;animation:zenpulse 3s ease-in-out infinite}
 .cstage.sk .halo{background:radial-gradient(circle,var(--bone,#fbbf24) 0%,transparent 68%)}
@@ -5855,9 +5857,18 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           btn("lang:1", "हिंदी nav", "", hi ? "chip on" : "chip") +
           "</div><p><small>हिंदी mode me nav buttons Devanagari me dikhenge.</small></p></section>" +
           lookCard() +
+          model3dRow() +
           bankSettings()
         );
       }
+function model3dRow() {
+  return '<section class="card"><h3>\u{1F9CD} 3D companions</h3>' +
+    "<p><small>Guru aur Skelly ke <b>live 3D models</b>: ungli/mouse se ghumaao, pinch ya scroll se zoom, tap = poke (react karte hain), double-tap = spin. Band karne par 2D art chalega (purane phones ke liye fast).</small></p>" +
+    '<div class="row">' + btn("ui:3d:on", "3D models ON", "sparkles", ss3dOn ? "chip on" : "chip") +
+    btn("ui:3d:off", "2D art", "sun-moon", ss3dOn ? "chip" : "chip on") +
+    btn("ui:3d:poke", "Poke karo", "plus", "") + "</div></section>";
+}
+
       function lookCard() {
         const presets = [["#8b5cf6","Violet"],["#0f6b5b","PacBuck"],["#00b4f0","Cyan"],["#f43f5e","Rose"],["#f59e0b","Sunset"],["#22c55e","Neon Green"]];
         return '<section class="card"><h3>🎨 Look & feel</h3>' +
@@ -5910,6 +5921,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           "</main>" + rail() + bottomNav() + tourCard();
         pulse();
         decorate();
+        mountStages();
         if ($("#scroll"))
           $("#scroll").scrollTop =
             keep && scroll != null
@@ -6317,12 +6329,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             if (!qz || qz.sel != null) return;
             qz.sel = +k;
             if (qz.sel === qz.qs[qz.i][3]) qz.score++; else qz.wrong.push(qz.i);
+            try { const okc = qz.sel === qz.qs[qz.i][3]; SS3D.list.forEach((ix) => { if (ix && ix.alive) SS3D.emote(ix, okc ? "cheer" : "sad"); SS3D.say(ix, 1200); }); } catch (e) { }
             render(true); return;
           }
           case "qznext": {
             if (!qz) return;
             if (qz.i + 1 < qz.qs.length) { qz.i++; qz.sel = null; }
-            else { const secs = Math.round((Date.now() - (qz.t0 || Date.now())) / 1000); const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length, s: secs, w: qz.wrong.map((i) => qz.qs[i][1].slice(0, 60)) }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) confetti(); toast(qz.ch + " · " + r.score + "/" + r.total + " · " + Math.floor(secs / 60) + "m " + (secs % 60) + "s"); qz = null; }
+            else { const secs = Math.round((Date.now() - (qz.t0 || Date.now())) / 1000); const r = { day: today(), ch: qz.ch, score: qz.score, total: qz.qs.length, s: secs, w: qz.wrong.map((i) => qz.qs[i][1].slice(0, 60)) }; save((d) => { d.practice.quiz.push(r); }); if (r.score === r.total) { confetti(); ssCheer("cheer"); } toast(qz.ch + " · " + r.score + "/" + r.total + " · " + Math.floor(secs / 60) + "m " + (secs % 60) + "s"); qz = null; }
             render(true); return;
           }
           case "cflip": qzFlip = !qzFlip; render(true); return;
@@ -6463,6 +6476,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
           case "pal": openPal(); return;
           case "ui": {
+            if (k === "3d") {
+              const v = b.dataset.a.split(":")[2];
+              if (v === "poke") { const w0 = stages.g || stages.s; if (w0) { SS3D.poke(w0); SS3D.say(w0, 1600); } else { toast("Pehle Guru ya Skelly page kholo"); } return; }
+              ss3dOn = v !== "off";
+              try { localStorage.setItem("ss-3d", ss3dOn ? "1" : "0"); } catch (e) { }
+              render(); return;
+            }
             const parts = b.dataset.a.split(":");
             const what = parts[1], val = parts.slice(2).join(":");
             if (what === "hex") { ui.hex = val || ""; }
@@ -6730,14 +6750,689 @@ function practice0() { return { quiz: [], cards: [], doubts: [], cseed: 0 }; }
 function dial(w) { const L = DIAL[w], i = db.say[w] % L.length; save((d) => { d.say[w]++; }); return L[i]; }
 function stageImg(src, alt, px) { return '<div class="stage" style="width:' + px + 'px"><img src="' + src + '" alt="' + alt + '"></div>'; }
 const MINS = (t) => { const p = String(t || "0:0").split(":"); return (+p[0]) * 60 + (+p[1] || 0); };
+/* ===== SS3D — offline software 3D engine (v35) : rigged living companions ===== */
+const SS3D = (function () {
+  "use strict";
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  /* ---------- mesh builders: return {v:[[x,y,z]..], f:[[i,j,k]..]} ---------- */
+  function sphere(r, seg, rings, opt) {
+    const o = opt || {}, tl = o.tl == null ? TAU : o.tl, ts = o.ts || 0, pl = o.pl == null ? Math.PI : o.pl, ps = o.ps || 0;
+    const v = [], f = [];
+    for (let i = 0; i <= rings; i++) {
+      const ph = ps + (pl * i) / rings, sp = Math.sin(ph), cp = Math.cos(ph);
+      for (let j = 0; j <= seg; j++) {
+        const th = ts + (tl * j) / seg;
+        v.push([r * sp * Math.cos(th), r * cp, r * sp * Math.sin(th)]);
+      }
+    }
+    for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+      const a = i * (seg + 1) + j, b = a + seg + 1;
+      if (i !== 0 || ps !== 0) f.push([a, b, a + 1]);
+      if (i !== rings - 1 || ps + pl !== Math.PI) f.push([a + 1, b, b + 1]);
+    }
+    return { v, f };
+  }
+  function box(w, h, d) {
+    const x = w / 2, y = h / 2, z = d / 2;
+    const v = [[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+    const f = [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+    return { v, f };
+  }
+  function cyl(rt, rb, h, seg, cap) {
+    const v = [], f = [], y0 = -h / 2, y1 = h / 2;
+    for (let j = 0; j <= seg; j++) {
+      const th = (TAU * j) / seg, c = Math.cos(th), s = Math.sin(th);
+      v.push([rt * c, y1, rt * s]); v.push([rb * c, y0, rb * s]);
+    }
+    for (let j = 0; j < seg; j++) {
+      const a = j * 2, b = a + 1, c = a + 2, d = a + 3;
+      f.push([a, b, d]); f.push([a, d, c]);
+    }
+    if (cap !== false) {
+      const t = v.length; v.push([0, y1, 0]);
+      for (let j = 0; j < seg; j++) f.push([t, j * 2, j * 2 + 2]);
+      const btm = v.length; v.push([0, y0, 0]);
+      for (let j = 0; j < seg; j++) f.push([btm, j * 2 + 3, j * 2 + 1]);
+    }
+    return { v, f };
+  }
+  function capsule(r, len, seg, rings) {
+    const a = sphere(r, seg, rings, { pl: Math.PI / 2 }), b = sphere(r, seg, rings, { pl: Math.PI / 2, ps: Math.PI / 2 });
+    const v = a.v.concat(b.v.map((p) => [p[0], p[1] + len, p[2]]));
+    const f = a.f.concat(b.f.map((t) => [t[0] + a.v.length, t[1] + a.v.length, t[2] + a.v.length]));
+    const off = a.v.length;
+    for (let j = 0; j < seg; j++) {
+      const ring = rings, a0 = (ring - 1) * (seg + 1) + j, a1 = a0 + 1;
+      const b0 = off + j, b1 = off + j + 1;
+      f.push([a0, b0, b1]); f.push([a0, b1, a1]);
+    }
+    const mid = cyl(r, r, len, seg, false);
+    const mv = v.length;
+    mid.v.forEach((p) => v.push([p[0], p[1] + len / 2, p[2]]));
+    mid.f.forEach((t) => f.push([t[0] + mv, t[1] + mv, t[2] + mv]));
+    return { v, f };
+  }
+  function halfTorus(R, r, segT, segR) {
+    const v = [], f = [];
+    for (let i = 0; i <= segT; i++) {
+      const u = (Math.PI * i) / segT, cu = Math.cos(u), su = Math.sin(u);
+      for (let j = 0; j <= segR; j++) {
+        const w = (TAU * j) / segR, cw = Math.cos(w);
+        const rr = R + r * cw;
+        v.push([rr * cu, r * Math.sin(w), rr * su]);
+      }
+    }
+    for (let i = 0; i < segT; i++) for (let j = 0; j < segR; j++) {
+      const a = i * (segR + 1) + j, b = a + segR + 1;
+      f.push([a, b, a + 1]); f.push([a + 1, b, b + 1]);
+    }
+    return { v, f };
+  }
+  function capsuleD(r, len, seg, rings) {
+    const c = capsule(r, len, seg, rings);
+    c.v = c.v.map((p) => [p[0], -p[1], p[2]]);
+    return c;
+  }
+  function octa(r) {
+    const v = [[0, r, 0], [0, -r, 0], [r, 0, 0], [-r, 0, 0], [0, 0, r], [0, 0, -r]];
+    const f = [[0,2,4],[0,4,3],[0,3,5],[0,5,2],[1,4,2],[1,3,4],[1,5,3],[1,2,5]];
+    return { v, f };
+  }
+  function cone(r, h, seg) { return cyl(0.0001, r, h, seg, true); }
+
+  /* ---------- math (row-major 4x4) ---------- */
+  function ident() { return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+  function mul(a, b) {
+    const o = new Array(16);
+    for (let i = 0; i < 4; i++) {
+      const a0 = a[i*4], a1 = a[i*4+1], a2 = a[i*4+2], a3 = a[i*4+3];
+      o[i*4]   = a0*b[0]  + a1*b[4]  + a2*b[8]  + a3*b[12];
+      o[i*4+1] = a0*b[1]  + a1*b[5]  + a2*b[9]  + a3*b[13];
+      o[i*4+2] = a0*b[2]  + a1*b[6]  + a2*b[10] + a3*b[14];
+      o[i*4+3] = a0*b[3]  + a1*b[7]  + a2*b[11] + a3*b[15];
+    }
+    return o;
+  }
+  function trs(t, r, s) {
+    const cx = Math.cos(r[0]), sx = Math.sin(r[0]), cy = Math.cos(r[1]), sy = Math.sin(r[1]), cz = Math.cos(r[2]), sz = Math.sin(r[2]);
+    const R = [
+      cy*cz + sy*sx*sz, cz*sy*sx - cy*sz, cx*sy,
+      cx*sz, cx*cz, -sx,
+      -cz*sy + cy*sx*sz, cy*cz*sx + sy*sz, cx*cy
+    ];
+    return [
+      R[0]*s[0], R[1]*s[1], R[2]*s[2], t[0],
+      R[3]*s[0], R[4]*s[1], R[5]*s[2], t[1],
+      R[6]*s[0], R[7]*s[1], R[8]*s[2], t[2],
+      0, 0, 0, 1
+    ];
+  }
+  function xf(m, p) {
+    return [
+      m[0]*p[0] + m[1]*p[1] + m[2]*p[2] + m[3],
+      m[4]*p[0] + m[5]*p[1] + m[6]*p[2] + m[7],
+      m[8]*p[0] + m[9]*p[1] + m[10]*p[2] + m[11]
+    ];
+  }
+  function rotOnly(m, p) {
+    return [m[0]*p[0] + m[1]*p[1] + m[2]*p[2], m[4]*p[0] + m[5]*p[1] + m[6]*p[2], m[8]*p[0] + m[9]*p[1] + m[10]*p[2]];
+  }
+  const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const len = (a) => Math.sqrt(a[0]*a[0] + a[1]*a[1] + a[2]*a[2]);
+  const nrm = (a) => { const l = len(a) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+
+  /* ---------- materials ---------- */
+  const MAT = {
+    bone:  { col: [236, 230, 210], shin: 26, rim: [251, 191, 36], rimK: 0.55, amb: 0.34 },
+    bone2: { col: [214, 206, 186], shin: 18, rim: [251, 191, 36], rimK: 0.4, amb: 0.32 },
+    dark:  { col: [26, 24, 38], shin: 8, rim: [120, 200, 255], rimK: 0.5, amb: 0.5 },
+    eye:   { col: [140, 240, 255], shin: 60, rim: [180, 250, 255], rimK: 0.8, amb: 1.0, emis: [110, 225, 255] },
+    robe:  { col: [92, 76, 196], shin: 14, rim: [103, 232, 249], rimK: 0.6, amb: 0.32 },
+    robe2: { col: [62, 52, 148], shin: 10, rim: [103, 232, 249], rimK: 0.45, amb: 0.3 },
+    face:  { col: [206, 214, 246], shin: 20, rim: [103, 232, 249], rimK: 0.5, amb: 0.36 },
+    ice:   { col: [170, 238, 255], shin: 90, rim: [220, 250, 255], rimK: 1.0, amb: 0.75, emis: [90, 200, 240] },
+    gold:  { col: [240, 190, 90], shin: 70, rim: [255, 225, 150], rimK: 0.9, amb: 0.5, emis: [120, 80, 20] },
+    wood:  { col: [120, 84, 54], shin: 10, rim: [251, 191, 36], rimK: 0.3, amb: 0.34 },
+    paper: { col: [238, 236, 226], shin: 8, rim: [160, 200, 255], rimK: 0.3, amb: 0.4 }
+  };
+
+  /* ---------- characters (parts with hierarchy) ---------- */
+  function skellyParts() {
+    const P = [];
+    const add = (name, mesh, mat, pos, rot, scl, parent, hint) => P.push({ name, mesh, mat, pos: pos || [0,0,0], rot: rot || [0,0,0], scl: scl || [1,1,1], parent: parent || null, base: { pos: (pos || [0,0,0]).slice(), rot: (rot || [0,0,0]).slice() }, hint: hint || name });
+    add("root", sphere(0.12, 8, 5), "bone2", [0, 0, 0], null, [1, 0.8, 0.9], null, "pelvis");
+    add("iliacL", box(0.1, 0.09, 0.05), "bone2", [-0.07, 0.03, 0], [0, 0, 0.35], null, "root", "pelvis");
+    add("iliacR", box(0.1, 0.09, 0.05), "bone2", [0.07, 0.03, 0], [0, 0, -0.35], null, "root", "pelvis");
+    add("spine1", box(0.11, 0.1, 0.1), "bone", [0, 0.13, 0], null, null, "root", "body");
+    add("spine2", box(0.1, 0.1, 0.09), "bone", [0, 0.11, 0], null, null, "spine1", "body");
+    add("chest", box(0.17, 0.1, 0.12), "bone", [0, 0.13, 0], null, null, "spine2", "body");
+    for (let i = 0; i < 4; i++) {
+      const y = 0.05 - i * 0.07, s2 = 1 - i * 0.09;
+      add("ribL" + i, halfTorus(0.15 * s2, 0.017, 8, 3), "bone", [0, y, 0.012], null, [s2, 1, 1], "spine2", "body");
+      add("ribR" + i, halfTorus(0.15 * s2, 0.017, 8, 3), "bone", [0, y, 0.012], [0, Math.PI, 0], [s2, 1, 1], "spine2", "body");
+    }
+    add("sternum", box(0.045, 0.2, 0.03), "bone", [0, -0.02, 0.13], null, null, "spine2", "body");
+    add("neck", capsule(0.04, 0.08, 7, 3), "bone", [0, 0.08, 0], null, null, "chest", "neck");
+    add("skull", sphere(0.165, 12, 8), "bone", [0, 0.19, 0.01], null, [1, 1.05, 1.02], "neck", "head");
+    add("brow", box(0.18, 0.022, 0.05), "bone2", [0, 0.062, 0.115], null, null, "skull", "head");
+    add("sockL", sphere(0.055, 8, 6), "dark", [-0.063, 0.012, 0.128], null, [1, 1, 0.7], "skull", "head");
+    add("sockR", sphere(0.055, 8, 6), "dark", [0.063, 0.012, 0.128], null, [1, 1, 0.7], "skull", "head");
+    add("pupL", sphere(0.024, 6, 4), "eye", [-0.063, 0.012, 0.158], null, null, "skull", "head");
+    add("pupR", sphere(0.024, 6, 4), "eye", [0.063, 0.012, 0.158], null, null, "skull", "head");
+    add("lidL", sphere(0.058, 8, 4, { pl: Math.PI / 2 }), "bone", [-0.063, 0.012, 0.128], null, [1, 1, 0.75], "skull", "lid");
+    add("lidR", sphere(0.058, 8, 4, { pl: Math.PI / 2 }), "bone", [0.063, 0.012, 0.128], null, [1, 1, 0.75], "skull", "lid");
+    add("nose", box(0.03, 0.045, 0.04), "dark", [0, -0.04, 0.155], null, null, "skull", "head");
+    add("jaw", box(0.155, 0.05, 0.13), "bone", [0, -0.105, 0.045], null, null, "skull", "jaw");
+    add("teethU", box(0.14, 0.024, 0.026), "paper", [0, -0.078, 0.122], null, null, "skull", "jaw");
+    add("teethL", box(0.13, 0.02, 0.024), "paper", [0, -0.012, 0.052], null, null, "jaw", "jaw");
+    add("shL", sphere(0.05, 8, 6), "bone2", [-0.175, 0.035, 0], null, null, "chest", "armL");
+    add("shR", sphere(0.05, 8, 6), "bone2", [0.175, 0.035, 0], null, null, "chest", "armR");
+    add("upL", capsuleD(0.032, 0.24, 7, 3), "bone", [0, -0.01, 0], [0, 0, -0.16], null, "shL", "armL");
+    add("upR", capsuleD(0.032, 0.24, 7, 3), "bone", [0, -0.01, 0], [0, 0, 0.16], null, "shR", "armR");
+    add("elL", sphere(0.036, 7, 5), "bone2", [0, -0.25, 0], null, null, "upL", "armL");
+    add("elR", sphere(0.036, 7, 5), "bone2", [0, -0.25, 0], null, null, "upR", "armR");
+    add("foL", capsuleD(0.027, 0.21, 7, 3), "bone", [0, -0.01, 0], [0.14, 0, -0.03], null, "elL", "armL");
+    add("foR", capsuleD(0.027, 0.21, 7, 3), "bone", [0, -0.01, 0], [0.14, 0, 0.03], null, "elR", "armR");
+    add("haL", box(0.06, 0.08, 0.03), "bone2", [0, -0.24, 0], null, null, "foL", "handL");
+    add("haR", box(0.06, 0.08, 0.03), "bone2", [0, -0.24, 0], null, null, "foR", "handR");
+    add("hipL", sphere(0.05, 8, 6), "bone2", [-0.085, -0.05, 0], null, null, "root", "legL");
+    add("hipR", sphere(0.05, 8, 6), "bone2", [0.085, -0.05, 0], null, null, "root", "legR");
+    add("thL", capsuleD(0.04, 0.3, 7, 3), "bone", [0, -0.01, 0], [0, 0, 0.05], null, "hipL", "legL");
+    add("thR", capsuleD(0.04, 0.3, 7, 3), "bone", [0, -0.01, 0], [0, 0, -0.05], null, "hipR", "legR");
+    add("knL", sphere(0.04, 7, 5), "bone2", [0, -0.31, 0], null, null, "thL", "legL");
+    add("knR", sphere(0.04, 7, 5), "bone2", [0, -0.31, 0], null, null, "thR", "legR");
+    add("sh2L", capsuleD(0.031, 0.28, 7, 3), "bone", [0, -0.01, 0], null, null, "knL", "legL");
+    add("sh2R", capsuleD(0.031, 0.28, 7, 3), "bone", [0, -0.01, 0], null, null, "knR", "legR");
+    add("ftL", box(0.07, 0.04, 0.16), "bone2", [0, -0.31, 0.05], null, null, "sh2L", "legL");
+    add("ftR", box(0.07, 0.04, 0.16), "bone2", [0, -0.31, 0.05], null, null, "sh2R", "legR");
+    return P;
+  }
+  function guruParts() {
+    const P = [];
+    const add = (name, mesh, mat, pos, rot, scl, parent, hint) => P.push({ name, mesh, mat, pos: pos || [0,0,0], rot: rot || [0,0,0], scl: scl || [1,1,1], parent: parent || null, base: { pos: (pos || [0,0,0]).slice(), rot: (rot || [0,0,0]).slice() }, hint: hint || name });
+    add("robe", cyl(0.3, 0.47, 0.95, 14, false), "robe", [0, 0.48, 0], null, null, null, "body");
+    add("belt", cyl(0.315, 0.315, 0.07, 14, false), "gold", [0, 0.09, 0], null, null, "robe", "body");
+    add("torso", cyl(0.21, 0.3, 0.44, 12, false), "robe2", [0, 0.67, 0], null, null, "robe", "body");
+    add("collar", cyl(0.22, 0.17, 0.11, 12, false), "robe", [0, 0.27, 0], null, null, "torso", "body");
+    add("head", sphere(0.16, 12, 8), "face", [0, 0.17, 0.03], null, [1, 1.05, 1], "collar", "head");
+    add("hood", sphere(0.245, 14, 8, { tl: Math.PI * 1.3, ts: -Math.PI / 2 - Math.PI * 0.65 }), "robe", [0, 0.15, -0.01], null, [1, 1.02, 1.06], "collar", "head");
+    add("hoodBrim", cyl(0.238, 0.248, 0.045, 14, false), "robe2", [0, 0.045, -0.01], null, null, "hood", "head");
+    add("beard", cone(0.115, 0.3, 10), "paper", [0, -0.12, 0.11], [0.22, 0, 0], null, "head", "head");
+    add("browG", box(0.19, 0.035, 0.06), "paper", [0, 0.05, 0.13], null, null, "head", "head");
+    add("eyeL", sphere(0.033, 7, 5), "eye", [-0.062, 0.0, 0.152], null, null, "head", "head");
+    add("eyeR", sphere(0.033, 7, 5), "eye", [0.062, 0.0, 0.152], null, null, "head", "head");
+    add("lidL", sphere(0.039, 7, 4, { pl: Math.PI / 2 }), "face", [-0.062, 0.0, 0.152], null, null, "head", "lid");
+    add("lidR", sphere(0.039, 7, 4, { pl: Math.PI / 2 }), "face", [0.062, 0.0, 0.152], null, null, "head", "lid");
+    add("mouth", box(0.06, 0.016, 0.02), "dark", [0, -0.075, 0.166], null, null, "head", "jaw");
+    add("shL", sphere(0.08, 8, 6), "robe2", [-0.25, 0.19, 0], null, null, "torso", "armL");
+    add("shR", sphere(0.08, 8, 6), "robe2", [0.25, 0.19, 0], null, null, "torso", "armR");
+    add("slL", cyl(0.085, 0.105, 0.44, 9, false), "robe", [0, -0.24, 0], null, null, "shL", "armL");
+    add("slR", cyl(0.085, 0.105, 0.44, 9, false), "robe", [0, -0.24, 0], null, null, "shR", "armR");
+    add("haL", sphere(0.055, 8, 6), "face", [0, -0.26, 0], null, null, "slL", "handL");
+    add("haR", sphere(0.055, 8, 6), "face", [0, -0.26, 0], null, null, "slR", "handR");
+    add("staff", cyl(0.022, 0.028, 1.28, 8, true), "wood", [0.03, -0.06, 0.03], null, null, "haR", "handR");
+    add("orb", sphere(0.085, 10, 7), "ice", [0, 0.68, 0], null, null, "staff", "handR");
+    add("book", box(0.25, 0.055, 0.2), "robe2", [0.02, -0.01, 0.09], [0.22, 0, 0], null, "haL", "handL");
+    add("pages", box(0.22, 0.04, 0.175), "paper", [0.02, 0.025, 0.09], [0.22, 0, 0], null, "haL", "handL");
+    for (let i = 0; i < 5; i++) {
+      const a = (TAU * i) / 5;
+      add("cry" + i, octa(0.075), "ice", [Math.cos(a) * 0.6, 0.05, Math.sin(a) * 0.6], [a, a * 0.5, 0], [1, 1.5, 1], "torso", "crystal");
+    }
+    return P;
+  }
+
+  /* ---------- poses: target rot/pos deltas per state ---------- */
+  const POSE = {
+    idle:  {},
+    think: { head: { rot: [0.16, 0.3, 0.12] }, armR: { rot: [0, 0, 0] }, handR: { rot: [-1.5, 0, 0.3] }, armL: { rot: [0, 0, 0] } },
+    teach: { armR: { rot: [-1.15, 0, -0.25] }, handR: { rot: [-0.35, 0, 0] }, head: { rot: [-0.06, -0.12, 0] } },
+    good:  { armL: { rot: [-2.5, 0, 0.35] }, armR: { rot: [-2.5, 0, -0.35] }, head: { rot: [-0.22, 0, 0] } },
+    bad:   { head: { rot: [0.3, 0, 0.06] }, armL: { rot: [0.25, 0, 0.2] }, armR: { rot: [0.25, 0, -0.2] }, body: { rot: [0.14, 0, 0] } },
+    done:  { armR: { rot: [-2.2, 0, -0.3] }, head: { rot: [-0.15, 0.2, 0] } },
+    focus: { body: { rot: [0.05, 0, 0] }, head: { rot: [0.12, 0, 0] }, armL: { rot: [-0.5, 0, 0.3] }, armR: { rot: [-0.5, 0, -0.3] } },
+    plan:  { armL: { rot: [-1.35, 0, 0.55] }, armR: { rot: [-1.35, 0, -0.55] }, head: { rot: [-0.1, 0, 0] } },
+    level: { armL: { rot: [-2.7, 0, 0.4] }, armR: { rot: [-2.7, 0, -0.4] }, head: { rot: [-0.3, 0, 0] } }
+  };
+  const POSE_G = {
+    idle: {}, think: { head: { rot: [0.18, 0.24, 0.1] }, armL: { rot: [0, 0, 0.15] } },
+    teach: { armR: { rot: [-0.85, 0, -0.75] }, head: { rot: [-0.05, -0.15, 0] }, armL: { rot: [-0.45, 0, 0.25] } },
+    good: { armL: { rot: [-2.2, 0, 0.4] }, armR: { rot: [-2.2, 0, -0.4] }, head: { rot: [-0.2, 0, 0] } },
+    bad: { head: { rot: [0.26, 0, 0.05] }, armL: { rot: [0.2, 0, 0.15] }, armR: { rot: [0.2, 0, -0.15] }, body: { rot: [0.12, 0, 0] } },
+    done: { armR: { rot: [-2.0, 0, -0.35] }, head: { rot: [-0.14, 0.18, 0] } },
+    focus: { body: { rot: [0.06, 0, 0] }, head: { rot: [0.14, 0, 0] }, armL: { rot: [-0.55, 0, 0.25] }, armR: { rot: [-0.55, 0, -0.25] } },
+    plan: { armL: { rot: [-1.2, 0, 0.5] }, armR: { rot: [-1.5, 0, -0.35] }, head: { rot: [-0.08, 0, 0] } },
+    level: { armL: { rot: [-2.5, 0, 0.45] }, armR: { rot: [-2.5, 0, -0.45] }, head: { rot: [-0.28, 0, 0] } }
+  };
+  const LINES = {
+    g: ["Arre! Gudgudi ho rahi hai ❄️", "Dhyaan se padhate hain, chhedte nahi 😄", "Touch karke seekhna? Chalo 3 sawal karte hain.", "Barf pighal jayegi, aaram se!", "Haan haan, main yahin hoon — doubt batao."],
+    s: ["Haddi mat todo bhai 🦴", "Plan pe ungli mat phero, kaam karo 😅", "Manager hoon, khilona nahi!", "Tick kiya task? Pehle woh.", "Hehe, gudgudi ho rahi hai."]
+  };
+
+  /* ---------- instance ---------- */
+  const instances = [];
+  let looping = false;
+
+  function build(who) {
+    const parts = who === "g" ? guruParts() : skellyParts();
+    const byName = {}, kids = {};
+    parts.forEach((p) => { byName[p.name] = p; p.cur = { pos: p.base.pos.slice(), rot: p.base.rot.slice(), scl: p.scl.slice() }; p.m = ident(); });
+    parts.forEach((p) => { if (p.parent) (kids[p.parent] = kids[p.parent] || []).push(p.name); });
+    // group roots: parts whose parent is null OR whose parent chain hits a named group
+    return { who, parts, byName, kids };
+  }
+
+  function mount(canvas, who, opts) {
+    opts = opts || {};
+    const ctx = opts.ctx || (canvas.getContext ? canvas.getContext("2d") : null);
+    if (!ctx) {
+      if (canvas && canvas.parentNode) {
+        const img = document.createElement("img");
+        img.src = who === "g" ? "assets/guru-tutor.png" : "assets/skelly-manager.png";
+        img.alt = who === "g" ? "Guru tutor" : "Skelly manager";
+        img.style.cssText = "width:100%;height:auto;display:block";
+        canvas.parentNode.replaceChild(img, canvas);
+      }
+      return null;
+    }
+    const M = build(who);
+    const inst = {
+      canvas, ctx, who, W: 0, H: 0, dpr: 1,
+      yaw: who === "g" ? -0.3 : 0.3, pitch: -0.05, dist: 3.2,
+      t: Math.random() * 10, state: "idle", speak: 0, blink: rnd(1.5, 4), blinkT: 0,
+      look: [0, 0], pokeSquash: 0, pokePart: null, jump: 0, spin: 0, emote: 0, emoteT: rnd(6, 13),
+      fps: opts.fps || 30, acc: 0, last: 0, particles: [], alive: true, reduce: opts.reduce || false,
+      drawn: 0, model: M, poseSet: who === "g" ? POSE_G : POSE, scale: opts.scale || 1
+    };
+    fit(inst);
+    sizeCanvas(inst);
+    attach(inst);
+    instances.push(inst);
+    if (!looping) { looping = true; requestAnimationFrame(loop); }
+    frame(inst, 0.016);
+    return inst;
+  }
+
+  function fit(inst) {
+    const M = inst.model;
+    M.parts.forEach((p) => { p.cur.pos = p.base.pos.slice(); p.cur.rot = p.base.rot.slice(); p.cur.scl = p.scl.slice(); });
+    M.parts.forEach((p) => {
+      const local = trs(p.cur.pos, p.cur.rot, p.cur.scl);
+      const par = p.parent ? M.byName[p.parent] : null;
+      p.m = par ? mul(par.m, local) : local;
+    });
+    let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    M.parts.forEach((p) => p.mesh.v.forEach((v) => {
+      const q = xf(p.m, v);
+      for (let i = 0; i < 3; i++) { if (q[i] < mn[i]) mn[i] = q[i]; if (q[i] > mx[i]) mx[i] = q[i]; }
+    }));
+    inst.centerY = (mn[1] + mx[1]) / 2;
+    inst.spanY = mx[1] - mn[1];
+    inst.spanX = Math.max(mx[0] - mn[0], mx[2] - mn[2]);
+    inst.fitDist = 1.5 * Math.max(inst.spanY / 0.86, inst.spanX / 0.8);
+    inst.dist = inst.fitDist;
+    inst.minD = inst.fitDist * 0.55; inst.maxD = inst.fitDist * 1.9;
+  }
+  function sizeCanvas(inst) {
+    const c = inst.canvas;
+    const rect = (c.getBoundingClientRect && c.getBoundingClientRect()) || { width: c.width || 200, height: c.height || 200 };
+    const w = Math.max(80, Math.round(rect.width || c.width || 200));
+    const h = Math.max(80, Math.round(rect.height || c.height || 200));
+    inst.dpr = clamp(typeof window !== "undefined" && window.devicePixelRatio || 1, 1, 1.6);
+    c.width = Math.round(w * inst.dpr); c.height = Math.round(h * inst.dpr);
+    inst.W = w; inst.H = h;
+  }
+
+  const COLOR_CACHE = new Map();
+  function rgb(r, g, b) {
+    const k = (r << 16) | (g << 8) | b;
+    let s = COLOR_CACHE.get(k);
+    if (!s) { s = "rgb(" + r + "," + g + "," + b + ")"; if (COLOR_CACHE.size < 6000) COLOR_CACHE.set(k, s); }
+    return s;
+  }
+
+  function poseTargets(inst, st) {
+    const P = inst.poseSet[st] || {};
+    return P;
+  }
+
+  function frame(inst, dt) {
+    if (!inst.alive) return;
+    if (inst.reduce) dt = 0.0001;
+    inst.t += dt;
+    const t = inst.t, M = inst.model, who = inst.who, g = who === "g";
+    if (inst.speak > 0) inst.speak = Math.max(0, inst.speak - dt);
+    if (inst.pokeSquash > 0) inst.pokeSquash = Math.max(0, inst.pokeSquash - dt * 2.6);
+    if (inst.jump > 0) inst.jump = Math.max(0, inst.jump - dt * 1.7);
+    if (inst.spin > 0) inst.spin = Math.max(0, inst.spin - dt * 1.1);
+    inst.emoteT -= dt;
+    if (inst.emoteT <= 0) { inst.emote = 1; inst.emoteT = rnd(7, 15); }
+    if (inst.emote > 0) inst.emote = Math.max(0, inst.emote - dt * 1.4);
+    // blink
+    inst.blink -= dt;
+    if (inst.blink <= 0) { inst.blinkT = 0.13; inst.blink = rnd(2.2, 5.5); }
+    if (inst.blinkT > 0) inst.blinkT = Math.max(0, inst.blinkT - dt);
+
+    const st = inst.state, PO = poseTargets(inst, st);
+    const breath = Math.sin(t * (st === "focus" ? 1.1 : 2.0)) * (st === "focus" ? 0.028 : 0.016);
+    const bob = Math.sin(t * 1.6) * (st === "focus" ? 0.012 : 0.03);
+    const jumpY = inst.jump > 0 ? Math.abs(Math.sin(inst.jump * Math.PI * 2.2)) * 0.34 * inst.jump : 0;
+    const shake = st === "bad" ? Math.sin(t * 16) * 0.05 : 0;
+    const squash = inst.pokeSquash > 0 ? Math.sin(inst.pokeSquash * 9) * 0.13 * inst.pokeSquash : 0;
+
+    M.parts.forEach((p) => {
+      const grp = p.hint;
+      const tgt = PO[grp] || {};
+      const tr = tgt.rot || [0, 0, 0], tp = tgt.pos || [0, 0, 0];
+      const k = 1 - Math.pow(0.0016, dt); // smooth spring
+      let rx = p.base.rot[0] + tr[0], ry = p.base.rot[1] + tr[1], rz = p.base.rot[2] + tr[2];
+      let px = p.base.pos[0] + tp[0], py = p.base.pos[1] + tp[1], pz = p.base.pos[2] + tp[2];
+      // procedural layers
+      if (grp === "body" || p.name === "robe" || p.name === "root") {
+        py += bob + jumpY; rx += breath * 0.5; rz += shake;
+      }
+      if (grp === "head") {
+        rx += -inst.look[1] * 0.35 + Math.sin(t * 0.7) * 0.02;
+        ry += inst.look[0] * 0.5 + Math.sin(t * 0.53) * 0.03;
+      }
+      if (grp === "jaw") {
+        const open = inst.speak > 0 ? (0.5 + 0.5 * Math.sin(t * 15)) * 0.16 : (st === "good" || st === "level" ? 0.09 : 0);
+        if (p.name === "jaw") rx += open * 1.5;
+        if (p.name === "mouth") p.tmpScale = [1, 1 + open * 7, 1 + open * 2];
+      }
+      if (grp === "lid") {
+        const bl = inst.blinkT > 0 ? 1 : 0;
+        p.tmpScale = [1, Math.max(0.06, bl ? 1 : (st === "focus" ? 0.35 : 0.08)), 1];
+      }
+      if (grp === "crystal") {
+        const i = +p.name.slice(3), a = t * (st === "think" ? 1.7 : 0.6) + (TAU * i) / 5;
+        px = Math.cos(a) * (0.6 + 0.05 * Math.sin(t * 2 + i));
+        pz = Math.sin(a) * (0.6 + 0.05 * Math.sin(t * 2 + i));
+        py = 0.05 + Math.sin(t * 1.3 + i * 1.7) * 0.16 + (inst.speak > 0 ? 0.06 : 0);
+        rx = t * 1.2 + i; ry = t * 0.9;
+      }
+      if ((grp === "armL" || grp === "armR") && !PO[grp]) {
+        rz += (grp === "armL" ? 1 : -1) * (0.06 + Math.sin(t * 1.5 + (grp === "armR" ? 1.2 : 0)) * 0.05);
+        rx += Math.sin(t * 1.2 + (grp === "armR" ? 0.7 : 0)) * 0.05;
+      }
+      if (inst.emote > 0 && grp === "armR" && !PO[grp]) rz += (g ? -1 : 1) * Math.sin(inst.emote * Math.PI * 3) * 0.9 * inst.emote;
+      if (grp === "legL" && (st === "good" || st === "level")) rx += Math.sin(t * 8) * 0.12;
+      p.cur.rot[0] = lerp(p.cur.rot[0], rx, k);
+      p.cur.rot[1] = lerp(p.cur.rot[1], ry, k);
+      p.cur.rot[2] = lerp(p.cur.rot[2], rz, k);
+      p.cur.pos[0] = lerp(p.cur.pos[0], px, k);
+      p.cur.pos[1] = lerp(p.cur.pos[1], py, k);
+      p.cur.pos[2] = lerp(p.cur.pos[2], pz, k);
+    });
+
+    // world matrices
+    const order = [];
+    (function walk(name) {
+      order.push(name);
+      (M.kids[name] || []).forEach(walk);
+    })(M.parts[0].name);
+    M.parts.forEach((p) => { if (order.indexOf(p.name) < 0) order.push(p.name); });
+    order.forEach((nm) => {
+      const p = M.byName[nm]; if (!p) return;
+      const sc = p.tmpScale ? [p.cur.scl[0] * p.tmpScale[0], p.cur.scl[1] * p.tmpScale[1], p.cur.scl[2] * p.tmpScale[2]] : p.cur.scl;
+      const sq = p.parent === null ? [1 + squash, 1 - squash, 1 + squash] : [1, 1, 1];
+      const local = trs(p.cur.pos, p.cur.rot, [sc[0] * sq[0], sc[1] * sq[1], sc[2] * sq[2]]);
+      const par = p.parent ? M.byName[p.parent] : null;
+      p.m = par ? mul(par.m, local) : mul(inst.rootM || ident(), local);
+      p.tmpScale = null;
+    });
+    if (inst.spin > 0) inst.yaw += dt * 7 * inst.spin;
+    draw(inst);
+  }
+
+  function draw(inst) {
+    const ctx = inst.ctx, W = inst.W, H = inst.H, dpr = inst.dpr, M = inst.model;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const f = H * 1.5 * inst.scale;
+    const cy = Math.cos(inst.pitch), sy = Math.sin(inst.pitch);
+    const cx = Math.cos(inst.yaw), sx = Math.sin(inst.yaw);
+    const T = (x, y, z) => [1,0,0,x, 0,1,0,y, 0,0,1,z, 0,0,0,1];
+    const Rx = [1,0,0,0, 0,cy,-sy,0, 0,sy,cy,0, 0,0,0,1];
+    const Ry = [cx,0,sx,0, 0,1,0,0, -sx,0,cx,0, 0,0,0,1];
+    // world -> centre model -> orbit -> pull back along +Z (right-most applies first)
+    const V = mul(T(0, 0, -inst.dist), mul(Rx, mul(Ry, T(0, -inst.centerY, 0))));
+    const L = nrm([-0.42, 0.72, 0.56]), L2 = nrm([0.7, -0.15, 0.5]);
+    const faces = [];
+    let drawn = 0;
+    for (let pi = 0; pi < M.parts.length; pi++) {
+      const p = M.parts[pi], mat = MAT[p.mat] || MAT.bone;
+      const wmv = mul(V, p.m);
+      const verts = p.mesh.v, fs = p.mesh.f;
+      const pv = new Array(verts.length);
+      const vv = new Array(verts.length);
+      for (let i = 0; i < verts.length; i++) {
+        const q = xf(wmv, verts[i]);
+        vv[i] = q;
+        const z = q[2];
+        if (z > -0.15) { pv[i] = null; continue; }
+        const s = f / -z;
+        pv[i] = [W / 2 + q[0] * s, H / 2 - q[1] * s, s];
+      }
+      for (let i = 0; i < fs.length; i++) {
+        const fa = fs[i], A = pv[fa[0]], B = pv[fa[1]], C = pv[fa[2]];
+        if (!A || !B || !C) continue;
+        const a3 = vv[fa[0]], b3 = vv[fa[1]], c3 = vv[fa[2]];
+        const n = nrm(cross(sub(b3, a3), sub(c3, a3)));
+        const toCam = nrm([-a3[0], -a3[1], -a3[2]]);
+        const ndv = dot(n, toCam);
+        if (ndv <= 0.02) continue;
+        const ux = B[0] - A[0], uy = B[1] - A[1], vx = C[0] - A[0], vy = C[1] - A[1];
+        const area = Math.abs(ux * vy - uy * vx);
+        if (area < 0.35) continue;
+        const ndl = Math.max(0, dot(n, L)), ndl2 = Math.max(0, dot(n, L2));
+        const rim = Math.pow(1 - ndv, 2.6) * mat.rimK;
+        const h = ndl > 0 && mat.shin > 0 ? Math.pow(ndl, mat.shin) * 0.55 : 0;
+        let r = mat.col[0] * (mat.amb + 0.72 * ndl + 0.2 * ndl2) + mat.rim[0] * rim + 255 * h;
+        let gg = mat.col[1] * (mat.amb + 0.72 * ndl + 0.2 * ndl2) + mat.rim[1] * rim + 255 * h;
+        let b = mat.col[2] * (mat.amb + 0.72 * ndl + 0.2 * ndl2) + mat.rim[2] * rim + 255 * h;
+        if (mat.emis) { const e = 0.55 + 0.45 * Math.sin(inst.t * 3 + pi); r += mat.emis[0] * e; gg += mat.emis[1] * e; b += mat.emis[2] * e; }
+        faces.push({ z: (a3[2] + b3[2] + c3[2]) / 3, p: [A, B, C], c: rgb(clamp(Math.round(r), 0, 255), clamp(Math.round(gg), 0, 255), clamp(Math.round(b), 0, 255)) });
+        drawn++;
+      }
+    }
+    faces.sort((x, y) => x.z - y.z);
+    for (let i = 0; i < faces.length; i++) {
+      const fc = faces[i];
+      ctx.fillStyle = fc.c;
+      ctx.beginPath();
+      ctx.moveTo(fc.p[0][0], fc.p[0][1]);
+      ctx.lineTo(fc.p[1][0], fc.p[1][1]);
+      ctx.lineTo(fc.p[2][0], fc.p[2][1]);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // screen-space VFX particles
+    if (inst.particles.length) {
+      for (let i = inst.particles.length - 1; i >= 0; i--) {
+        const q = inst.particles[i];
+        q.life -= 0.016;
+        if (q.life <= 0) { inst.particles.splice(i, 1); continue; }
+        q.x += q.vx; q.y += q.vy; q.vy += 0.16; q.vx *= 0.99;
+        ctx.globalAlpha = clamp(q.life * 1.4, 0, 1);
+        ctx.fillStyle = q.c;
+        ctx.font = Math.round(q.s) + "px system-ui, sans-serif";
+        ctx.fillText(q.g, q.x, q.y);
+      }
+      ctx.globalAlpha = 1;
+    }
+    inst.drawn = drawn;
+    inst.faces = faces.length;
+  }
+
+  function burst(inst, glyphs, colors, n) {
+    for (let i = 0; i < n; i++) {
+      inst.particles.push({
+        x: inst.W / 2 + rnd(-inst.W * 0.16, inst.W * 0.16), y: inst.H * 0.45 + rnd(-10, 10),
+        vx: rnd(-2.6, 2.6), vy: rnd(-4.6, -1.2), life: rnd(0.5, 1.1), s: rnd(9, 17),
+        g: glyphs[(Math.random() * glyphs.length) | 0], c: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+  }
+
+  /* ---------- interaction ---------- */
+  function attach(inst) {
+    const c = inst.canvas;
+    if (!c.addEventListener) return;
+    let down = null, moved = 0, pinch = 0;
+    c.style.touchAction = "none";
+    c.style.cursor = "grab";
+    c.addEventListener("pointerdown", (e) => {
+      down = { x: e.clientX, y: e.clientY, t: Date.now() }; moved = 0;
+      c.style.cursor = "grabbing";
+      if (c.setPointerCapture) { try { c.setPointerCapture(e.pointerId); } catch (err) { } }
+    });
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      inst.look = [clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1), clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1)];
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      moved += Math.abs(dx) + Math.abs(dy);
+      inst.yaw += dx * 0.011; inst.pitch = clamp(inst.pitch + dy * 0.008, -0.85, 0.75);
+      down.x = e.clientX; down.y = e.clientY;
+    });
+    const up = (e) => {
+      if (!down) return;
+      const quick = Date.now() - down.t < 320 && moved < 14;
+      down = null; c.style.cursor = "grab";
+      if (quick) poke(inst, e);
+    };
+    c.addEventListener("pointerup", up);
+    c.addEventListener("pointercancel", () => { down = null; });
+    c.addEventListener("pointerleave", () => { inst.look = [0, 0]; });
+    c.addEventListener("wheel", (e) => { e.preventDefault(); inst.dist = clamp(inst.dist + e.deltaY * 0.0016, inst.minD || 1.2, inst.maxD || 6); }, { passive: false });
+    c.addEventListener("touchstart", (e) => { if (e.touches.length === 2) pinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }, { passive: true });
+    c.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && pinch) {
+        const d0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        inst.dist = clamp(inst.dist * (pinch / (d0 || pinch)), inst.minD || 1.2, inst.maxD || 6);
+        pinch = d0;
+        e.preventDefault();
+      }
+    }, { passive: false });
+    c.addEventListener("dblclick", () => { emote(inst, "spin"); });
+  }
+
+  function poke(inst, e) {
+    const r = inst.canvas.getBoundingClientRect();
+    const x = (e && e.clientX != null ? e.clientX - r.left : r.width / 2);
+    const y = (e && e.clientY != null ? e.clientY - r.top : r.height / 2);
+    inst.pokeSquash = 1;
+    inst.speak = 1.6;
+    inst.jump = Math.max(inst.jump, 0.55);
+    const gl = inst.who === "g" ? ["❄", "✨", "❄", "💠"] : ["🦴", "💥", "✨", "⚙️"];
+    const co = inst.who === "g" ? ["#67e8f9", "#a78bfa", "#ffffff"] : ["#fbbf24", "#f8fafc", "#fb923c"];
+    for (let i = 0; i < 12; i++) {
+      inst.particles.push({
+        x: x, y: y, vx: rnd(-4.2, 4.2), vy: rnd(-5.4, -1.4), life: rnd(0.4, 0.95), s: rnd(10, 19),
+        g: gl[(Math.random() * gl.length) | 0], c: co[(Math.random() * co.length) | 0]
+      });
+    }
+    const lines = LINES[inst.who];
+    inst.line = lines[(Math.random() * lines.length) | 0];
+    if (inst.onPoke) inst.onPoke(inst.line, null);
+  }
+
+  function emote(inst, kind) {
+    if (kind === "spin") { inst.spin = 1; inst.jump = 1; inst.speak = 1.4; burst(inst, inst.who === "g" ? ["❄", "✨"] : ["🦴", "✨"], inst.who === "g" ? ["#67e8f9", "#fff"] : ["#fbbf24", "#fff"], 16); }
+    if (kind === "cheer") { inst.jump = 1; inst.speak = 1.2; burst(inst, ["✨", "🎉", "⭐"], ["#34d399", "#fbbf24", "#a78bfa"], 18); }
+    if (kind === "sad") { inst.pokeSquash = 0.7; }
+  }
+
+  function loop(ts) {
+    let alive = 0;
+    for (let i = 0; i < instances.length; i++) {
+      const inst = instances[i];
+      if (!inst.alive) continue;
+      alive++;
+      if (typeof document !== "undefined" && document.hidden) continue;
+      const dt = inst.last ? clamp((ts - inst.last) / 1000, 0.001, 0.05) : 0.016;
+      inst.last = ts;
+      inst.acc += dt;
+      const step = 1 / inst.fps;
+      if (inst.acc >= step) {
+        if (inst.canvas.getBoundingClientRect) {
+          const r = inst.canvas.getBoundingClientRect();
+          if (r.width && (r.bottom < 0 || r.top > (window.innerHeight || 900) + 40)) { inst.acc = 0; continue; }
+          if (Math.abs(r.width - inst.W) > 3) sizeCanvas(inst);
+        }
+        frame(inst, inst.acc);
+        inst.acc = 0;
+      }
+    }
+    if (alive) requestAnimationFrame(loop); else looping = false;
+  }
+
+  const api = {
+    mount, frame, draw,
+    setState(inst, st) { if (inst && POSE[st]) { inst.state = st; } },
+    say(inst, ms) { if (inst) inst.speak = (ms || 1800) / 1000; },
+    poke(inst) { if (inst) poke(inst, null); },
+    emote,
+    burst(inst, n) { if (inst) burst(inst, inst.who === "g" ? ["❄", "✨", "💠"] : ["🦴", "✨", "⭐"], inst.who === "g" ? ["#67e8f9", "#a78bfa"] : ["#fbbf24", "#f8fafc"], n || 14); },
+    destroy(inst) { if (inst) inst.alive = false; },
+    clear() { instances.forEach((i) => { i.alive = false; }); instances.length = 0; looping = false; },
+    list: instances,
+    MAT, POSE, LINES
+  };
+  return api;
+})();
+
+/* ===== v35 glue: live 3D companions ===== */
+let stages = {};
+let ss3dOn = true;
+try { ss3dOn = localStorage.getItem("ss-3d") !== "0"; } catch (e) { }
+function ssCheer(kind) {
+  try { SS3D.list.forEach((i) => { if (i && i.alive) SS3D.emote(i, kind || "cheer"); }); } catch (e) { }
+}
+function mountStages() {
+  try {
+    SS3D.list.forEach((i) => { if (i) i.alive = false; });
+    SS3D.list.length = 0;
+  } catch (e) { }
+  stages = {};
+  if (!ss3dOn || !document.querySelectorAll) return;
+  const cs = document.querySelectorAll("canvas.c3d");
+  Array.prototype.forEach.call(cs, (cv) => {
+    const who = cv.dataset.who;
+    let reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { }
+    const inst = SS3D.mount(cv, who, { fps: cv.dataset.fps ? +cv.dataset.fps : 30, reduce: reduce });
+    if (!inst) return;
+    SS3D.setState(inst, cv.dataset.state || "idle");
+    SS3D.say(inst, 1500);
+    inst.onPoke = (line) => {
+      try { toast(who === "g" ? "Guru: " + line : "Skelly: " + line); } catch (e) { }
+      const host = cv.closest ? cv.closest(".card, .slot") : null;
+      const b = host && host.querySelector(".bub");
+      if (b) b.textContent = line;
+    };
+    stages[who] = inst;
+  });
+}
+
 function cstage(who, st, px) {
   const sk = who === "s";
-  const fx = sk ? ["\u{1F9B4}", "\u2699\uFE0F", "\u{1F4C5}", "\u2705", "\u2699\uFE0F"] : ["\u2744\uFE0F", "\u2728", "\u2744\uFE0F", "\u{1F4D0}", "\u2728"];
-  return '<div class="cstage tap ' + (sk ? "sk " : "") + 'st-' + st + '" style="width:' + px + 'px">' +
-    '<span class="halo" style="width:' + px + 'px;height:' + px + 'px;margin:' + (-px / 2) + 'px 0 0 ' + (-px / 2) + 'px"></span>' +
-    stageImg(sk ? "assets/skelly-manager.png" : "assets/guru-tutor.png", sk ? "Skelly manager" : "Guru tutor", px) +
-    '<span class="fx">' + fx.map((f) => "<i>" + f + "</i>").join("") + "</span></div>";
+  const h = Math.round(px * 1.14);
+  const fx = sk ? ["\u{1F9B4}", "\u2699\uFE0F", "\u{1F4C5}", "\u2705"] : ["\u2744\uFE0F", "\u2728", "\u{1F4D0}", "\u2728"];
+  const inner = ss3dOn
+    ? '<canvas class="c3d" data-who="' + who + '" data-state="' + st + '" data-px="' + px + '" width="' + px + '" height="' + h + '" aria-label="' + (sk ? "Skelly 3D model" : "Guru 3D model") + '"></canvas>'
+    : stageImg(sk ? "assets/skelly-manager.png" : "assets/guru-tutor.png", sk ? "Skelly manager" : "Guru tutor", px);
+  return '<div class="cstage tap ' + (sk ? "sk " : "") + "st-" + st + '" style="width:' + px + "px;height:" + h + 'px">' +
+    '<span class="halo" style="width:' + px + "px;height:" + px + "px;margin:" + (-px / 2) + "px 0 0 " + (-px / 2) + 'px"></span>' + inner +
+    (px >= 140 ? '<span class="fx">' + fx.map((f) => "<i>" + f + "</i>").join("") + "</span>" : "") + "</div>";
 }
+
 function overdueCount() { return db.tasks.filter((t) => t.day < today() && !done(t)).length; }
 function guruState() {
   if (db.timer) return "focus";
@@ -7248,7 +7943,7 @@ function shareCard() {
 const SUBJC = { Physics: "#8b5cf6", Chemistry: "#14b8a6", Biology: "#22c55e", Maths: "#f59e0b", Hindi: "#f43f5e", English: "#38bdf8", Revision: "#94a3b8", Personal: "#f9a8d4", PW: "#fb923c", Planning: "#a78bfa" };
 function subjColor(x) { return SUBJC[x] || "var(--accent,#7c3aed)"; }
 const PAL = [
-  ["Guru se doubt poochho", "Guru", "page"], ["Skelly manager plan", "Skelly", "page"], ["Home page", "Home", "page"], ["My Day timeline", "My Day", "page"], ["Focus room", "Focus", "page"], ["Studies syllabus", "Studies", "page"],
+  ["3D models ON karo", "ui:3d:on", "action"], ["2D art mode (3D off)", "ui:3d:off", "action"], ["Guru se doubt poochho", "Guru", "page"], ["Skelly manager plan", "Skelly", "page"], ["Home page", "Home", "page"], ["My Day timeline", "My Day", "page"], ["Focus room", "Focus", "page"], ["Studies syllabus", "Studies", "page"],
   ["Habits tracker", "Habits", "page"], ["Exams & countdown", "Exams", "page"], ["Goals", "Goals", "page"], ["Rewards shop", "Rewards", "page"],
   ["Analytics report", "Analytics", "page"], ["Practice quiz", "Practice", "page"], ["Settings", "Settings", "page"],
   ["PCB Mock test shuru", "qzs:-2", "action"], ["Mixed quiz set", "qzs:-1", "action"], ["Galti drill retry", "qzs:-3", "action"],
@@ -7260,6 +7955,7 @@ const PAL = [
   ["Feature guide", "guide", "help"],
 ];
 const GUIDE = [
+  ["🧍 Live 3D companions", "Guru aur Skelly ab 3D rigged models hain — koi internet ya library nahi, app ke andar hi software 3D renderer (SS3D). Ungli/mouse se ghumaao, pinch ya scroll se zoom, tap = poke (squash + particles + reaction line), double-tap = spin. Saans, blink, jaw-sync bolna aur 9 mood poses (idle/think/teach/good/bad/done/focus/plan/level) sab tere data se chalte hain. Settings → 3D companions se 2D art mode (purane device) par ja sakte ho."],
   ["❄️ Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
   ["🦴 Skelly · Manager", "Apna page: schedule health % · pending/overdue/free-time KPI · day-score + habit bars · smart suggestions (backlog, weak chapter, exam ≤7 din, low quiz) · Preview Plan → Apply · Fix Backlog (overdue tasks aaj par) · time-clash detection"],
   ["📅 Plan", "My Day timeline · Auto Plan (sparkles) · week strip se kisi bhi din jump · Sunday reset card Home par 4 tasks banata hai · Print week (A4)"],
@@ -7298,6 +7994,7 @@ function tourCard() {
     '<div class="row">' + (tourI ? btn("tour:prev", "‹ Peeche", "") : "") + (tourI < TOUR.length - 1 ? btn("tour:next", "Aage ›", "arrow-right", "primary") : btn("tour:done", "Shuru karte hain 🚀", "sparkles", "primary")) + btn("tour:skip", "Skip", "", "flat") + "</div></div>";
 }
 function milestoneOverlay(st) {
+  ssCheer("cheer");
   const el = document.createElement("div");
   el.className = "lvlup";
   el.innerHTML = "<div><small>STREAK MILESTONE</small><b>🔥 " + st + " DIN</b><small>tu rukne wala nahi hai</small></div>";
@@ -7305,6 +8002,7 @@ function milestoneOverlay(st) {
   setTimeout(() => el.remove(), 2000);
 }
 function lvlOverlay(lv) {
+  ssCheer("cheer");
   const el = document.createElement("div");
   el.className = "lvlup";
   el.innerHTML = "<div><small>LEVEL UP</small><b>Lv " + lv + "</b><small>🏆 mehnat rang laayi</small></div>";
