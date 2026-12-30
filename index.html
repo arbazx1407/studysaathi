@@ -6755,6 +6755,8 @@ function shareCard() {
   x.globalAlpha = 1; x.fillStyle = tx; x.font = "700 90px system-ui";
   x.fillText(fhrs.reduce((a, b) => a + b, 0).toFixed(1) + "h", 70, 380);
   x.font = "400 36px system-ui"; x.fillText("focus · " + db.events.filter((e) => wd.includes(date(new Date(e.at)))).length + " tasks · streak " + (stats().runs[8] ? stats().runs[8].current : 0) + "d", 70, 440);
+  const gb = badges().filter((b) => b[2]);
+  if (gb.length) { x.font = "400 40px system-ui"; x.fillStyle = tx; x.fillText(gb.map((b) => b[0]).join(" ") + "  " + gb.length + "/10 badges", 70, 930); }
   x.font = "400 30px system-ui"; x.fillStyle = cs.getPropertyValue("--secondary").trim(); x.fillText("Aaj ki mehnat, kal ki success.", 70, 1000);
   const a = document.createElement("a"); a.download = "studysaathi-week.png"; a.href = cv.toDataURL("image/png"); a.click();
   toast("Share card download ho gayi");
