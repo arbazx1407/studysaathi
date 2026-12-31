@@ -52,8 +52,10 @@ T('sw.js PRE list has no unreferenced asset duplicates', () => {
 });
 
 /* 6 · cache name bumped for this release */
-T('sw.js CACHE bumped to ss-v44-1', () => {
-  assert(/const CACHE = 'ss-v44-1'/.test(sw), 'CACHE not ss-v44-1');
+T('sw.js CACHE version matches index.html title version', () => {
+  const swv = (sw.match(/const CACHE = 'ss-v(\d+)-\d+'/) || [])[1];
+  const tiv = (raw.match(/<title>StudySaathi v(\d+)/) || [])[1];
+  assert(swv && tiv && swv === tiv, 'sw v' + swv + ' vs title v' + tiv);
 });
 
 /* 7 · type scale: 10 rem tokens, zero literal px font-sizes in CSS.

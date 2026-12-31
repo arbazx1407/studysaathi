@@ -242,3 +242,26 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 - Test-engine bug fix: `String.match(/…(…)/g)` groups nahi deta (`m[1]` =char #2) → `matchAll`; ye bug pehle silently 'o' values compare kar raha tha.
 
 **Perf snapshot (v44):** bytes 1,019,348 · gzip 479,131 · art 82,212 (8 %) · fontFaces 10 · pxSizes 0/116 · distinct 10 · sub14 30 · weights 4 · hex 625/236u · zMax 100 · IO 0.
+
+---
+
+## v45 — Skelly 132-reaction port + W760 offscreen freeze + P0/P3 motion (2026-11-25, PENDING DEPLOY)
+
+**Source:** user-uploaded `index (11).html` (v43-base export, 1,984,483 B). Export me naye Skelly features the par **8 regressions** bhi: manifest link deleted, saare v43 contrast tokens reverted, CTA scrim removed, dark `.dot.on` override removed, `document.fonts` guards removed (v42 boot-killer), 3 null-ctx guards removed, SW update plumbing deleted. Standing ingest law follow kiya: **file promote nahi ki — sirf features surgical port kiye** (14 hunks, content-anchor splices, pure v43 base se diff karke).
+
+**Ported features**
+1. **132-reaction expression engine:** `skScores` (12 groups × 9 expressions → joint tracks, pitch/roll/tempo/bounce/arm-lift + 2 light colours), `skPalette`/`skExtra`/`skAct` hooks, spectral tint mixing in the pixel loop (`skEnvelope`-driven `light` term per channel).
+2. **Reaction browser:** search input + group select + dynamic `.skGrid` (`skFilter43`), live count label, `refresh43` wiring on moods button.
+3. **Five spell geometries:** `spells43 = [spell, shield, frost, storm, nova]` — har spell ka apna star-polygon + secondary glow tone; `seal()` ab halo-aware.
+4. Copy: "All 24" → "All 132 reactions", tour line updated, tap-sequence 7 → 13 moods.
+
+**Ported bug fix (GPT export ka latent crash):** `seal()` me `ink` **numeric** const (`0x100e1a`) `addColorStop()`/`glow()` me ja raha tha — spec ke anusar number→`"1050906"` coerce hota hai → **SyntaxError har spell frame par**. Local `inkCss = "#100e1a"` string const se fix; test lock lagaya.
+
+**Apni academy implementation (isi round me)**
+- **W760 offscreen freeze:** `ssSeen(el)` + single shared `IntersectionObserver` (rootMargin 96 px, feature-guarded — jsdom me no-op). Guru `frozen()`, Skelly `isFrozen()`, aur `live41` ring/milestone writes ab offscreen skip; `canvas.ssWake` hooks se scroll-back par loop resume. Continuous rAF burn sirf visible canvases par.
+- **P0 transform-not-layout:** `.swt` knob `left→translateX(20px)`, `.primary` shine `left→translateX(455%)` (skew preserved), `.bar i` ki dead width-transition removed (node-replace hone se animate hoti hi nahi thi). `layoutPropTransitions 3 → 0`.
+- **P3 motion tokens:** `--dur-1…5` (100/150/200/300/500 ms) + `--ease-out cubic-bezier(.16,1,.3,1)` / `--ease-in cubic-bezier(.7,0,.84,0)` / `--ease-ring linear`; converted transitions tokens use karte hain.
+
+**Metrics:** bytes 1,019,348 → **1,030,549** (+11.2 KB feature growth, justified re-baseline); gzip 479,131 → **483,365**; art 82,212 (8%); layoutTrans **0**; IO **0→3**; beziers 3→5 (do curve tokens); hex metric ab **split**: `hexUniqueCss 194` (ratcheted theme surface) vs `hexUniqueJs 122` (informational art data — skScores tones content hain, theme nahi; T01 intent).
+
+**Gate:** 113 → **123 tests** (`tests/v45extra.js` 10: port locks, ink-type lock, IO freeze wiring, motion tokens, zero layout transitions, export-regression locks, tokenized ported CSS) + contrast 0 fail + perf ratchet (v45 baseline).

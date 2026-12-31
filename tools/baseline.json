@@ -1,7 +1,7 @@
 {
  "perf": {
-  "bytes": 1019348,
-  "gzipBytes": 479131,
+  "bytes": 1030549,
+  "gzipBytes": 483365,
   "artBytes": 82212,
   "artImages": 2,
   "fontFaces": 10,
@@ -14,18 +14,20 @@
   "sub16px": 80,
   "distinctFontWeights": 4,
   "lineHeightDecls": 15,
-  "hexLiterals": 625,
-  "hexUnique": 236,
+  "hexLiteralsCss": 500,
+  "hexUniqueCss": 194,
+  "hexLiteralsJs": 177,
+  "hexUniqueJs": 123,
   "oklchUses": 0,
   "zMax": 100,
   "zIndexOver9999": 0,
-  "layoutPropTransitions": 3,
-  "cubicBeziers": 3,
+  "layoutPropTransitions": 0,
+  "cubicBeziers": 5,
   "keywordEase": 36,
   "backdropFilters": 12,
   "reducedMotionBlocks": 10,
   "hoverMediaGates": 1,
-  "intersectionObservers": 0,
+  "intersectionObservers": 3,
   "resizeObservers": 0,
   "setIntervals": 4,
   "unguardedGetContext": 0,
@@ -43,6 +45,6 @@
   "rules": "academy/ (1000 waves)",
   "perf": "ratchet \u2014 metrics may only improve",
   "contrast": "absolute \u2014 0 failing text pairs",
-  "note": "v44: webp art 82 KB, rem type scale (10 tokens), 4 weights, z<=100, lang hi-Latn, clamp px bounds tokenized"
+  "note": "v45: Skelly 132-reaction port (+9.7 KB feature), P3 motion tokens (2 extra beziers justified: enter/exit curves), W760 IO freeze; hex metric split css-vs-art-data"
  }
 }

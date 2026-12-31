@@ -37,6 +37,7 @@ const literalPx = fontSizes.filter(m => m[2] === 'px').length;
 const tokenized = fontSizes.filter(m => m[3]).length;
 const weights = [...new Set([...css.matchAll(/font-weight:\s*([\w\d]+)/g)].map(m => m[1]))];
 const zIdx = [...css.matchAll(/z-index:\s*(-?\d+)/g)].map(m => Number(m[1]));
+const attr = [...nb.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';');
 const transitions = [...css.matchAll(/transition:\s*([^;}]+)/g)].map(m => m[1]);
 const layoutPropTransitions = transitions.filter(t => /(?:^|[\s,])(top|left|right|bottom|width|height|margin|padding)(?=$|[\s,(])/i.test(t)).length;
 
@@ -55,8 +56,13 @@ const m = {
   sub16px: pxSizes.filter(x => x < 16).length,
   distinctFontWeights: weights.length,
   lineHeightDecls: cnt(/line-height\s*:/g, css),
-  hexLiterals: cnt(/#[0-9a-fA-F]{3,8}\b/g),
-  hexUnique: uniq(/(#[0-9a-fA-F]{6})\b/g),
+  /* T01 split: theme surface (CSS + inline style attrs) is ratcheted;
+   * JS art data (character tone tables like skScores) is informational only —
+   * expression palettes are content, not themeable UI surface. */
+  hexLiteralsCss: cnt(/#[0-9a-fA-F]{3,8}\b/g, css + attr),
+  hexUniqueCss: uniq(/(#[0-9a-fA-F]{6})\b/g, css + attr),
+  hexLiteralsJs: cnt(/#[0-9a-fA-F]{3,8}\b/g, js),
+  hexUniqueJs: uniq(/(#[0-9a-fA-F]{6})\b/g, js),
   oklchUses: cnt(/oklch\(/g),
   zMax: zIdx.length ? Math.max(...zIdx) : 0,
   zIndexOver9999: zIdx.filter(z => z > 9999).length,
@@ -86,7 +92,7 @@ const m = {
 const DIRECTION = {   // 'max' = lower is better, 'min' = higher is better
   bytes: 'max', gzipBytes: 'max', artBytes: 'max', artImages: 'max', fontFaces: 'max',
   fontSizePx: 'max', fontSizeTokenized: 'min', distinctPxSizes: 'max', sub14px: 'max', sub16px: 'max', distinctFontWeights: 'max',
-  hexLiterals: 'max', hexUnique: 'max', zMax: 'max', zIndexOver9999: 'max', layoutPropTransitions: 'max',
+  hexLiteralsCss: 'max', hexUniqueCss: 'max', zMax: 'max', zIndexOver9999: 'max', layoutPropTransitions: 'max',
   keywordEase: 'max', backdropFilters: 'max', setIntervals: 'max', unguardedGetContext: 'max',
   cdnArtifacts: 'max', emojiGlyphs: 'max',
   fontSizeClamp: 'min', lineHeightDecls: 'min', oklchUses: 'min',
@@ -122,7 +128,7 @@ else {
   console.log('[perf] ' + JSON.stringify({
     bytes: m.bytes, gzip: m.gzipBytes, art: `${m.artBytes} (${(100 * m.artBytes / m.bytes).toFixed(0)}%)`,
     fontFaces: m.fontFaces, pxSizes: `${m.fontSizePx}/${m.fontSizeDecls}`, distinctPx: m.distinctPxSizes,
-    sub14: m.sub14px, weights: m.distinctFontWeights, hex: `${m.hexLiterals}/${m.hexUnique}u`, zMax: m.zMax,
+    sub14: m.sub14px, weights: m.distinctFontWeights, hex: `${m.hexLiteralsCss}/${m.hexUniqueCss}u css (+${m.hexUniqueJs}u art-data)`, zMax: m.zMax,
     layoutTrans: m.layoutPropTransitions, ease: m.keywordEase, beziers: m.cubicBeziers, IO: m.intersectionObservers
   }));
   if (improved.length) console.log('[perf] improved: ' + improved.join(' · '));

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- StudySaathi v44 -->
+<!-- StudySaathi v45 -->
 <!-- Offline typography update · Poppins and Inter -->
 <!-- Cup intro, stationary busy feedback and manual turntable reset. -->
 <!--
@@ -59,7 +59,7 @@ W50 · Final QA wave
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
     <link rel="manifest" href="manifest.webmanifest">
-    <title>StudySaathi v44 · Study & practice</title>
+    <title>StudySaathi v45 · Study & practice</title>
     <style>
       /* ===== v43 design tokens (academy W101/W105/W112/W117/W139/W275) =====
          Type scale: 10 steps, ratio ~1.2, rem-based so the user's browser font-size is respected.
@@ -71,6 +71,9 @@ W50 · Final QA wave
         --fs-20: 1.25rem; --fs-24: 1.5rem; --fs-28: 1.75rem; --fs-32: 2rem; --fs-44: 2.75rem;
         --fw-regular: 400; --fw-semibold: 600; --fw-bold: 700; --fw-display: 800;
         --z-rail: 30; --z-nav: 40; --z-tour: 60; --z-lvlup: 70; --z-sparks: 80; --z-grid: 90; --z-intro: 100;
+      /* P3 motion tokens: 5 durations + enter/exit curves (W405-W418) */
+      --dur-1: .1s; --dur-2: .15s; --dur-3: .2s; --dur-4: .3s; --dur-5: .5s;
+      --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in: cubic-bezier(.7, 0, .84, 0); --ease-ring: linear;
       }
 
       /* == EMBEDDED TYPEFACES == */
@@ -3665,7 +3668,6 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
         height: 100%;
         border-radius: 999px;
         background: linear-gradient(90deg, var(--accent), var(--press));
-        transition: width 0.6s var(--ease);
       }
       .tick {
         width: 44px;
@@ -4675,8 +4677,8 @@ button:active{transform:scale(.97)}
 .primary{background:linear-gradient(rgba(15,17,26,.18),rgba(15,17,26,.18)),linear-gradient(100deg,var(--g1),var(--g2) 52%,var(--g3));color:#fff;border:none;position:relative;overflow:hidden;
   box-shadow:0 8px 22px -8px color-mix(in srgb,var(--g2) 60%,transparent),0 2px 8px -2px color-mix(in srgb,var(--g1) 40%,transparent)}
 .primary::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:44%;transform:skewX(-18deg);
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transition:left .55s ease}
-.primary:hover::after{left:130%}
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transition:transform var(--dur-5) var(--ease-out)}
+.primary:hover::after{transform:skewX(-18deg) translateX(455%)}
 .primary:hover{box-shadow:0 12px 30px -8px color-mix(in srgb,var(--g2) 70%,transparent),0 0 0 1px rgba(255,255,255,.35) inset}
 .chip.on{background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 15%,#fff),color-mix(in srgb,var(--g2) 13%,#fff));
   color:var(--violet-pressed);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--g2) 45%,transparent),0 6px 16px -8px color-mix(in srgb,var(--g2) 55%,transparent)}
@@ -4722,9 +4724,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,v
 :root[data-mode="Dark"] .seg button.on{background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 26%,#1c2030),color-mix(in srgb,var(--g2) 24%,#1c2030));color:var(--g2)}
 /* switches (themes ref) */
 .swt{width:46px;height:26px;border-radius:999px;background:var(--track);border:none;position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto}
-.swt::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(10,10,40,.35);transition:left .2s}
+.swt::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(10,10,40,.35);transition:transform var(--dur-3) var(--ease-out)}
 .swt.on{background:linear-gradient(90deg,var(--g1),var(--g2))}
-.swt.on::after{left:23px}
+.swt.on::after{transform:translateX(20px)}
 /* sliders */
 .sld{display:grid;gap:4px;font-size: var(--fs-14);color:var(--secondary);margin:6px 0}
 .sld input[type=range]{width:100%;accent-color:var(--accent);height:26px}
@@ -6638,6 +6640,22 @@ html[data-type43] input::placeholder,html[data-type43] textarea::placeholder {fo
 }
 </style>
 <style>
+/* == Skelly · spectral palette and gallery == */
+.skStage .skFilter{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin:10px 0}
+.skStage .skFilter :is(input,select){
+  background:#282241;color:#fff;font:600 var(--fs-14) system-ui;min-width:0;
+  width:100%;border:1px solid #665a87;border-radius:13px;min-height:44px;padding:8px
+}
+.skFilter input::placeholder{color:#dad2f5}
+.skStage .skGrid button{
+ background:linear-gradient(150deg,color-mix(in srgb,var(--iris) 17%,#18132c),#17132b);
+ color:white;overflow-wrap:anywhere;font:600 var(--fs-14) system-ui;padding:6px 2px
+}
+.skStage .skGrid .robotFace{filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--iris) 22%,transparent))}
+.skStage:is([data-pose=spell],[data-pose=storm],[data-pose=frost],[data-pose=nova],[data-pose=shield]):after{
+ background:radial-gradient(ellipse at 48% 38%,var(--tone),#382164 46%,#07091f 79%);opacity:.8
+}
+.skStage[data-pose] .skDais{box-shadow:0 0 22px color-mix(in srgb,var(--tone) 66%,transparent);border-color:var(--tone)}
 /* == Wave 09 · Mood lighting and mobile gallery == */
 .skStage:after {
   content: "";
@@ -10597,7 +10615,7 @@ function model3dRow() {
         });
         check(ok, "Incorrect PIN");
       }
-      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v44";
+      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v45";
         if (!db.pin) return;
         document.querySelector(".skDialog")?.close();
         document.querySelector(".robotModal")?.close();
@@ -13648,7 +13666,8 @@ function mountRobot(canvas, initial = "idle") {
     : robotState;
   const token = (canvas.botVersion = Symbol());
   let reduced = robotMedia.matches;
-  const frozen = () => reduced || view.paused || ui.anim===0;
+  const frozen = () => reduced || view.paused || ui.anim===0 || !ssSeen(canvas);
+  canvas.ssWake = () => { if (!request && !frozen()) request = requestAnimationFrame(loop); };
   const panel = host?.querySelector(".robotPanel");
   const get = (k) => host?.querySelector('[data-robot="' + k + '"]');
   const dim = mini
@@ -15228,6 +15247,8 @@ function makeSkully() {
           );
           /* == Wave 10 · Project hand, staff and hood onto the scene == */
           const heat=clip==="angry"?skEnvelope(clip,age):0;
+          const tint=skBook[clip]&&!heat?skEnvelope(clip,age):0;
+          const color=parseInt(skTone(clip).slice(1),16);
           for (const n of nodes) {
             const m = (n.mat = skCombine(
               n.parent ? n.parent.mat : camera,
@@ -15264,8 +15285,11 @@ function makeSkully() {
               const green = Math.min(255, g * k + edge * 57 + shine);
               const blue = Math.min(255, b * k + edge * 115 + shine + (0.96 - key) * 7);
               /* == Wave 11 · Red material lighting == */
-              const hot=Math.min(255,red+heat*(75+55*key+48*rim));
-              const rgb=(255<<24)|((blue*(1-.87*heat))<<16)|((green*(1-.63*heat))<<8)|hot;
+              const light=tint*(.035+.38*rim+.14*edge);
+              const hot=Math.min(255,red+heat*(46+32*key+65*rim)+light*(color>>16));
+              const jade=Math.min(255,green*(1-.56*heat)+light*((color>>8)&255));
+              const ice=Math.min(255,blue*(1-.62*heat)+light*(color&255));
+              const rgb=(255<<24)|(ice<<16)|(jade<<8)|hot;
               for (let j = 0; j < 3; j++) {
                 const p = f.p[j],
                   a = p[0],
@@ -15364,7 +15388,7 @@ function makeSkully() {
           btn("angry", "Fire mode", "Fire") +
           btn("spell", "Cast spell", "Magic") +
           btn("cheer", "Celebrate", "Cheer") +
-          btn("moods","All 24 reactions","All 24") +
+          btn("moods","All 132 reactions","All 132") +
           "</div>" +
           '<small class="skHint" aria-live="polite">Tap · Double tap magic · Hold to pat</small>' + skPanel42() + '</div>'
         );
@@ -15380,7 +15404,8 @@ function makeSkully() {
           ? { ...skSession, yaw: -0.11, tilt: 0.035, zoom: 1, spin: false }
           : skSession;
         const low = matchMedia("(prefers-reduced-motion: reduce)");
-        const isFrozen = () => s.paused || low.matches || document.documentElement.dataset.anim==="off";
+        const isFrozen = () => s.paused || low.matches || document.documentElement.dataset.anim==="off" || !ssSeen(canvas);
+        canvas.ssWake = () => { if (!id && !isFrozen()) id = requestAnimationFrame(loop); };
         const hint = host.querySelector(".skHint");
         const panel = host.querySelector(".skLibrary");
         const staticMode=()=>low.matches||document.documentElement.dataset.anim==="off";
@@ -15526,14 +15551,16 @@ function makeSkully() {
             const now=performance.now();
             if(clip==="sleep"){react("wave",true);taps=0;return}
             taps=now-lastTap<440?taps+1:1;lastTap=now;
-            const sequence=["wave","happy","wink","shock","dance","cool","cheer"];
+            const sequence=["wave","giggly","wink","awestruck","dance","cool","cheer",
+              "blushing","curious","driven","brave","cozy","jubilant"];
             react(taps>=4?"angry":taps===3?"confused":taps===2?"spell":sequence[cycle++%sequence.length],true)
           }
           const closePanel=()=>{
             panel.hidden=true;ui("moods").focus({preventScroll:true});update()
           }
           ui("sound").onclick=()=>{skSound42=!skSound42;controls();if(skSound42)skNote42("wave")}
-          ui("moods").onclick=()=>{
+          const refresh43=skFilter43(panel,canvas);
+          ui("moods").onclick=()=>{refresh43();
             panel.hidden=false;panel.scrollTop=0;ui("back").focus({preventScroll:true})
           }
           ui("back").onclick=closePanel;
@@ -16379,7 +16406,7 @@ const GUIDE = [
 ["Tablet gestures","Rail se page chuno. Task handle ko hold karke drag karo."],
 ["Bot customizer","Settings mein Companions kholo, rang chuno aur PNG save karo."],
 ["Glow lines","Appearance mein divider ka style chuno."],
-["Skelly moods","Tap se hello, double tap se magic, hold se heart, 4 quick taps se fire. All 24 se reactions chuno. Keyboard par F aur M try karo."],
+["Skelly moods","Tap se hello, double tap se magic, hold se heart, 4 quick taps se fire. All 132 se reactions chuno. Keyboard par F aur M try karo."],
   [icon("spark") + " v41 studio", "Day ritual timeline (morning/midday/evening neon tiles) · week circles with progress rings · ring rail (tasks/focus/accuracy) · segmented arc gauge Aaj-ka-balance · theme studio: presets, radius/density sliders, switches, bot faces + glow · night-scene empty states · floating bnav bubble — sab isi single file me, zero library."],
   [icon("user3d") + " Live 3D companions", "Guru aur Skully offline chalte hain. Guru ko drag karke ghumaao, hold karke pat karo, double tap se wink. All 48 mein expressions aur eye colours milenge. Chimes optional hain. Settings mein 2D art bhi hai."],
   [icon("guru") + " Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
@@ -16636,13 +16663,34 @@ function dial41(t, p) {
     "</small></div></div>"
   );
 }
+/* == v45 · W760: offscreen freeze — continuous canvas loops sirf tabhi draw
+ * karte hain jab canvas viewport me ho (battery/CPU). jsdom/old browsers me
+ * IntersectionObserver nahi => ssSeen() hamesha true, behaviour unchanged. == */
+const ssVis45 = ("WeakMap" in window) ? new WeakMap() : null;
+let ssIO45 = null;
+try {
+  ssIO45 = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((es) => {
+        for (const e of es) {
+          if (ssVis45) ssVis45.set(e.target, e.isIntersecting);
+          if (e.isIntersecting && e.target.ssWake) e.target.ssWake();
+        }
+      }, { rootMargin: "96px" })
+    : null;
+} catch (e45) { ssIO45 = null; }
+function ssSeen(el) {
+  if (!el || !ssIO45 || !ssVis45) return true;
+  if (!ssVis45.has(el)) { ssVis45.set(el, true); ssIO45.observe(el); }
+  return ssVis45.get(el) !== false;
+}
+
 /* == WAVE 45: Perf pass == */
 function live41() {
   cancelAnimationFrame(raf41);
   const t = db.timer,
     ring = $("#elapsed41");
   if (!t || locked) {
-    document.title = "StudySaathi v44";
+    document.title = "StudySaathi v45";
     return;
   }
   const ms = t.goalMs - elapsed(t),
@@ -16654,14 +16702,15 @@ function live41() {
   });
   document.querySelectorAll(".mini41").forEach(el=>el.style.setProperty("--complete",fraction*360+"deg"))
   if (!ring) return;
-  ring.style.strokeDashoffset = 100 * (1 - fraction);
-  document
-    .querySelectorAll(".mile41")
-    .forEach((c, i) => c.classList.toggle("passed", fraction >= (i + 1) / 4));
   const orb = ring.closest(".orbit41");
-
-  orb.classList.toggle("paused", !t.startTimestamp);
-  orb.classList.toggle("final41", ms <= 60000);
+  if (ssSeen(ring)) {
+    ring.style.strokeDashoffset = 100 * (1 - fraction);
+    document
+      .querySelectorAll(".mile41")
+      .forEach((c, i) => c.classList.toggle("passed", fraction >= (i + 1) / 4));
+    orb.classList.toggle("paused", !t.startTimestamp);
+    orb.classList.toggle("final41", ms <= 60000);
+  }
   if (!t.startTimestamp || recovery || document.hidden || document.querySelector("dialog[open]") || ms <= 0)
     return;
   if (ms <= 60000 && txt !== lastSec41 && ui.tick41===1 && db.productivity.prefs.sound) {
@@ -16982,7 +17031,7 @@ function settings41(html) {
     ["Data & Backup", "Apni copy sambhalo", "download", backup41(privacy.outerHTML)],
     [
       "About & Guide",
-      "StudySaathi v44",
+      "StudySaathi v45",
       "house",
       btn("guide", "Guide") +
         tag41("tour", "Tour dobara") +
@@ -17144,6 +17193,209 @@ const skBook = {
   sleep: ["Sleep", "asleep", "Main rest kar raha hoon. Tap se jaga do."],
   dance: ["Dance", "dance", "Chhota sa dance break!"],
 };
+/* == Skelly · expression scores, v43 == */
+// Each row maps nine expressions to face shapes. The pose score defines
+// head pitch, roll, tempo, bounce, arm lift and a pair of light colours.
+const skScores = [
+  [
+    "Joy",
+    "#ffb331",
+    "#ff689f",
+    -0.06,
+    0.12,
+    7,
+    8,
+    0.22,
+    "Glee Shining Bliss Thrilled Ecstatic Jolly Radiant Euphoric Jubilant",
+    "happy proud calm excited dance laugh delighted impressed cheer",
+  ],
+  [
+    "Care",
+    "#ff699f",
+    "#ffbe89",
+    0.07,
+    0.19,
+    3,
+    2,
+    0.12,
+    "Grateful Tender Blushing Kind Warm Trusting Thankful Comforted Affectionate",
+    "relieved delighted shy encourage happy listening calm relieved delighted",
+  ],
+  [
+    "Play",
+    "#62f9de",
+    "#b396ff",
+    -0.04,
+    0.22,
+    8,
+    6,
+    0.19,
+    "Mischief Cheeky Giggly Goofy Sassy Silly Teasing Bouncy Giddy",
+    "wink pose laugh dizzy annoyed dance wink excited sing",
+  ],
+  [
+    "Wonder",
+    "#7aedff",
+    "#cc86ff",
+    -0.2,
+    0.1,
+    4,
+    3,
+    0.2,
+    "Curious Amazed Awestruck Intrigued Fascinated Stunned Dazzled Bewitched Enchanted",
+    "curious surprised impressed listening teaching scared proud dizzy excited",
+  ],
+  [
+    "Resolve",
+    "#ff714a",
+    "#ffdd69",
+    0.02,
+    0.05,
+    5,
+    3,
+    0.16,
+    "Brave Unstoppable Bold Fierce Driven Confident Defiant Fearless Victorious",
+    "determined focus pose angry teaching proud annoyed determined cheer",
+  ],
+  [
+    "Focus",
+    "#54e7ff",
+    "#55ffb8",
+    0.09,
+    0.07,
+    3,
+    1,
+    0.05,
+    "Attentive Alert Absorbed Analytical Pensive Reflective Intent Inspired Inventive",
+    "listening awake focus curious thinking calm determined impressed excited",
+  ],
+  [
+    "Calm",
+    "#67e7ba",
+    "#85bbff",
+    0.1,
+    0.1,
+    2,
+    1,
+    -0.06,
+    "Serene Peaceful Relaxed Content Patient Balanced Hopeful Relieved Zen",
+    "calm break relieved happy listening focus encourage relieved asleep",
+  ],
+  [
+    "Blue",
+    "#72a1ff",
+    "#c4b8ff",
+    0.23,
+    0.14,
+    2.6,
+    -4,
+    -0.13,
+    "Downcast Gloomy Lonely Homesick Upset Dismayed Disappointed Regretful Wistful",
+    "sad bored worried sleepy sick surprised disappointed embarrassed thinking",
+  ],
+  [
+    "Nerves",
+    "#c59aff",
+    "#ff9ccb",
+    0.03,
+    0.16,
+    10,
+    2,
+    -0.02,
+    "Nervous Anxious Startled Uneasy Timid Tense Worried Shaken Panicked",
+    "worried dizzy scared confused shy focus worried surprised scared",
+  ],
+  [
+    "Heat",
+    "#ff493d",
+    "#ff9864",
+    0.11,
+    0.08,
+    8,
+    3,
+    0.14,
+    "Irritated Frustrated Grumpy Furious Impatient Annoyed Outraged Offended Raging",
+    "annoyed frustrated bored angry focus annoyed surprised disappointed angry",
+  ],
+  [
+    "Doubt",
+    "#f69dff",
+    "#6fb9ff",
+    0.02,
+    0.27,
+    4,
+    1,
+    0.08,
+    "Suspicious Skeptical Unsure Puzzled Hesitant Dubious Baffled Perplexed Torn",
+    "annoyed curious worried confused shy thinking surprised dizzy disagree",
+  ],
+  [
+    "Rest",
+    "#9792ff",
+    "#ffb6de",
+    0.19,
+    0.16,
+    1.8,
+    -2,
+    -0.12,
+    "Drowsy Dreamy Weary Drained Yawning Sleepy Lazy Cozy Refreshed",
+    "sleepy calm sick bored yawn asleep break relieved awake",
+  ],
+];
+const skExtra = Object.create(null);
+const skPalette = {
+  wave: "#78e5ff",
+  happy: "#ffcb59",
+  wink: "#ff8dbc",
+  cool: "#58eaff",
+  cheer: "#ffba48",
+  think: "#bf95ff",
+  sad: "#91baff",
+  shock: "#ffe88b",
+  confused: "#fa99db",
+  tired: "#a39aff",
+  loading: "#77efe1",
+  idea: "#fff391",
+  error: "#ff667d",
+  "low-battery": "#ff9369",
+  sleep: "#a49aff",
+  dance: "#ff78c1",
+};
+for (const [group, from, to, pitch, roll, speed, lift, arm, labels, faces] of skScores) {
+  labels.split(" ").forEach((label, i) => {
+    const id = label.toLowerCase(),
+      face = faces.split(" ")[i];
+    const blend = [1, 3, 5].map((j) => {
+      const a = parseInt(from.slice(j, j + 2), 16),
+        b = parseInt(to.slice(j, j + 2), 16);
+      return Math.round(a + ((b - a) * i) / 8)
+        .toString(16)
+        .padStart(2, "0");
+    });
+    skPalette[id] = "#" + blend.join("");
+    skBook[id] = [label, face, guruMoods[face][3]];
+    skExtra[id] = { group, i, pitch, roll, speed, lift, arm };
+  });
+}
+function skAct(name, a, m, aim) {
+  const { i, pitch, roll, speed, lift, arm } = skExtra[m];
+  const v = skEnvelope(m, a),
+    phase = a * speed * (0.79 + i * 0.065);
+  const side = i % 2 ? -1 : 1,
+    s = Math.sin(phase),
+    b = Math.cos(phase * 0.72);
+  const nod = Math.sin(phase * 1.4) * (0.035 + 0.012 * (i % 4)),
+    lean = side * roll * (0.45 + i * 0.064);
+  const rise = lift > 0 ? lift * (1 - b) * 0.5 : lift;
+  const tracks = {
+    Hood: [pitch + nod, aim * 0.32 + side * (0.04 + 0.017 * i) * b, lean + s * roll * 0.38, 0, 1.8 * s, 0],
+    Spine: [pitch * 0.31, lean * 0.29 * b, lean * 0.25 * s, 0, rise, 0],
+    "Staff arm": [0, 0, 0.032 * side * s, 0, rise * 0.65, 0],
+    "Spell arm": [0.045 * s, arm * b, arm * (0.9 + 0.4 * s) + i * 0.006, 0, 0, 0],
+    Wrist: [0, 0.13 * b, lean + 0.14 * s + nod, 0, 0, 0],
+  };
+  return tracks[name]?.map((x) => x * v);
+}
 const skClips41 = Object.keys(skBook);
 const skDuration = (m) =>
   m === "sleep"
@@ -17152,10 +17404,10 @@ const skDuration = (m) =>
       ? 5.4
       : 3.25;
 const skEnvelope = (m, a) => Math.min(1, Math.max(0, a * 3.8), Math.max(0, (skDuration(m) - a) * 1.65));
-const skTone = (m) =>
+const skTone = (m) => skPalette[m] ||
   ({
     angry: "#ff4214",
-    spell: "#ff9c2b",
+    spell: "#ffb737",
     shield: "#24e7ff",
     frost: "#75dbff",
     storm: "#c991ff",
@@ -17165,6 +17417,7 @@ const skTone = (m) =>
   })[m] || "#ff7dcd";
 /* == Wave 02 · Joint animation tracks == */
 function skMotion42(name, t, m, a, aim) {
+  if(skExtra[m])return skAct(name,a,m,aim);
   const v = skEnvelope(m, a),
     u = Math.sin(a * 4),
     beat = Math.sin(a * 9),
@@ -17332,62 +17585,128 @@ function skFX42(c, draw, m, age, yaw, mini) {
     glow(0, 26, 117, "#ff3804", 0.24);
     c.restore();
   }
-  /* == Wave 04 · Rotating constellation seals == */
-  function seal(anchor, r, reverse) {
-    const [px, py, k, depth] = anchor;
-    c.save();
-    if (depth < 0) c.globalCompositeOperation = "destination-over";
-    c.translate(px, py);
-    c.scale((k * r) / 70, (k * r) / 70);
-    c.rotate(0.12 * Math.sin(age * 2));
-    c.scale(0.74 + 0.2 * Math.cos(age * 2), 1);
-    glow(0, 0, 95, ink, 0.43);
-    c.lineJoin = "round";
-    c.lineCap = "round";
-    for (let pass = 0; pass < 2; pass++) {
-      c.save();
-      c.globalAlpha *= pass ? 1 : 0.26;
-      c.strokeStyle = pass ? "#fff4c4" : ink;
-      c.lineWidth = pass ? 1.1 : 6;
-      c.rotate(age * reverse * 0.66);
-      for (let radius of [22, 48, 62, 68]) {
-        c.beginPath();
-        c.arc(0, 0, radius, 0, tau);
-        c.stroke();
-      }
-      for (let i = 0; i < 36; i++) {
-        c.rotate(tau / 36);
-        c.beginPath();
-        c.moveTo(0, 52);
-        c.lineTo(i % 3 ? 0 : 4, 58);
-        if (i % 3 === 0) c.lineTo(-3, 59);
-        c.stroke();
-      }
-      c.rotate(-age * reverse * 1.6);
-      for (let j = 0; j < 3; j++) {
-        c.rotate(tau / 12);
-        c.beginPath();
-        for (let i = 0; i <= 4; i++) c.lineTo(46 * Math.cos((i * tau) / 4), 46 * Math.sin((i * tau) / 4));
-        c.stroke();
-      }
-      c.restore();
-    }
-    c.rotate(age);
-    c.fillStyle = "#fff5b4";
+/* == Skelly · five spell geometries == */
+const [secondary, points] =
+  {
+    spell: ["#ff587d", 8],
+    shield: ["#327bff", 6],
+    storm: ["#6845ff", 5],
+    frost: ["#36a3ff", 6],
+    nova: ["#ff7435", 12],
+  }[m] || [];
+function seal(anchor, r, reverse, halo = false) {
+  const inkCss = "#100e1a";   // v45 fix: numeric ink would throw in addColorStop/glow
+  const [px, py, k, depth] = anchor;
+  c.save();
+  if (halo || depth < 0) c.globalCompositeOperation = "destination-over";
+  c.translate(px, py);
+  c.scale((k * r) / 70, (k * r) / 70);
+  const t = age * reverse;
+  c.rotate(0.1 * Math.sin(t * 2));
+  c.scale(0.92 + 0.07 * Math.cos(t * 1.6), 1);
+  const gradient = c.createLinearGradient(-48, -48, 42, 59);
+  gradient.addColorStop(0, "#ffffff");
+  gradient.addColorStop(0.35, inkCss);
+  gradient.addColorStop(0.77, secondary);
+  gradient.addColorStop(1, inkCss);
+  c.lineJoin = "round";
+  c.lineCap = "round";
+  function ring(rad, start = 0, length = tau) {
     c.beginPath();
-    for (let i = 0; i < 12; i++) {
-      let a = (i * tau) / 12,
-        d = i % 2 ? 5 : 18;
-      c.lineTo(d * Math.cos(a), d * Math.sin(a));
-    }
-    c.fill();
-    sparks(0, 0, 71, mini ? 12 : 52, false);
-    c.restore();
+    c.arc(0, 0, rad, start, start + length);
+    c.stroke();
   }
-  if (magic) {
-    const open = 0.22 + 0.78 * v;
-    seal(draw.palm, open * (m === "shield" ? 82 : 61), 1);
-    seal(draw.staff, open * 43, -1);
+  function star(n, out, inside) {
+    c.beginPath();
+    for (let i = 0; i < n * 2; i++) {
+      const a = (tau * i) / (2 * n),
+        d = i % 2 ? inside : out;
+      c.lineTo(Math.cos(a) * d, Math.sin(a) * d);
+    }
+    c.closePath();
+  }
+  if (!halo && depth >= 0) {
+    c.fillStyle = "#160f39b8";
+    c.beginPath();
+    c.arc(0, 0, 60, 0, tau);
+    c.fill();
+    glow(0, 0, 85, secondary, 0.56);
+  } else if (halo) c.globalAlpha *= 0.49;
+  c.strokeStyle = gradient;
+  c.lineWidth = halo ? 0.8 : 2.3;
+  c.save();
+  c.rotate(t * 0.45);
+  for (let j = 0; j < points; j++) {
+    c.rotate(tau / points);
+    ring(65, 0.055, tau / points - 0.11);
+    c.beginPath();
+    c.moveTo(57, 0);
+    c.lineTo(66, -3);
+    c.lineTo(73, 0);
+    c.lineTo(66, 3);
+    c.closePath();
+    c.fillStyle = "#fffbe9";
+    c.fill();
+  }
+  c.restore();
+  ring(56);
+  c.rotate(-t * 0.36);
+  c.lineWidth = halo ? 0.85 : 2.8;
+  for (let j = 0; j < points; j++) {
+    c.rotate(tau / points);
+    c.beginPath();
+    if (m === "spell") {
+      c.moveTo(12, 0);
+      c.quadraticCurveTo(28, -21, 54, 0);
+      c.quadraticCurveTo(28, 21, 12, 0);
+    } else if (m === "storm") {
+      c.moveTo(9, 0);
+      c.lineTo(34, -18);
+      c.lineTo(29, -5);
+      c.lineTo(54, -10);
+      c.lineTo(21, 11);
+      c.lineTo(24, 1);
+      c.closePath();
+    } else if (m === "frost") {
+      c.moveTo(0, 0);
+      c.lineTo(53, 0);
+      for (const d of [23, 36]) {
+        c.moveTo(d + 9, -10);
+        c.lineTo(d, 0);
+        c.lineTo(d + 9, 10);
+      }
+    } else if (m === "shield") {
+      c.moveTo(36, -21);
+      c.lineTo(36, 21);
+      c.lineTo(47, 27);
+      c.lineTo(47, -27);
+      c.closePath();
+    } else {
+      c.moveTo(14, -6);
+      c.lineTo(j % 2 ? 37 : 54, 0);
+      c.lineTo(14, 6);
+    }
+    c.stroke();
+  }
+  c.rotate(t * 0.93);
+  c.strokeStyle = "#fff8dc";
+  c.lineWidth = halo ? 0.6 : 1.6;
+  star(points, 51, m === "shield" ? 44 : 23);
+  c.stroke();
+  if (!halo) {
+    glow(0, 0, 28, inkCss, 0.88);
+    c.fillStyle = "#fff";
+    star(4, 20, 6);
+    c.fill();
+    sparks(0, 0, 70, mini ? 8 : 24, false);
+  }
+  c.restore();
+}
+if (magic) {
+  const open = 0.25 + 0.75 * v;
+  seal(draw.palm, open * (m === "shield" ? 86 : 74), 1);
+  seal(draw.staff, open * 48, -1);
+  if (!mini) seal([x, y + u * 107, u, -1], open * 187, -0.35, true);
     /* == Wave 05 · Spell trail == */
     const [ax, ay] = draw.staff,
       [bx, by] = draw.palm;
@@ -17437,27 +17756,64 @@ function skFX42(c, draw, m, age, yaw, mini) {
   c.restore();
 }
 /* == Wave 07 · Face library and quick actions == */
+/* == Skelly · reaction browser == */
+const spells43 = ["spell", "shield", "frost", "storm", "nova"];
 function skPanel42() {
   return (
-    '<div class="skLibrary" hidden><div class="skShelf"><b>24 reactions</b><button type="button" data-sk="back" aria-label="Close moods">' +
+    '<div class="skLibrary" hidden><div class="skShelf"><b>132 reactions</b><button type="button" data-sk="back" aria-label="Close moods">' +
     skIcon("close") +
-    '</button></div><p>Tap se mood badlo · Double tap se magic · Hold se head pat · 4 fast taps se fire</p><div class="skGrid">' +
-    skClips41
-      .map(
-        (m) =>
-          '<button type="button" data-sk-mood="' +
-          m +
-          '" style="--iris:' +
-          skTone(m) +
-          '">' +
-          robotBadge(skBook[m][1]) +
-          "<span>" +
-          skBook[m][0] +
-          "</span></button>",
-      )
+    '</button></div><div class="skFilter"><input type="search" aria-label="Find reaction" placeholder="Search moods"><select aria-label="Mood group">' +
+    ["All", "Magic", "Classics", ...skScores.map((row) => row[0])]
+      .map((g) => "<option>" + g + "</option>")
       .join("") +
-    "</div></div>"
+    '</select></div><div class="skGrid"></div></div>'
   );
+}
+function skFilter43(panel, canvas) {
+  const field = panel.querySelector("input"),
+    group = panel.querySelector("select"),
+    grid = panel.querySelector(".skGrid");
+  let previous;
+  function refresh() {
+    const query = field.value.toLowerCase().trim();
+    const selection = group.value + "|" + query;
+    panel.scrollTop = 0;
+    if (previous === selection) return;
+    previous = selection;
+    const list = skClips41.filter((m) => {
+      const category = skExtra[m]?.group || "Classics";
+      const magic = spells43.includes(m);
+      return (
+        (group.value === "All" || group.value === category || (group.value === "Magic" && magic)) &&
+        [m, skBook[m][0], category, magic ? "magic" : ""].join(" ").toLowerCase().includes(query)
+      );
+    });
+    panel.querySelector("b").textContent = list.length + (list.length === 1 ? " reaction" : " reactions");
+    grid.innerHTML =
+      list
+        .map(
+          (m) =>
+            '<button type="button" data-sk-mood="' +
+            m +
+            '" aria-pressed="' +
+            (m === canvas.dataset.skFace) +
+            '" style="--iris:' +
+            skTone(m) +
+            '">' +
+            robotBadge(skBook[m][1]) +
+            "<span>" +
+            skBook[m][0] +
+            "</span></button>",
+        )
+        .join("") || '<p style="grid-column:1/-1">Try another mood or choose All.</p>';
+    panel.scrollTop = 0;
+  }
+  field.oninput = refresh;
+  group.onchange = () => {
+    field.value = "";
+    refresh();
+  };
+  return refresh;
 }
 /* == Wave 08 · Audio feedback, off by default == */
 let skSound42 = false,
@@ -17516,7 +17872,7 @@ function energy41() {
     " min free</b></div>" +
     (n < 30 ? "Time kam hai. Ek hi priority rakho." : "") +
     "<details><summary>Skully moods</summary>" +
-    skClips41.map((m) => tag41("sk:" + m, m)).join("") +
+    skClips41.slice(0,24).map((m) => tag41("sk:" + m, m)).join("") +
     "</details></div>"
   );
 }
