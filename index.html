@@ -1,11 +1,63 @@
 <!doctype html>
-<!-- StudySaathi v40 -->
+<!-- StudySaathi v41 -->
+<!--
+W01 · Palette law apply
+W02 · Radius law
+W03 · Spacing/density tokens
+W04 · Settings chunking
+W05 · Liquid navigation notch
+W06 · Gradient pill CTA
+W07 · Glow switches
+W08 · Dual-ring loader
+W09 · Theme studio v2
+W10 · Colour meanings guide
+W11 · 10 preset palettes
+W12 · Liquid glass kit
+W13 · Glow-line dividers (18 styles)
+W14 · Ritual timeline neon refresh
+W15 · Sleep-style analytics arc
+W16 · Smart Break card
+W17 · Edge ring rail + popover
+W18 · 404 mascot page
+W19 · Bot face component (30 moods)
+W20 · Face accessories layer
+W21 · Bot customizer + export
+W22 · Welcome/PIN restyle
+W23 · Focus Studio dial
+W24 · Timer stats strip + history rows
+W25 · Break coach + cross-signals
+W26 · Tablet icon rail
+W27 · Tablet 2-col Guru/Skelly
+W28 · Tablet 2-col Home/Analytics/Practice/Settings
+W29 · Touch & hover hygiene
+W30 · Tablet type/pad scale
+W31 · Scully turntable rebuild
+W32 · Scully expression clips
+W33 · Day-energy battery metaphor
+W34 · signalBots cross-react
+W35 · Home hero calm-down
+W36 · Card system unify
+W37 · Emoji sweep final
+W38 · Motion polish pass
+W39 · Bold focus rings toggle
+W40 · Grid-lines dev toggle
+W41 · Toast system v2
+W42 · Dialog/modal v2
+W43 · Empty states scenes
+W44 · Guide update
+W45 · Perf pass
+W46 · PWA polish
+W47 · 9 logo marks
+W48 · Backup screen v2
+W49 · Onboarding tour v2
+W50 · Final QA wave
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
     <link rel="manifest" href="manifest.webmanifest">
-    <title>StudySaathi v40 · Study & practice</title>
+    <title>StudySaathi v41 · Study & practice</title>
     <style>
       /* == EMBEDDED TYPEFACES == */
 /* Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
@@ -28,7 +80,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -232,7 +284,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -3440,8 +3492,1077 @@ main:has(.skLayout) .card {overflow-wrap:anywhere;max-width:100%}
   background: var(--rLine);
 }
 </style>
-  </head>
-  <body>
+  <style>
+/* W01 */
+/* W50 */
+/* W49 */
+/* W48 */
+/* W47 */
+/* W46 */
+/* W45 */
+/* W44 */
+/* W43 */
+/* W42 */
+/* W41 */
+/* W40 */
+/* W39 */
+/* W37 */
+/* W36 */
+/* W35 */
+/* W34 */
+/* W33 */
+/* W32 */
+/* W31 */
+/* W30 */
+/* W29 */
+/* W28 */
+/* W27 */
+/* W25 */
+/* W24 */
+/* W21 */
+/* W20 */
+/* W19 */
+/* W18 */
+/* W17 */
+/* W16 */
+/* W15 */
+/* W11 */
+/* W10 */
+/* W09 */
+/* W03 */
+:root {
+  --brand: #7c3aed;
+  --brand2: #a78bfa;
+  --ice: #0891b2;
+  --bone: #b45309;
+  --ok: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --surf: #fff;
+  --surf2: #f5f5fb;
+  --line: #dedfeb;
+  --text: #18182c;
+  --muted: #606179;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --pad: calc(16px * var(--dens, 1));
+  --inner: max(4px, calc(var(--rad) - var(--pad)));
+  --shine: color-mix(in oklab, var(--brand) 24%, transparent);
+}
+:root[data-mode="Dark"] {
+  --surf: #191a2a;
+  --surf2: #10111d;
+  --line: #34354b;
+  --text: #f5f4ff;
+  --muted: #b5b6ce;
+  --brand: #a78bfa;
+  --ice: #22d3ee;
+  --bone: #f59e0b;
+}
+html body {
+  background: var(--surf2) !important;
+  color: var(--text);
+  font-family: var(--font41), system-ui;
+  --g1: var(--brand);
+  --g2: var(--ice);
+  --g3: var(--brand2);
+  --accent: var(--brand);
+  --card: var(--surf);
+  --border: var(--line);
+}
+body:before {
+  opacity: 0.22 !important;
+}
+body main {
+  max-width: 1180px;
+  min-width: 0;
+}
+body :is(h1, h2, h3) {
+  font-family: var(--font41), system-ui;
+  color: var(--text);
+}
+body h1 {
+  background: linear-gradient(120deg, var(--brand), var(--brand2)) !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+}
+/* W02 */
+body :is(.card, .bcard, .slot, dialog, .hero, .climb) {
+  background: var(--surf) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--rad) !important;
+  box-shadow:
+    0 5px 20px #14143a08,
+    inset 0 1px #ffffff30 !important;
+  padding: var(--pad);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body .card :is(input:not([type="checkbox"]), select, .chip, button:not(.primary), .inset),
+dialog .card {
+  border-radius: var(--inner) !important;
+}
+body button {
+  min-height: 44px;
+  transition: transform 90ms;
+}
+body button:active {
+  transform: scale(0.97);
+}
+body button:not(.primary, .sw, .tick, .on, .active) {
+  background-image: none;
+}
+body .row {
+  min-height: 48px;
+}
+body .card > *,
+.studio41 > *,
+.pair41 > *,
+.settings41 > * {
+  min-width: 0;
+  max-width: 100%;
+}
+/* W04 */
+.settings41 > div:first-child > button {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding: 14px;
+  text-align: left;
+  margin: 8px 0;
+  background: var(--surf);
+}
+.settings41 button span {
+  flex: 1;
+}
+.settings41 small,
+.tiles41 small {
+  display: block;
+  margin-top: 4px;
+}
+.selected41 {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 2px var(--shine);
+}
+#panels41 {
+  scroll-margin-top: 24px;
+}
+.choices41,
+.tiles41 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.tiles41 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tiles41 > div {
+  background: var(--surf2);
+  padding: 10px;
+  border-radius: var(--inner);
+}
+.choices41 button {
+  display: block;
+  padding: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.palettes41 {
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+.palettes41 i {
+  display: inline-block;
+  width: 24%;
+  height: 20px;
+}
+body svg.face41 {
+  width: 46px;
+  height: 44px;
+  vertical-align: middle;
+  stroke: none;
+}
+.show41 {
+  text-align: center;
+}
+.show41 svg.face41 {
+  width: 128px;
+  height: 120px;
+}
+/* W05 */
+#app > nav.bnav {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+  isolation: isolate;
+  padding-top: 17px !important;
+}
+#app > nav.bnav:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  mask: radial-gradient(circle 30px at var(--nx) 0, transparent 29px, #000 30px);
+  background: var(--surf);
+  border: 1px solid var(--line);
+  z-index: -1;
+}
+#app > nav.bnav button.float41 {
+  position: absolute;
+  left: var(--nx);
+  top: -30px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  background: var(--surf);
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  box-shadow: 0 2px 12px var(--shine);
+  color: var(--brand);
+  font-size: 13px;
+}
+#app > nav.bnav button:not(.float41) {
+  padding-top: 10px !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--text);
+}
+#app > nav.bnav button.on {
+  color: var(--brand);
+}
+#app > nav.bnav button:before,
+#app > nav.bnav button:after {
+  display: none;
+}
+/* W06 */
+body button.primary,
+body .card button.primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg, var(--brand), #5534cd, var(--ice)) !important;
+  border-radius: 999px !important;
+  color: white !important;
+  box-shadow: 0 6px 16px var(--shine) !important;
+}
+body button.primary:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff3;
+  transform: skew(-20deg) translateX(-130%);
+  transition: transform 0.5s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  body button.primary:hover:after {
+    transform: skew(-20deg) translateX(130%);
+  }
+}
+/* W07 */
+body input[type="checkbox"] {
+  appearance: none;
+  display: inline-block;
+  width: 48px;
+  min-width: 48px;
+  height: 26px;
+  min-height: 26px;
+  padding: 3px;
+  border-radius: 25px;
+  background: var(--line);
+  border: 0;
+}
+body input[type="checkbox"]:after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+body input[type="checkbox"]:checked {
+  background: var(--brand);
+  filter: url(#switch-glow);
+}
+body input[type="checkbox"]:checked:after {
+  transform: translateX(22px);
+}
+body label.spread {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+/* W08 */
+#load41 {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 9999;
+  pointer-events: none;
+}
+.dual41,
+.dual41:after {
+  display: block;
+  content: "";
+  width: 38px;
+  height: 38px;
+  border: 4px solid var(--line);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: rotate41 1s linear infinite;
+}
+.dual41:after {
+  margin: 3px;
+  width: 24px;
+  height: 24px;
+  border-top-color: var(--ice);
+  animation-direction: reverse;
+}
+@keyframes rotate41 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* W12 */
+body :is(input, select, textarea, .chip, dialog, #notice) {
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px #ffffff40;
+}
+body :is(dialog, #notice) {
+  background: color-mix(in srgb, var(--surf) 94%, transparent) !important;
+  color: var(--text);
+  backdrop-filter: blur(16px);
+}
+dialog::backdrop {
+  background: #11152e88;
+  backdrop-filter: blur(5px);
+}
+/* W13 */
+.glowline,
+main h2:after,
+main h1:after {
+  content: "";
+  display: block;
+  height: var(--gh);
+  width: var(--gw);
+  border: none;
+  background: var(--gl);
+  box-shadow: 0 0 8px var(--gl);
+  margin: 8px 0 12px;
+}
+/* W14 */
+.rit .tile {
+  background: var(--surf) !important;
+  --c: var(--brand) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--brand),
+    0 0 10px var(--shine) !important;
+}
+.rit .dot {
+  background: var(--brand) !important;
+  box-shadow: 0 0 8px var(--brand) !important;
+}
+/* W22 */
+.setup .hero,
+#unlock {
+  border-top: 8px solid var(--ice) !important;
+  background: radial-gradient(ellipse at 100% 0%, #18d8b83b, transparent 62%), var(--surf) !important;
+}
+/* W23 */
+.center41 {
+  text-align: center;
+}
+.orbit41 {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 310px);
+  aspect-ratio: 1;
+  margin: 20px auto;
+  container-type: inline-size;
+}
+.orbit41 :is(svg, canvas),
+.clock41 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.clock41 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.clock41 #timer {
+  font:
+    650 22cqw/1 Inter,
+    system-ui;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+}
+.clock41 small {
+  max-width: 64%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.orbit41.paused .arc41 {
+  opacity: 0.56;
+}
+.passed {
+  fill: var(--ice);
+  filter: url(#switch-glow);
+}
+.final41 #elapsed41 {
+  stroke: var(--warn);
+}
+.final41 .arc41,
+.paused + * button.primary {
+  animation: beat41 1s alternate infinite;
+}
+@keyframes beat41 {
+  to {
+    opacity: 0.65;
+  }
+}
+.week41 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  text-align: center;
+  font-size: 12px;
+}
+.week41 i {
+  display: block;
+  margin: 4px auto;
+  width: 18px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--brand);
+}
+.history41 .item {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: var(--inner);
+  margin-top: 8px;
+}
+body:not(.zen41) [data-wave="exit"],
+body.zen41 #app > :not(main),
+.zen41 main > :not(.studio41),
+.zen41 .studio41 > :last-child,
+.zen41 .center41 > :not(.orbit41, [data-wave="exit"]) {
+  display: none !important;
+}
+body.zen41 #app main {
+  margin: auto !important;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 8px !important;
+  width: 100%;
+}
+.zen41 .studio41 {
+  display: block !important;
+  width: min(100%, 540px);
+}
+.zen41 .orbit41 {
+  width: min(100%, 64vh);
+}
+/* W26 */
+@media (min-width: 900px) {
+  #app > nav.bnav {
+    display: none !important;
+  }
+  #app > nav:not(.bnav) {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 auto 0 0;
+    width: 72px !important;
+    flex-direction: column;
+    overflow: auto;
+    height: 100dvh;
+    padding: 8px;
+    gap: 4px;
+    background: var(--surf) !important;
+  }
+  #app > nav:not(.bnav) :is(.extra, .more) {
+    display: contents !important;
+  }
+  #app > nav:not(.bnav) button {
+    display: flex !important;
+    min-height: 46px;
+    justify-content: center;
+    padding: 10px;
+    font-size: 0;
+    gap: 0;
+    width: 100%;
+  }
+  #app > nav:not(.bnav) button svg {
+    width: 23px;
+    height: 23px;
+  }
+  #app > nav:not(.bnav) .active {
+    background: var(--brand);
+    color: white;
+  }
+  #app > nav:not(.bnav) .brand {
+    font-size: 0;
+    overflow: hidden;
+  }
+  #app > main {
+    margin: 0 auto 0 76px !important;
+    width: calc(100% - 80px) !important;
+    padding: 20px !important;
+  }
+  #app > .rail {
+    display: none !important;
+  }
+  .settings41,
+  .studio41,
+  main.pair41,
+  .skLayout {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px;
+    align-items: start;
+  }
+  .settings41 {
+    grid-template-columns: minmax(260px, 34%) minmax(0, 1fr) !important;
+  }
+  .settings41 > div:first-child,
+  .pair41 > .robotDesk,
+  .skLayout > .skStage {
+    position: sticky;
+    top: 16px;
+  }
+  .pair41 > h1,
+  .pair41 > .spread,
+  .pair41 > .bento,
+  .pair41 > .hm,
+  .pair41 > .card:has(.hm) {
+    grid-column: 1/-1;
+  }
+  .pair41 > .robotDesk {
+    grid-row: 2 / span 4;
+  }
+  .pair41 .bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root {
+    --pad: calc(20px * var(--dens, 1));
+  }
+  body {
+    font-size: 16px;
+  }
+  main h1 {
+    font-size: 2.16rem;
+  }
+}
+@media (min-width: 1100px) {
+  #app:has(main[data-view="Home"]) > .rail {
+    display: block !important;
+    width: 295px;
+    position: fixed;
+    right: 12px;
+    top: 12px;
+    bottom: 12px;
+    overflow: auto;
+  }
+  #app > main[data-view="Home"] {
+    width: calc(100% - 394px) !important;
+  }
+}
+@media (max-width: 899px) {
+  #app > nav:not(.bnav),
+  #app > .rail {
+    display: none !important;
+  }
+  #app > nav.bnav {
+    display: flex !important;
+  }
+  #app > main {
+    width: 100% !important;
+    margin: 0 !important;
+    padding-bottom: 145px !important;
+  }
+}
+@media (orientation: landscape) {
+  .orbit41 {
+    width: min(100%, 46vh, 320px);
+  }
+}
+/* W38 */
+@keyframes rise41 {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-anim="on"] main {
+    animation: rise41 0.14s;
+  }
+  html[data-anim="on"] :is(main .card, .tour, dialog[open]) {
+    animation: rise41 0.25s var(--delay, 0s) backwards;
+  }
+}
+html[data-focus="on"] :focus-visible {
+  outline: 3px solid var(--brand) !important;
+  outline-offset: 3px;
+}
+html[data-grid41="on"] body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 7px, #9686ff55 7px 8px);
+}
+#notice.show:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--brand);
+  width: calc(100% * var(--p));
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-anim="off"] :is(*, *:after, *:before) {
+  animation: none !important;
+  transition: none !important;
+}
+
+body .climb {
+  transform: none;
+  padding: 20px;
+}
+body .climb :is(.sub, .pct, small) {
+  color: var(--text);
+  text-shadow: none;
+  transform: none;
+}
+body .climb:before,
+body .climb:after {
+  display: none;
+}
+body .card.hero :is(h2, p, small) {
+  color: var(--text);
+}
+body input[type="range"] {
+  accent-color: var(--brand);
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+}
+body .studio41 section.center41 {
+  padding: 12px;
+}
+body .studio41 .orbit41 {
+  margin: 8px auto;
+}
+body .studio41 .row {
+  margin: 6px 0;
+  gap: 6px;
+}
+.studio41 .row button {
+  padding: 8px 12px;
+}
+body .studio41 [data-a="start"] {
+  width: min(90%, 320px);
+  font-size: 18px;
+  height: 52px;
+}
+body .studio41 details {
+  margin-top: 12px;
+}
+body .studio41 summary {
+  padding: 12px;
+  cursor: pointer;
+  color: var(--brand);
+}
+body .studio41 .grid {
+  margin-top: 14px;
+}
+body :is(.history41, .settings41) summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+body .mini41 {
+  font-variant-numeric: tabular-nums;
+}
+body .robotDesk > .mini41 {
+  position: absolute;
+  left: 40%;
+  top: 6px;
+  background: var(--rPlate);
+  z-index: 3;
+  border: 2px solid var(--brand);
+}
+body .swt.on {
+  filter: url(#switch-glow);
+}
+body .rail .slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body .scene41 svg.scene {
+  width: 100%;
+}
+body .face41 {
+  flex: none;
+}
+body .settings41 [data-wave^="botHue"] {
+  font-size: 24px;
+  padding: 0;
+  min-width: 44px;
+}
+body .settings41 [data-wave^="botHue"] span {
+  font-size: 26px;
+}
+body .settings41 .card .swt {
+  border-radius: 99px !important;
+}
+body .notice button,
+#notice button {
+  color: var(--brand);
+}
+body #notice.show {
+  border-radius: 14px;
+  overflow: hidden;
+}
+body #notice b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body .card .tick {
+  border-radius: 50% !important;
+}
+body .ringrail {
+  cursor: pointer;
+}
+body .card.bcard {
+  box-shadow: none;
+}
+@media (min-width: 1100px) {
+  #app > main[data-view="Home"] .ringrail {
+    position: fixed;
+    right: 10px;
+    top: 20vh;
+    flex-direction: column;
+    z-index: 2;
+  }
+  #app:has(main[data-view="Home"]) > .rail {
+    right: 74px;
+    width: 254px;
+  }
+  #app > main[data-view="Home"] {
+    width: calc(100% - 408px) !important;
+  }
+}
+@media (max-width: 650px) {
+  .studio41 .orbit41 {
+    width: min(100%, 275px);
+  }
+  .studio41 .row button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+}
+body .card .face41 {
+  background: none;
+}
+body .float41 svg.face41 {
+  width: 40px;
+  height: 37px;
+}
+body .card .week41 i {
+  background-color: var(--brand);
+}
+#app > nav.bnav button.float41 {
+  width: min(56px, 15vw);
+  height: min(56px, 15vw);
+  min-height: 44px;
+  top: max(-28px, -7.5vw);
+}
+body .card [type="checkbox"] {
+  border-radius: 50px !important;
+}
+body .card :is(.tag, .chip) {
+  color: var(--text);
+}
+@media (min-width: 900px) {
+  #app > nav:not(.bnav) button:is([data-a="Exams"], [data-a="Goals"], [data-a="Rewards"]) {
+    display: none !important;
+  }
+}
+body .rail .ringrail button {
+  min-width: 44px;
+}
+body .card :is(button, input, textarea, select) {
+  font-family: var(--font41), system-ui;
+}
+
+#app > nav.bnav button:not(.float41) {
+  padding-top: 16px !important;
+}
+#app > nav.bnav button.float41 {
+  top: -31px;
+}
+#app > nav.bnav button.float41:has(.mini41) {
+  font-size: 12px;
+}
+body .float41 .mini41 {
+  display: block;
+  letter-spacing: -0.6px;
+}
+body .card .glowline {
+  margin-inline: auto;
+}
+body .card .tag {
+  background: var(--surf2) !important;
+}
+body .swt.on {
+  background: var(--brand) !important;
+}
+html[data-style="flat"] body :is(.card, .bcard, .slot) {
+  box-shadow: none !important;
+}
+html[data-style="neon"] body :is(.card, .bcard, .slot) {
+  box-shadow: 0 0 14px var(--shine) !important;
+}
+body #app .rail .face svg {
+  width: 25px;
+  height: 25px;
+}
+body .mini41 {
+  display: inline-grid;
+  place-items: center;
+}
+body .settings41 .choices41 button:focus {
+  outline: 2px solid var(--brand);
+}
+body .card .history41 small {
+  color: var(--muted);
+}
+body .scene41 .scene {
+  margin-bottom: 8px;
+}
+body .studio41 .tag {
+  display: inline-flex;
+}
+body .studio41 .item {
+  flex-wrap: wrap;
+}
+body .studio41 .chip {
+  max-width: 100%;
+}
+body .studio41 .center41 input[type="range"] {
+  touch-action: pan-y;
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  #app:has(main[data-view="Home"]) > .rail {
+    display: block !important;
+    position: fixed;
+    top: 16px;
+    right: 14px;
+    width: 244px;
+    bottom: 12px;
+    overflow: auto;
+  }
+  #app > main[data-view="Home"] {
+    width: calc(100% - 332px) !important;
+  }
+}
+@media (min-width: 900px) {
+  #app > nav:not(.bnav) > .brand {
+    display: flex;
+    min-height: 44px;
+    justify-content: center;
+  }
+  #app > nav:not(.bnav) > .brand .logo {
+    display: grid;
+    place-items: center;
+    padding: 6px;
+  }
+  main[data-view="Practice"].pair41:has(.units26) > .card:first-of-type {
+    grid-column: 1;
+  }
+}
+@media (hover: none) {
+  body button:hover:not(:active) {
+    filter: none;
+  }
+}
+body .settings41 [data-wave^="palette:"] i {
+  height: 26px;
+}
+body .settings41 .sw.on {
+  box-shadow: 0 0 12px var(--shine);
+}
+body .card .tick {
+  width: 44px;
+  height: 44px;
+}
+body .studio41 [data-duration] {
+  min-height: 38px;
+}
+body .center41 button {
+  min-height: 44px;
+}
+body .tiles41 small {
+  font-weight: 400;
+}
+dialog[open] {
+  max-height: 92dvh;
+}
+
+#app > nav.bnav button.on svg {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  width: 21px !important;
+  height: 21px !important;
+  padding: 0 !important;
+}
+#app > nav.bnav button.on span {
+  color: var(--brand);
+}
+body #notice.show {
+  background: var(--surf) !important;
+}
+body #notice b {
+  font-size: 14px;
+}
+.sparks41 {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 103;
+}
+body main .history41 .item {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#panels41 [hidden] {
+  display: none !important;
+}
+#panels41 select {
+  max-width: 100%;
+}
+#panels41 .show41 {
+  border-radius: var(--rad);
+  padding: 16px;
+  background: var(--surf2);
+}
+body .swrow .sw {
+  min-height: 36px;
+}
+body main .card button.swt {
+  border-radius: 24px !important;
+  min-height: 26px;
+  display: inline-flex;
+}
+body .ringrail .ringchip {
+  min-width: 44px;
+}
+body .pill41 {
+  border: 1px solid var(--line);
+  background: var(--surf);
+  border-radius: 32px;
+  box-shadow: 0 3px 16px var(--shine);
+  padding: 5px;
+}
+body .card.scene41 {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+}
+.scene41 .scene {
+  grid-column: 1/-1;
+}
+body .card input[type="range"] {
+  box-shadow: none;
+}
+body .card .glowline,
+.glowline {
+  max-width: 100%;
+}
+body main .pill41 span.mini41 {
+  font-size: 12px;
+}
+body .robotDesk > .mini41 {
+  left: 35%;
+  min-width: 50px;
+  margin-top: 0;
+  padding: 0 3px;
+  font-size: 12px;
+}
+body .ringrail .ringchip svg {
+  stroke: none;
+}
+body .card .tag {
+  color: var(--muted);
+}
+body .card .bub {
+  background: var(--surf2);
+}
+body .orbit41:has(.passed) .passed {
+  stroke: var(--brand);
+}
+body .card .item small {
+  word-break: break-word;
+}
+body #notice.show:after {
+  height: 3px;
+}
+@media (max-width: 390px) {
+  body .robotDesk > .mini41 {
+    position: relative;
+    top: 0;
+    left: 6px;
+  }
+}
+@media (min-width: 900px) {
+  body main .wstrip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  body .studio41 .clock41 #timer {
+    font-size: 23cqw;
+  }
+}
+</style><style>
+body .robotDesk>.mini41,body .rail button:has(.mini41){background:linear-gradient(var(--surf),var(--surf)) padding-box,conic-gradient(var(--brand) var(--complete,0deg),var(--line) 0) border-box;color:var(--text);border:3px solid transparent;border-radius:30px}
+body .float41 .mini41{font-size:11px}
+body .card .sw.on{outline-offset:3px}
+body .card label.sld{padding:6px 0}
+body .card .sld input{accent-color:var(--brand)}
+body .card .robotAvatar{border-radius:16px}
+body .ringrail .ringchip{color:var(--text)}
+body .card .item{min-width:0}
+body .card .item .grow{min-width:0;overflow-wrap:anywhere}
+</style></head>
+  <body><svg width="0" height="0" style="position:absolute"><defs><filter id="switch-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg><div id="load41" hidden><i class="dual41"></i></div>
     <!--ISC License
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
@@ -3708,7 +4829,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <symbol id="i-m4" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><path d="M8.4 11.6c.6-1.1 2-1.1 2.6 0M13 11.6c.6-1.1 2-1.1 2.6 0"/><path d="M9.2 14.2c1.2 2.3 4.4 2.3 5.6 0"/></symbol>
 <symbol id="i-m5" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="4.5"/><path d="M12 6.5V4.5M10.6 4.5h2.8"/><path d="M9.2 9.6l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5zM14.8 9.6l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="currentColor" stroke="none"/><path d="M9 14.2c1.2 2.4 4.8 2.4 6 0"/></symbol>
     </svg>
-    <div id="app"><section class="setup card"><h1>StudySaathi</h1><p>Loading study planner…</p><noscript>Chrome ya Safari mein JavaScript enable karke kholo.</noscript></section></div>
+    <div id="app"><section class="setup card"><h1>StudySaathi</h1><p><i class="dual41"></i>Planner khul raha hai</p><noscript>Chrome ya Safari mein JavaScript enable karke kholo.</noscript></section></div>
     <dialog id="pop"></dialog>
     <div id="notice" role="status" aria-live="polite"></div>
     <div id="xpLive" class="visuallyHidden" aria-live="polite" aria-atomic="true"></div>
@@ -4842,7 +5963,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         pop.close();
         render();
         $("#scroll").scrollTop = q.changes[0].t.start * 3 - 60;
-        toast("Plan applied", () =>
+        signalBots("idea");toast("Plan applied", () =>
           save((d) => {
             check(snapshot === JSON.stringify(d.tasks), "Tasks changed. Undo unavailable.");
             d.tasks = before.tasks;
@@ -5788,12 +6909,20 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           accumulatedMs: 0,
         };
       }
-      function finishPhase(ms, auto = true) {
+      function restorePreset41(d){
+ try{
+  const a=JSON.parse(localStorage.getItem("ss-session41")||"null")
+  if(a && d.timer?.id===a.id && Number.isInteger(a.minutes) && a.minutes>0 && a.minutes<=180)
+    d.productivity.prefs[d.timer.mode]=a.minutes
+ }catch{}
+}
+function finishPhase(ms, auto = true) {
         const initial = db.timer;
         check(initial && range(ms, 0, initial.goalMs));
         save((d) => {
           const t = d.timer,
             p = d.productivity.prefs;
+          restorePreset41(d);
           if (t.mode === "focus") {
             const complete = ms === t.goalMs;
             if (ms > 0)
@@ -5818,7 +6947,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         recovery = false;
         gapMs = null;
         if (!locked && initial.mode === "focus" && ms === initial.goalMs)
-          { signalGuru("break"); toast("Focus complete · Break time"); }
+          { signalBots("cheer");if(!reduced.matches&&ui.anim!==0)confetti();zen41(false); toast("Focus complete · Break time"); }
       }
       function checkpoint() {
         if (
@@ -5839,7 +6968,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           t.startTimestamp = now;
         });
       }
-      function showClock() {
+      function showClock() { live41();
         const t = db.timer,
           el = $("#timer");
         if (!el || !t) return;
@@ -6015,42 +7144,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               " · " +
               esc(s.subject) +
               "</small></div><b>" +
-              Math.floor(s.ms / 60000) +
-              "m " +
-              Math.floor((s.ms % 60000) / 1000) +
-              "s</b>" +
-              (s.complete ? "Complete" : "Partial") +
+              fmt41(s.ms)+"</b>" + (s.complete ? '<span class="chip good">Complete</span>' : '<span class="chip">Partial</span>') +
               (s.task && task(s.task) && !done(task(s.task))
                 ? btn("toggle:" + s.task, "Complete task", "circle")
                 : "") +
               "</div>",
           )
           .join("");
-        return (
-          "<h1>Focus room</h1>" + guruLine() +
-          preferences +
-          '<section class="card hero centeredText"><span class="tag">' +
-          (t ? modeName[t.mode] : "Focus") +
-          " · Round " +
-          (t?.round || 1) +
-          " / " +
-          p.cycles +
-          "</span>" +
-          '<div class="dial" id="timer">' +
-          pad(p.focus) +
-          ":00</div>" +
-          controls +
-          "<p>Focus " +
-          p.focus +
-          "m · Break " +
-          p.short +
-          "m · Long break " +
-          p.long +
-          "m</p></section>" +
-          '<section class="card"><h3>Session history</h3>' +
-          (history || emptyMessage("Pehla focus session shuru karo.", "timer")) +
-          "</section>"
-        );
+        return studio41(t,p,controls,preferences,history);
       }
       function customClock() {
         const p = db.productivity.prefs;
@@ -6112,7 +7213,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             save((d) => {
               const p = d.productivity.prefs;
               p.focus = +k;
-              p.short = +k / 5;
+              p.short = +k===90?15:+k / 5;
             });
             break;
           case "custom":
@@ -6167,7 +7268,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             break;
           case "discard":
             if (!confirm("Discard this timer? Saved sessions will stay.")) return true;
-            save((d) => (d.timer = null));
+            save((d) => {restorePreset41(d);d.timer = null});
             recovery = false;
             break;
           case "habit":
@@ -6270,7 +7371,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const navButton = (a) => btn(a, L(a), navIcons[a], page === a ? "active" : "");
       const extraNav = () =>
         extraItems.map(navButton).join("") + (db.pin ? btn("lock", "Lock", "lock-keyhole") : "");
-      function navigation() {
+      /* == WAVE 26: Tablet icon rail == */
+function navigation() {
         return (
           "<nav>" +
           brand +
@@ -6315,7 +7417,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         tickAction = "";
       const reduced = matchMedia("(prefers-reduced-motion: reduce)");
       /* == UI KIT V1: TICK MORPH AND CARD ENTRY == */
-      function decorate() {
+      /* == WAVE 38: Motion polish pass == */
+function decorate() {
         const view = page + tab + filter + term;
         if (view !== lastView && !reduced.matches) {
           document.querySelectorAll("main .card").forEach((c, i) => {
@@ -6368,10 +7471,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           b = stats(after);
         if (a.xp !== b.xp) $("#xpLive").textContent = b.xp + " XP · Level " + b.level;
         if (b.level > a.level) {
-          signalGuru("cheer");
+          signalBots("cheer");
           toast("Level " + b.level + " · " + b.title);
           vibrate(true);
-        } else if (b.xp > a.xp || tickAction) { signalGuru("proud"); vibrate(false); }
+        } else if (b.xp > a.xp || tickAction) { signalBots("proud"); vibrate(false); }
       }
 
       /* == PERSISTENCE == */
@@ -6397,7 +7500,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         undo = null,
         toastId,
         drag = null,
-        recovery = !!db.timer,
+        recovery = !!db.timer?.startTimestamp,
         editDay,
         activeDate = today();
       function save(change) {
@@ -6423,7 +7526,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           feedback(previous, next);
       }
       let toastFrame;
-      function toast(msg, back) {
+      /* == WAVE 41: Toast system v2 == */
+function toast(msg, back) {
         clearTimeout(toastId);
         cancelAnimationFrame(toastFrame);
         notice.classList.remove("show");
@@ -6431,7 +7535,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         notice.innerHTML = msg
           ? (back ? '<span id="ring" aria-hidden="true"></span>' : "") +
             "<b>" +
-            ric(msg) +
+            botFace("happy")+ric(msg) +
             "</b>" +
             (back ? btn("undo", "Undo", "", "flat") : "")
           : "";
@@ -6442,7 +7546,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const begin = performance.now();
         if (back && !reduced.matches) {
           function step(t) {
-            const p = Math.max(0, 1 - (t - begin) / 8000);
+            const p = Math.max(0, 1 - (t - begin) / 6000);
             notice.style.setProperty("--p", p);
             if (p > 0 && !reduced.matches) toastFrame = requestAnimationFrame(step);
           }
@@ -6453,7 +7557,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           notice.classList.remove("show");
           notice.inert = true;
           toastId = setTimeout(() => notice.replaceChildren(), reduced.matches ? 0 : 320);
-        }, 8000);
+        }, 6000);
         notice.inert = false;
       }
       function fail(e) {
@@ -6478,20 +7582,21 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function applyUI() {
         const el = document.documentElement;
         el.dataset.style = ui.style || "flat";
-        el.style.setProperty("--rad", (ui.rad || 20) + "px");
+        el.style.setProperty("--rad", Math.min(16,ui.rad||16) + "px");
         el.style.setProperty("--dens", ui.dens || 1);
         el.dataset.anim = ui.anim === 0 ? "off" : "on";
         el.dataset.focus = ui.focus === 1 ? "on" : "off";
         if (ui.botCol) el.style.setProperty("--botcol", ui.botCol); else el.style.removeProperty("--botcol");
         if (ui.hex) { el.style.setProperty("--accent", ui.hex); el.style.setProperty("--press", ui.hex); el.style.setProperty("--tint", "color-mix(in srgb," + ui.hex + " 10%,var(--card))"); }
-        document.body.style.zoom = ui.zoom || 1;
+        document.body.style.zoom = ui.zoom || 1;style41();
       }
       function saveUI() { try { localStorage.setItem("ss-ui", JSON.stringify(ui)); } catch (e) { } applyUI(); }
       document.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (db.ready && !locked) openPal(); }
       });
       mq.onchange = () => theme();
-      function modal(title, body) {
+      /* == WAVE 42: Dialog/modal v2 == */
+function modal(title, body) {
         pop.innerHTML =
           '<div class="spread"><h2>' +
           title +
@@ -6571,7 +7676,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             "<p>Hinglish · Study, PW, revision, DPP, phone use, prayer, kal ka plan.</p>",
         ][i];
       }
-      function setup() {
+      /* == WAVE 22: Welcome/PIN restyle == */
+function setup() {
         const p = db.profile,
           i = db.step;
         return (
@@ -6582,7 +7688,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             ? '<div class="tag">RBSE · Class 11</div>' +
               "<h1>Aaj ki mehnat,<br>kal ki success.</h1>" +
               "<p>Apni padhai aur daily routine ek jagah plan karo.</p>" +
-              btn("next", "Get started", "arrow-right", "primary") +
+              btn("next", "Shuru karo", "arrow-right", "primary") +
               restore
             : "<small>STEP " +
               i +
@@ -6974,7 +8080,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
       });
 
-      function settings() {
+      function settings(){return settings41(baseSettings41())}
+      function baseSettings41() {
         return (
           '<h1>Settings</h1><form class="card" id="prefs">' +
           [0, 1, 2, 3].map((i) => fields(i, db.profile)).join("") +
@@ -6995,7 +8102,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         );
       }
 function model3dRow() {
-  return '<section class="card"><h3>\u{1F9CD} 3D companions</h3>' +
+  return '<section class="card"><h3> 3D companions</h3>' +
     "<p><small>Guru aur Skully ke 3D models ko drag karke ghumaao. Guru par hold se head pat aur double tap se wink. Purane phones ke liye 2D art bhi hai.</small></p>" +
     '<div class="row">' + btn("ui:3d:on", "3D models ON", "sparkles", ss3dOn ? "chip on" : "chip") +
     btn("ui:3d:off", "2D art", "sun-moon", ss3dOn ? "chip" : "chip on") +
@@ -7014,11 +8121,11 @@ function model3dRow() {
           '<div class="row">' + ["flat","glass","neon"].map((k) => btn("ui:style:" + k, k[0].toUpperCase() + k.slice(1), "", ui.style === k ? "chip on" : "chip")).join("") + "</div>" +
           "<p style='margin-top:10px'><small>Text size:</small></p>" +
           '<div class="row">' + [["0.92","Chhota"],["1","Normal"],["1.08","Bada"]].map(([z, l]) => btn("ui:zoom:" + z, l, "", String(ui.zoom || 1) === z ? "chip on" : "chip")).join("") + "</div>" +
-          "<p style='margin-top:10px'><small>Corner radius <b class='tnum'>" + (ui.rad || 20) + "px</b> · Density <b class='tnum'>" + Math.round((ui.dens || 1) * 100) + "%</b></small></p>" +
-          '<label class="sld">Radius<input type="range" min="10" max="28" step="2" value="' + (ui.rad || 20) + '" data-uirad="1"></label>' +
-          '<label class="sld">Density<input type="range" min="85" max="115" step="5" value="' + Math.round((ui.dens || 1) * 100) + '" data-uidens="1"></label>' +
-          '<div class="row" style="margin-top:6px">' + swt("ui:anim", ui.anim !== 0, "Smooth animations") + "<small>Smooth animations</small><span class='grow'></span>" + swt("ui:focus", ui.focus === 1, "Bold focus rings") + "<small>Bold focus rings</small></div>" +
-          '<hr class="neonline"><p><small>Theme presets (ek tap):</small></p>' + presetGrid() +
+          "<p style='margin-top:10px'><small>Corner radius <b class='tnum'>" + Math.min(16,ui.rad||16) + "px</b> · Density <b class='tnum'>" + Math.round((ui.dens || 1) * 100) + "%</b></small></p>" +
+          '<label class="sld">Radius<input type="range" min="4" max="16" step="1" value="' + Math.min(16,ui.rad||16) + '" data-uirad="1"></label>' +
+          '<label class="sld">Density<input type="range" min="85" max="115" step="15" value="' + Math.round((ui.dens || 1) * 100) + '" data-uidens="1"></label>' +
+          '<div class="row" style="margin-top:6px">' + swt("ui:anim", ui.anim !== 0, "Smooth animations") + "<small>Smooth animations</small><span class='grow'></span>" + swt("ui:focus", ui.focus !== 0, "Bold focus rings") + "<small>Bold focus rings</small></div>" +
+          '<hr class="neonline"><p><small>Apne rang</small></p>' + "" +
           "<p style='margin-top:10px'><small>Current palette stack:</small></p>" + paletteStack() +
           "<p style='margin-top:10px'><small>Companion bot face + glow rang:</small></p>" + botPicker() +
           "</section>";
@@ -7049,7 +8156,7 @@ function model3dRow() {
           navigation() +
           "<main>" +
           {
-            Home: home,
+            Lost: lost41, Home: home,
             "My Day": timeline,
             Focus: focusRoom,
             Studies: studies,
@@ -7066,7 +8173,7 @@ function model3dRow() {
           "</main>" + rail() + bottomNav() + tourCard();
         pulse();
         decorate();
-        mountStages();
+        layout41();mountStages();
         if(changed&&document.scrollingElement)document.scrollingElement.scrollTop=0;
         if ($("#scroll"))
           $("#scroll").scrollTop =
@@ -7181,7 +8288,7 @@ function model3dRow() {
         });
         check(ok, "Incorrect PIN");
       }
-      function lock() {
+      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v41";
         if (!db.pin) return;
         document.querySelector(".skDialog")?.close();
         document.querySelector(".robotModal")?.close();
@@ -7243,7 +8350,7 @@ function model3dRow() {
           "StudySaathi-Backup-" + today() + "-" + clock(minute()).replace(":", "") + ".json";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-        toast("Export requested. Check Downloads or Files.");
+        localStorage.setItem("ss-export41",today());if(page==="Settings"&&!locked)render(true);toast("Export requested. Check Downloads or Files.");
       }
       async function loadBackup(file) {
         pending = null;
@@ -7388,7 +8495,7 @@ function model3dRow() {
               pending = null;
               locked = false;
               page = "Home";
-              recovery = !!db.timer;
+              recovery = !!db.timer?.startTimestamp;
               toast("Backup restored");
               break;
             }
@@ -7417,8 +8524,8 @@ function model3dRow() {
       document.addEventListener("input", (e) => {
         const t = e.target;
         if (!t || !t.dataset) return;
-        if (t.dataset.uirad) { ui.rad = +t.value; saveUI(); const o = t.closest("label")?.querySelector("b"); if (o) o.textContent = ui.rad + "px"; }
-        else if (t.dataset.uidens) { ui.dens = (+t.value || 100) / 100; saveUI(); const o = t.closest("label")?.querySelector("b"); if (o) o.textContent = Math.round(ui.dens * 100) + "%"; }
+        if (t.dataset.uirad) { ui.rad = +t.value; saveUI(); const o = t.closest("label")?.previousElementSibling?.querySelector("b"); if (o) o.textContent = ui.rad + "px"; }
+        else if (t.dataset.uidens) { ui.dens = (+t.value || 100) / 100; saveUI(); const o = t.closest("label")?.previousElementSibling?.previousElementSibling?.querySelector("b:last-child"); if (o) o.textContent = Math.round(ui.dens * 100) + "%"; }
       });
       let suppress = 0;
       document.addEventListener("click", async (e) => {
@@ -7531,7 +8638,7 @@ function model3dRow() {
           }
           case "qz": {
             if (!qz || qz.sel != null) return;
-            qz.sel = +k;
+            qz.sel = +k;signalBots(qz.sel===qz.qs[qz.i][3]?"happy":"encourage");
             if (qz.sel === qz.qs[qz.i][3]) qz.score++; else qz.wrong.push(qz.i);
             try { const okc = qz.sel === qz.qs[qz.i][3]; SS3D.list.forEach((ix) => { if (ix && ix.alive) SS3D.emote(ix, okc ? "cheer" : "sad"); SS3D.say(ix, 1200); }); } catch (e) { }
             render(true); return;
@@ -7717,12 +8824,12 @@ function model3dRow() {
             }
             const parts = b.dataset.a.split(":");
             const what = parts[1], val = parts.slice(2).join(":");
-            if (what === "hex") { ui.hex = val || ""; }
+            if (what === "hex") { ui.hex = val || ""; delete ui.palette41; }
             else if (what === "style") { ui.style = val; }
             else if (what === "zoom") { ui.zoom = +val || 1; }
-            else if (what === "theme") { save((d) => { d.profile.theme = val; }); render(true); return; }
+            else if (what === "theme") { save((d) => { d.profile.theme = val; }); render(true); toast("Theme updated");return; }
             else if (what === "anim") { ui.anim = ui.anim === 0 ? 1 : 0; }
-            else if (what === "focus") { ui.focus = ui.focus === 1 ? 0 : 1; }
+            else if (what === "focus") { ui.focus = ui.focus === 0 ? 1 : 0; }
             else if (what === "bot") { ui.bot = val; }
             else if (what === "botcol") { ui.botCol = val || ""; }
             else if (what === "preset") { applyPreset(val); render(true); return; }
@@ -10232,7 +11339,7 @@ function mountRobot(canvas, initial = "idle") {
     : robotState;
   const token = (canvas.botVersion = Symbol());
   let reduced = robotMedia.matches;
-  const frozen = () => reduced || view.paused;
+  const frozen = () => reduced || view.paused || ui.anim===0;
   const panel = host?.querySelector(".robotPanel");
   const get = (k) => host?.querySelector('[data-robot="' + k + '"]');
   const dim = mini
@@ -10715,14 +11822,14 @@ function guruCommand(text) {
 }
 
 function ssCheer(kind) {
-  signalGuru("cheer");
+  signalBots("cheer");
   try { SS3D.list.forEach((i) => { if (i && i.alive) SS3D.emote(i, kind || "cheer"); }); } catch (e) { }
 }
 function mountStages() {
   setupGuru();
   document.querySelectorAll(".skThumb canvas").forEach(cv=>mountSk(cv,true));
   const mainModel=document.querySelector("main .skScene");
-  if(mainModel)mountSk(mainModel,false,skellyState()==="done"?"cheer":"");
+  if(mainModel)mountSk(mainModel,false,skSignal41?.until>Date.now()?skSignal41.mood:skellyState()==="done"?"cheer":skMood41());
   try {
     SS3D.list.forEach((i) => { if (i) i.alive = false; });
     SS3D.list.length = 0;
@@ -10748,17 +11855,18 @@ function mountStages() {
   });
 }
 
+/* == WAVE 37: Emoji sweep final == */
 function cstage(who, st, px) {
   if(who==="g" && ss3dOn) return page==="Guru" ? "" : robotAvatar();
   const sk = who === "s";
   const h = Math.round(px * 1.14);
-  const fx = sk ? ["\u{1F9B4}", "\u2699\uFE0F", "\u{1F4C5}", "\u2705"] : ["\u2744\uFE0F", "\u2728", "\u{1F4D0}", "\u2728"];
+  const fx = sk ? ["", "", "", ""] : ["", "", "", ""];
   const inner = ss3dOn
     ? '<canvas class="c3d" data-who="' + who + '" data-state="' + st + '" data-px="' + px + '" width="' + px + '" height="' + h + '" aria-label="' + (sk ? "Skelly 3D model" : "Guru 3D model") + '"></canvas>'
     : stageImg(sk ? offlineArt.manager : offlineArt.guru, sk ? "Skelly manager" : "Guru tutor", px);
   return '<div class="cstage tap ' + (sk ? "sk " : "") + "st-" + st + '" style="width:' + px + "px;height:" + h + 'px">' +
     '<span class="halo" style="width:' + px + "px;height:" + px + "px;margin:" + (-px / 2) + "px 0 0 " + (-px / 2) + 'px"></span>' + inner +
-    (px >= 140 ? '<span class="fx">' + fx.map((f) => "<i>" + f + "</i>").join("") + "</span>" : "") + "</div>";
+    (px >= 140 ? '<span class="fx">' + fx.map((f) => "<i>" + icon("sparkles") + "</i>").join("") + "</span>" : "") + "</div>";
 }
 
 function overdueCount() { return db.tasks.filter((t) => t.day < today() && !done(t)).length; }
@@ -10788,13 +11896,13 @@ function moodOf() {
   const tl = tasks(today()), dn = tl.filter(done).length;
   const st = stats().runs[8] ? stats().runs[8].current : 0;
   const yMiss = dayScore(addDays(today(), -1)) < 0.5;
-  if (db.timer) return ["zen", "\u{1F9D8}", "focus mode on"];
-  if (tl.length && dn === tl.length) return ["happy", "\u{1F929}", "saare tasks done!"];
-  if (yMiss && dn === 0) return ["worry", "\u{1F630}", "streak khatre me!"];
-  if (hr >= 23 || hr < 5) return ["sleep", "\u{1F4A4}", "sone ka time hai"];
-  if (st >= 7) return ["proud", "\u{1F60E}", st + " din streak"];
-  if (dn > 0) return ["happy", "\u{1F60A}", dn + "/" + tl.length + " tasks"];
-  return ["idle", "\u{1F642}", "ready hai"];
+  if (db.timer) return ["zen", "", "focus mode on"];
+  if (tl.length && dn === tl.length) return ["happy", "", "saare tasks done!"];
+  if (yMiss && dn === 0) return ["worry", "", "streak khatre me!"];
+  if (hr >= 23 || hr < 5) return ["sleep", "", "sone ka time hai"];
+  if (st >= 7) return ["proud", "", st + " din streak"];
+  if (dn > 0) return ["happy", "", dn + "/" + tl.length + " tasks"];
+  return ["idle", "", "ready hai"];
 }
 let guruSub = "Physics", guruQ = "", guruAns = null, guruBusy = false, guruHist = [], skelPreview = false;
 try { guruHist = JSON.parse(localStorage.getItem("ss-guru") || "[]"); } catch (e) { guruHist = []; }
@@ -10843,11 +11951,11 @@ function askGuru(text) {
 function mistakesCard() {
   const ws = [];
   db.practice.quiz.slice(-15).forEach((r) => (r.w || []).forEach((t) => ws.push({ ch: r.ch, t })));
-  if (!ws.length) return '<div class="card"><span class="tag">\u{1F50D} Wrong-answer analysis</span><p><small>Pichhle 15 quizzes me koi galat sawal nahi. Naya quiz khelo — mistakes yahan aa jayengi.</small></p>' + btn("qzs:-2", "PCB Mock", "graduation-cap", "primary") + "</div>";
+  if (!ws.length) return '<div class="card"><span class="tag"> Wrong-answer analysis</span><p><small>Pichhle 15 quizzes me koi galat sawal nahi. Naya quiz khelo — mistakes yahan aa jayengi.</small></p>' + btn("qzs:-2", "PCB Mock", "graduation-cap", "primary") + "</div>";
   const byCh = {};
   ws.forEach((w) => { byCh[w.ch] = (byCh[w.ch] || 0) + 1; });
   const top = Object.keys(byCh).sort((a, b) => byCh[b] - byCh[a]).slice(0, 5);
-  return '<div class="card"><span class="tag">\u{1F50D} Wrong-answer analysis · ' + ws.length + ' mistakes</span>' +
+  return '<div class="card"><span class="tag"> Wrong-answer analysis · ' + ws.length + ' mistakes</span>' +
     "<p><small>In chapters me sabse zyada galtiyan — pehle inhe theek karo:</small></p><ul class='sug'>" +
     top.map((c) => "<li><b>" + esc(c) + "</b> · " + byCh[c] + " galat</li>").join("") + "</ul>" +
     "<p><small>Recent: " + esc(ws.slice(-3).map((w) => w.t.slice(0, 44)).join(" · ")) + "</small></p>" +
@@ -10863,22 +11971,22 @@ function guruPage() {
     (ss3dOn ? robotDesk() : '<div class="card" style="text-align:center">' +
       stageImg(offlineArt.guru, "Guru tutor", 164) + btn("ui:3d:on","Open 3D model") + '</div>') +
     '<div class="card" style="text-align:center"><h2>Guru se poochho</h2>' +
-    '<div class="mrow"><b data-guru-status>' + guruState() + "</b><b>\u{1F3AF} accuracy " + pct + "%</b><b>\u{1F4CA} " + lvl + "</b><b>\u{1F501} " + dueCount(guruSub) + " revision due</b></div>" +
+    '<div class="mrow"><b data-guru-status>' + guruState() + "</b><b> accuracy " + pct + "%</b><b> " + lvl + "</b><b> " + dueCount(guruSub) + " revision due</b></div>" +
     '<div class="row centered">' + ["Physics", "Chemistry", "Biology", "Maths"].map((k) => btn("gsub:" + k, k, "", k === guruSub ? "chip on" : "chip")).join("") + "</div>" +
     '<textarea id="gdoubt" rows="2" placeholder="Apna doubt likho — jaise: projectile ka range formula kaise aata hai?" style="width:100%;margin-top:10px">' + esc(guruQ) + "</textarea>" +
     '<div class="row centered" style="margin-top:8px">' + btn("gask", "Explain", "sparkles", "primary") + btn("ghint", "Hint", "book-open") + btn("gdrill", "Practice", "graduation-cap") + "</div>" +
     (ss3dOn?'<p><small>Try “hello”, “dance” or “wake up” with Explain.</small></p>':'') +
     (a ? (a.ok ?
-      '<div class="gans"><h4>\u{1F4D8} Concept' + (a.ch ? " · " + esc(a.ch) : "") + "</h4><p style='margin:0'><small>" + esc(a.concept) + "</small></p>" +
-      (a.forms.length ? "<h4>\u26A1 Formula</h4>" + a.forms.map((f) => "<p style='margin:2px 0'><b>" + esc(f[0]) + ":</b> <span class='tnum'>" + esc(f[1]) + "</span></p>").join("") : "") +
-      "<h4>\u{1F9ED} Step-by-step method</h4><ol>" + a.steps.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol>" +
-      (a.drill.length ? "<h4>\u{1F4DD} Isi type ke sawal</h4>" + a.drill.map((d0) => "<p style='margin:4px 0'><small><b>Q:</b> " + esc(d0.q) + "<br><b>A:</b> " + esc(d0.a) + " — " + esc(d0.why) + "</small></p>").join("") : "") +
-      (a.weak && a.weak.length ? "<h4>\u26A0\uFE0F Weak chapters (" + esc(a.sub) + ")</h4><ul class='sug'>" + a.weak.map((w) => "<li>" + esc(w.ch) + " · " + w.pct + "% (" + w.n + " sawal)</li>").join("") + "</ul>" : "") +
+      '<div class="gans"><h4> Concept' + (a.ch ? " · " + esc(a.ch) : "") + "</h4><p style='margin:0'><small>" + esc(a.concept) + "</small></p>" +
+      (a.forms.length ? "<h4> Formula</h4>" + a.forms.map((f) => "<p style='margin:2px 0'><b>" + esc(f[0]) + ":</b> <span class='tnum'>" + esc(f[1]) + "</span></p>").join("") : "") +
+      "<h4> Step-by-step method</h4><ol>" + a.steps.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol>" +
+      (a.drill.length ? "<h4> Isi type ke sawal</h4>" + a.drill.map((d0) => "<p style='margin:4px 0'><small><b>Q:</b> " + esc(d0.q) + "<br><b>A:</b> " + esc(d0.a) + " — " + esc(d0.why) + "</small></p>").join("") : "") +
+      (a.weak && a.weak.length ? "<h4> Weak chapters (" + esc(a.sub) + ")</h4><ul class='sug'>" + a.weak.map((w) => "<li>" + esc(w.ch) + " · " + w.pct + "% (" + w.n + " sawal)</li>").join("") + "</ul>" : "") +
       '<div class="row centered">' + btn("gdrill", "Is chapter ka quiz", "graduation-cap", "primary") + btn("qzs:-3", "Galti Drill", "refresh-cw") + "</div></div>"
-      : '<div class="gans"><h4>\u{1F914} Guru</h4><p style="margin:0"><small>' + esc(a.msg) + "</small></p></div>") : "") +
+      : '<div class="gans"><h4> Guru</h4><p style="margin:0"><small>' + esc(a.msg) + "</small></p></div>") : "") +
     (guruHist.length ? '<details class="ref"><summary>Pichhle doubts (' + guruHist.length + ")</summary>" + guruHist.slice(0, 8).map((h) => "<p><small>" + esc(h) + "</small></p>").join("") + "</details>" : "") +
     "</div>" +
-    '<div class="card"><span class="tag">\u{1F4DA} Continue learning</span>' +
+    '<div class="card"><span class="tag"> Continue learning</span>' +
     (wk.length ? "<ul class='sug'>" + wk.slice(0, 4).map((w) => "<li>" + esc(w.ch) + " · " + w.pct + "% accuracy — revision chahiye</li>").join("") + "</ul>" : "<p><small>Abhi koi weak chapter nahi — naya quiz khelo.</small></p>") +
     '<div class="row">' + btn("qzs:-2", "PCB Mock", "graduation-cap") + btn("qzs:-3", "Galti Drill", "refresh-cw") + "</div></div>" +
     mistakesCard() + formulaCard();
@@ -10895,19 +12003,20 @@ function skelStats() {
 }
 function skelSuggestions() {
   const k = skelStats(), out = [], q = db.practice.quiz.slice(-1)[0];
-  if (k.od) out.push(["\u26A0\uFE0F", k.od + " overdue tasks — Fix Backlog se aaj/kal me baant do, warna streak tootegi."]);
-  if (k.tl.length - k.dn > 5) out.push(["\u{1F9F9}", "Aaj " + (k.tl.length - k.dn) + " pending — 2 chhote tasks kal shift karo (realistic plan > perfect plan)."]);
+  if (k.od) out.push(["", k.od + " overdue tasks — Fix Backlog se aaj/kal me baant do, warna streak tootegi."]);
+  if (k.tl.length - k.dn > 5) out.push(["", "Aaj " + (k.tl.length - k.dn) + " pending — 2 chhote tasks kal shift karo (realistic plan > perfect plan)."]);
   if (k.free < 60 && k.tl.length - k.dn > 2) out.push(["\u23F3", "Sirf " + k.free + " min free — 25-min Pomodoro se top-2 task nipta lo."]);
-  weakChapters().slice(0, 2).forEach((w) => out.push(["\u{1F4D6}", w.ch + " me " + w.pct + "% accuracy — 20 min revision + 5 sawal slot karo."]));
-  if (dueCount()) out.push(["\u{1F501}", dueCount() + " spaced-repetition revision due — 10 min me ho jayega, aaj hi kar lo."]);
-  if (q && q.total && q.score / q.total < 0.6) out.push(["\u{1F3AF}", "Last quiz (" + q.ch + ") " + q.score + "/" + q.total + " — Galti Drill ka 12-sawal plan banao."]);
+  weakChapters().slice(0, 2).forEach((w) => out.push(["", w.ch + " me " + w.pct + "% accuracy — 20 min revision + 5 sawal slot karo."]));
+  if (dueCount()) out.push(["", dueCount() + " spaced-repetition revision due — 10 min me ho jayega, aaj hi kar lo."]);
+  if (q && q.total && q.score / q.total < 0.6) out.push(["", "Last quiz (" + q.ch + ") " + q.score + "/" + q.total + " — Galti Drill ka 12-sawal plan banao."]);
   const ex = records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0];
-  if (ex && delta(ex.day, today()) <= 7) out.push(["\u{1F525}", ex.title + " me " + delta(ex.day, today()) + " din — sirf PYQ + formula sheet + weak chapters; naya topic band."]);
-  if (!out.length) out.push(["\u2705", "Schedule healthy hai. Agle 7 din ka plan Sunday reset se bana lo."]);
+  if (ex && delta(ex.day, today()) <= 7) out.push(["", ex.title + " me " + delta(ex.day, today()) + " din — sirf PYQ + formula sheet + weak chapters; naya topic band."]);
+  if (!out.length) out.push(["", "Schedule healthy hai. Agle 7 din ka plan Sunday reset se bana lo."]);
   return out.slice(0, 6);
 }
 /* == SKULLY · sculpt in local coordinates, Y up, +Z toward the user == */
-      function makeSkully() {
+      /* == WAVE 31: Scully turntable rebuild == */
+function makeSkully() {
         const sub = (a, b) => a.map((v, i) => v - b[i]),
           add = (a, b) => a.map((v, i) => v + b[i]);
         const mul = (a, k) => a.map((v) => v * k),
@@ -11042,6 +12151,11 @@ function skelSuggestions() {
           );
           jewel(0, y, z + 6, w * 0.66, w * 0.73);
         }
+        // Ground crystals sit below the hem in the same scene as the staff.
+        for(const [x,z,h] of [[-171,-12,36],[-188,32,15],[166,18,48],[192,-14,24],[115,93,22]]){
+          tube(copper,[x,0,z],[x,h*.36,z],h*.24,h*.16,6,true);
+          tube(bone,[x,h*.36,z],[x-2,h,z],h*.16,.1,6,true);
+        }
         // Open-front, flared robe with a raised trim and a longer train at the back.
         function skirt(y, w, d, cut, bias = 0) {
           return Array.from({ length: 17 }, (_, i) => {
@@ -11149,8 +12263,8 @@ function skelSuggestions() {
             26,
             12,
           );
-          for (let j = 0; j < 3; j++) {
-            const y = 268 - j * 15;
+          for (let j = 0; j < 4; j++) {
+            const y = 270 - j * 12;
             plate(
               bone,
               [
@@ -11372,7 +12486,7 @@ function skelSuggestions() {
           6,
           true,
         );
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 4; i++) {
           const [x, y, z, w, h] = [
             [164, 345, 53, 17, 34],
             [179, 371, 56, 7, 15],
@@ -11518,6 +12632,7 @@ function skelSuggestions() {
           join(bone, rim, hole);
           join(shadow, hole, funnel);
           cap(black, funnel);
+          jewel(s*26,388,62,4.4,6,0xff48be);
           join(
             shadow,
             rim,
@@ -11625,7 +12740,7 @@ function skelSuggestions() {
           magic = clip === "spell" ? energy : 0;
         const victory = clip === "cheer" ? energy : 0,
           focus = clip === "think" ? energy : 0;
-        const talk = energy;
+        const talk = energy; if(name==="Hood"&&skClips41.includes(clip)){const k=skClips41.indexOf(clip);return [(.12*Math.sin(k+1)+.06*s(t*3))*energy,.15*s(t*2+k)*energy,.17*Math.cos(k)*energy,0,9*energy*Math.sin(k+1),0]}
         switch (name) {
           case "Spine":
             return [
@@ -11676,7 +12791,7 @@ function skelSuggestions() {
                 0.1 * s(cycle * 2 + i),
                 magic * (i - 2) * 7 + 3 * s(cycle + i),
                 6 * s(cycle * 2 + i) + magic * 19 + victory * 8,
-                2 * s(cycle + i * 2),
+                (i?14:2) * Math.cos(cycle + i),
               ];
             }
             return [0, 0, 0, 0, 0, 0];
@@ -11800,6 +12915,10 @@ function skelSuggestions() {
               n.parent ? n.parent.mat : camera,
               skMatrix(skPose(n.name, t, clip, age, aim), n.pivot),
             ));
+            if(n.name==="Hood"){
+              const d=m[9]*388+m[10]*65+m[11],u=scale*2300/(2300-d)
+              draw.eyes=[w/2+(m[1]*388+m[2]*65+m[3])*u,h/2-(m[5]*388+m[6]*65+m[7]-245-Math.max(0,zoom-1)*100)*u,m[0]*u,m[4]*u,m[1]*u,m[5]*u]
+            }
             for (const f of n.faces) {
               const v = f.n;
               let x = m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
@@ -11932,7 +13051,7 @@ function skelSuggestions() {
           ? { ...skSession, yaw: -0.11, tilt: 0.035, zoom: 1, spin: false }
           : skSession;
         const low = matchMedia("(prefers-reduced-motion: reduce)");
-        const isFrozen = () => s.paused || low.matches;
+        const isFrozen = () => s.paused || low.matches || document.documentElement.dataset.anim==="off";
         const hint = host.querySelector(".skHint");
         const say = (text) => {
           if (hint) hint.textContent = text;
@@ -11966,7 +13085,7 @@ function skelSuggestions() {
           dirty = true;
         function paint() {
           model.draw(time, s.yaw, s.tilt, s.zoom, clip, age, aim);
-          ctx.putImageData(bitmap, 0, 0);
+          ctx.putImageData(bitmap, 0, 0);skDraw41(ctx,w,h,clip,age,s.yaw,model.draw.eyes);
           dirty = false;
         }
         function loop(now) {
@@ -12009,7 +13128,7 @@ function skelSuggestions() {
             cheer: "Shabaash! Ek step aur aage.",
             think: "Aaj ki planning ke liye poochho.",
           };
-          say(lines[action]);
+          say(lines[action]||"Skully · "+action);
           host.dataset.pose = action;
           host.classList.remove("skBurst");
           if (!isFrozen()) {
@@ -12413,13 +13532,13 @@ function rail() {
   const doneN = wd.reduce((a, d0) => a + db.events.filter((e) => date(new Date(e.at)) === d0).length, 0);
   const climb = planned ? Math.round(100 * doneN / planned) : 0;
   return '<aside class="rail" aria-label="Companions">' +
-    '<div class="slot mood-' + m[0] + '"><span class="face">' + m[1] + '</span>' + cstage("g", guruState(), 96) +
+    '<div class="slot mood-' + m[0] + '"><span class="face">' + botFace("neutral") + '</span>' + cstage("g", guruState(), 96) +
     '<b>Guru · Tutor</b><span class="mchip">' + m[2] + '</span>' +
-    '<div class="rstats"><small>\u{1F525} streak ' + (s6.runs[8] ? s6.runs[8].current : 0) + ' din · best ' + (s6.runs[8] ? s6.runs[8].best : 0) + '</small><small>\u23F1\uFE0F aaj ' + fh + ' min focus · Lv ' + s6.level + '</small><small>\u{1F3AF} last quiz ' + (qzr ? qzr.score + '/' + qzr.total + ' (' + qzr.ch + ')' : 'abhi nahi') + '</small></div>' +
+    '<div class="rstats"><small> streak ' + (s6.runs[8] ? s6.runs[8].current : 0) + ' din · best ' + (s6.runs[8] ? s6.runs[8].best : 0) + '</small><small> aaj ' + fh + ' min focus · Lv ' + s6.level + '</small><small> last quiz ' + (qzr ? qzr.score + '/' + qzr.total + ' (' + qzr.ch + ')' : 'abhi nahi') + '</small></div>' +
     '<p class="bub">' + esc(ctxLine("g")) + '</p><div class="row centered">' + btn("Guru", "Doubt poochho", "sparkles", "primary") + btn("Focus", "", "timer", "flat") + '</div></div>' +
-    '<div class="slot mood-' + m[0] + '"><span class="face">' + m[1] + '</span>' + cstage("s", skellyState(), 96) +
+    '<div class="slot mood-' + m[0] + '"><span class="face">' + botFace("neutral") + '</span>' + cstage("s", skellyState(), 96) +
     '<b>Skully · Manager</b><span class="mchip">' + m[2] + '</span>' +
-    '<div class="rstats"><small>\u2705 aaj ' + dn + '/' + tl.length + ' tasks' + (nxt ? ' · agla: ' + esc(nxt.title.slice(0, 18)) : '') + '</small><small>\u26F0\uFE0F week climb ' + climb + '% · ' + doneN + '/' + planned + '</small><small>\u{1F4C5} ' + (records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0] ? records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0].title + ' · ' + delta(records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0].day, today()) + ' din' : 'koi exam nahi') + '</small></div>' +
+    '<div class="rstats"><small> aaj ' + dn + '/' + tl.length + ' tasks' + (nxt ? ' · agla: ' + esc(nxt.title.slice(0, 18)) : '') + '</small><small> week climb ' + climb + '% · ' + doneN + '/' + planned + '</small><small> ' + (records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0] ? records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0].title + ' · ' + delta(records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0].day, today()) + ' din' : 'koi exam nahi') + '</small></div>' +
     '<p class="bub">' + esc(ctxLine("s")) + '</p><div class="row centered">' + btn("Skelly", "Plan banao", "list-checks", "primary") + btn("plan", "", "sparkles", "flat") + '</div></div>' +
     '</aside>';
 }
@@ -12786,6 +13905,7 @@ function practiceView() {
     (ptab==="Reference" ? rbseCard()+formulaCard()+pcbCard() : refStack()) +
     (ptab==="Reference" ? "" : ptab==="Lab" ? labView() : ptab === "Quiz" ? quizBody() : ptab === "Cards" ? cardsBody() : ptab === "Doubts" ? doubtsBody() : attBody());
 }
+/* == WAVE 14: Ritual timeline neon refresh == */
 function ritualCard() {
   const nx = records("Exam").filter((e) => e.day && e.day >= today()).sort((a, b) => a.day.localeCompare(b.day))[0];
   if (!nx) return "";
@@ -12819,17 +13939,23 @@ function setSound(kind) {
   } catch (e) { }
 }
 function confetti() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let cf = document.getElementById("cf");
-  if (!cf) { cf = document.createElement("div"); cf.id = "cf"; document.body.append(cf); }
-  const cols = ["#7c3aed", "#1d4ed8", "#0f766e", "#be185d", "#c2410c", "#fbbf24", "#34d399"];
-  for (let i = 0; i < 18; i++) {
-    const p = document.createElement("i");
-    p.style.setProperty("--x", 5 + Math.random() * 90 + "vw");
-    p.style.setProperty("--c", cols[i % 7]);
-    p.style.animationDelay = Math.random() * 0.25 + "s";
-    cf.append(p); setTimeout(() => p.remove(), 1500);
+  if (reduced.matches||ui.anim===0||document.hidden)return;
+  const cv=document.createElement("canvas"),ctx=cv.getContext("2d"); if(!ctx) return
+  cv.className="sparks41";cv.width=innerWidth;cv.height=innerHeight
+  document.body.append(cv)
+  const pts=Array.from({length:46},()=>[Math.random()-.5,Math.random(),Math.random()*6])
+  const colors=["--brand","--ice","--brand2"].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k))
+  const start=performance.now()
+  function paint(t){
+    const a=(t-start)/1300
+    if(a>=1||document.hidden||reduced.matches){cv.remove();return}
+    ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=1-a*a
+    pts.forEach(([dx,v,r],i)=>{
+      ctx.save();ctx.fillStyle=colors[i%3];ctx.translate(cv.width*(.5+dx*a*1.5),cv.height*(.58-v*a*1.5+a*a));ctx.rotate(r+a*6);ctx.fillRect(-3,-6,6,12);ctx.restore()
+    })
+    requestAnimationFrame(paint)
   }
+  requestAnimationFrame(paint)
 }
 function shareCard() {
   const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1080;
@@ -12856,7 +13982,7 @@ function shareCard() {
 }
 const SUBJC = { Physics: "#8b5cf6", Chemistry: "#14b8a6", Biology: "#22c55e", Maths: "#f59e0b", Hindi: "#f43f5e", English: "#38bdf8", Revision: "#94a3b8", Personal: "#f9a8d4", PW: "#fb923c", Planning: "#a78bfa" };
 function subjColor(x) { return SUBJC[x] || "var(--accent,#7c3aed)"; }
-const PAL = [
+const PAL = [["Timer studio","Focus","page"],["Bot customizer","Settings","page"],["Glow lines","Settings","page"],["Colour meanings","guide","action"],
   ["3D models ON karo", "ui:3d:on", "action"], ["2D art mode (3D off)", "ui:3d:off", "action"], ["Guru se doubt poochho", "Guru", "page"], ["Skelly manager plan", "Skelly", "page"], ["Home page", "Home", "page"], ["My Day timeline", "My Day", "page"], ["Focus room", "Focus", "page"], ["Studies syllabus", "Studies", "page"],
   ["Habits tracker", "Habits", "page"], ["Exams & countdown", "Exams", "page"], ["Goals", "Goals", "page"], ["Rewards shop", "Rewards", "page"],
   ["Analytics report", "Analytics", "page"], ["Practice quiz", "Practice", "page"], ["Settings", "Settings", "page"],
@@ -12869,7 +13995,12 @@ const PAL = [
   ["Feature guide", "guide", "help"],
 ];
 const GUIDE = [
-  [icon("spark") + " v38 studio", "Day ritual timeline (morning/midday/evening neon tiles) · week circles with progress rings · ring rail (tasks/focus/accuracy) · segmented arc gauge Aaj-ka-balance · theme studio: presets, radius/density sliders, switches, bot faces + glow · night-scene empty states · floating bnav bubble — sab isi single file me, zero library."],
+["Timer studio","Focus mein dial dekho. +5 min se sirf current session badhega. Zen se distractions hatao."],
+["Tablet gestures","Rail se page chuno. Task handle ko hold karke drag karo."],
+["Bot customizer","Settings mein Companions kholo, rang chuno aur PNG save karo."],
+["Glow lines","Appearance mein divider ka style chuno."],
+["Scully moods","Day energy ke neeche mood choose karo. Kam time par battery low dikhegi."],
+  [icon("spark") + " v41 studio", "Day ritual timeline (morning/midday/evening neon tiles) · week circles with progress rings · ring rail (tasks/focus/accuracy) · segmented arc gauge Aaj-ka-balance · theme studio: presets, radius/density sliders, switches, bot faces + glow · night-scene empty states · floating bnav bubble — sab isi single file me, zero library."],
   [icon("user3d") + " Live 3D companions", "Guru aur Skully offline chalte hain. Guru ko drag karke ghumaao, hold karke pat karo, double tap se wink. All 48 mein expressions aur eye colours milenge. Chimes optional hain. Settings mein 2D art bhi hai."],
   [icon("guru") + " Guru · Tutor", "Apna page: animated stage (motion + emotions) · subject chips Physics/Chem/Bio/Maths · doubt box → Explain/Hint/Practice · offline answer engine (BANK 207 + FCARDS 87 + FORMULAS se match) · step-by-step method · formula sheet · weak chapter detection · wrong-answer analysis · Galti Drill · accuracy ke hisaab se difficulty"],
   [icon("skelly") + " Skully · Manager", "Apna page: schedule health % · pending/overdue/free-time KPI · day-score + habit bars · smart suggestions (backlog, weak chapter, exam ≤7 din, low quiz) · Preview Plan → Apply · Fix Backlog (overdue tasks aaj par) · time-clash detection"],
@@ -12883,7 +14014,8 @@ const GUIDE = [
   [icon("palette") + " Look", "Settings: 5 accents + custom color picker · Aurora-Glass / Neon / Flat styles · text zoom · Devanagari nav · Ctrl+K command palette"],
   [icon("lock-keyhole") + " Data", "Sab kuch isi device par (localStorage) · PIN lock · export/import JSON backup · offline PWA (install prompt browser se)"],
 ];
-function openGuide() {
+function openGuide(){guide41()}
+function oldGuide41() {
   modal(icon("book-open") + " Feature guide", GUIDE.map((g) => '<div class="card" style="margin:8px 0"><h3>' + g[0] + "</h3><p><small>" + g[1] + "</small></p></div>").join("") + "<p><small>Ctrl+K = command palette · har feature ek tap door.</small></p>");
 }
 function openPal() {
@@ -12895,7 +14027,8 @@ function openPal() {
   l.addEventListener("click", (e) => { const b = e.target.closest("[data-pal]"); if (!b) return; pop.close(); const tmp = document.createElement("button"); tmp.dataset.a = b.dataset.pal; document.body.appendChild(tmp); tmp.dispatchEvent(new MouseEvent("click", { bubbles: true })); tmp.remove(); });
   q.focus();
 }
-const TOUR = [
+/* == WAVE 49: Onboarding tour v2 == */
+const TOUR = [["Focus Studio","Dial pe focus time dekho, Zen try karo."],["Bot customizer","Settings mein Companions se apna bot banao. Mobile notch ya tablet rail se page badlo."],
   [icon("wave") + " Swagat hai!", "Yeh tera personal study OS hai. Neeche <b>floating nav</b> se pages jump karo — Home, My Day, Focus, Practice, Analytics."],
   ["⌘ Command palette", "<b>Ctrl+K</b> (ya Home par ⌘ Khojo button) — koi bhi feature, theme ya test ek search me. Try karo: 'mock', 'neon', 'print'."],
   [icon("cards") + " Coach deck", "Home par wellness/plan/badges/pep ek hi <b>deck</b> me tabs se — scroll kam, kaam zyada. Practice me blueprint <b>section</b> kholo-band karo."],
@@ -12912,7 +14045,7 @@ function milestoneOverlay(st) {
   ssCheer("cheer");
   const el = document.createElement("div");
   el.className = "lvlup";
-  el.innerHTML = "<div><small>STREAK MILESTONE</small><b>" + icon("flame") + " " + st + " DIN</b><small>tu rukne wala nahi hai</small></div>";
+  el.innerHTML = botFace("excited",ui.botHue,ui.botShape,1)+"<div><small>STREAK MILESTONE</small><b>" + icon("flame") + " " + st + " DIN</b><small>tu rukne wala nahi hai</small></div>";
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2000);
 }
@@ -12920,7 +14053,7 @@ function lvlOverlay(lv) {
   ssCheer("cheer");
   const el = document.createElement("div");
   el.className = "lvlup";
-  el.innerHTML = "<div><small>LEVEL UP</small><b>Lv " + lv + "</b><small>" + icon("trophy") + " mehnat rang laayi</small></div>";
+  el.innerHTML = botFace("excited",ui.botHue,ui.botShape,1)+"<div><small>LEVEL UP</small><b>Lv " + lv + "</b><small>" + icon("trophy") + " mehnat rang laayi</small></div>";
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1900);
 }
@@ -12933,7 +14066,7 @@ function weekStrip() {
   return '<div class="wstrip" role="tablist" aria-label="Week">' + wd.map((d0) => {
     const dt = new Date(d0 + "T12:00");
     const cls = d0 === today() ? "today" : d0 < today() ? "past" : "";
-    const tl = tasks(d0), dn = tl.filter((t) => t.done).length;
+    const tl = tasks(d0), dn = tl.filter(done41).length;
     const p = tl.length ? Math.round((100 * dn) / tl.length) : d0 < today() ? (dayScore(d0) > 0 ? 100 : 0) : 0;
     return '<button class="' + cls + '" data-a="wk:' + d0 + '" title="' + d0 + ' · ' + p + '% done"><span>' + dt.toLocaleDateString("en-IN", { weekday: "short" }) + '</span><i class="cirN" style="--p:' + p + '"><b class="tnum">' + dt.getDate() + "</b></i></button>";
   }).join("") + "</div>";
@@ -12955,7 +14088,7 @@ function ringChip(pct, label, col) {
   return '<span class="ringchip" title="' + label + ' ' + Math.round(pct * 100) + '%"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="' + r + '" stroke="var(--track)" stroke-width="4.5" fill="none"/><circle cx="20" cy="20" r="' + r + '" stroke="' + col + '" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="' + (c * Math.min(1, Math.max(0, pct))).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 20 20)"/></svg><b class="tnum">' + Math.round(pct * 100) + '%</b><small>' + label + '</small></span>';
 }
 function ringRail() {
-  const td = today(), tl = tasks(td), done = tl.filter((t) => t.done).length;
+  const td = today(), tl = tasks(td), done = tl.filter(done41).length;
   const fmin = db.sessions.filter((x) => x.day === td).reduce((a, x) => a + x.ms, 0) / 60000;
   const qs = db.practice.quiz.slice(-10);
   const acc = qs.length ? qs.reduce((a, q) => a + q.score / q.total, 0) / qs.length : 0;
@@ -12965,7 +14098,7 @@ function ritualCard() {
   const p = db.profile, td = today(), tl = tasks(td);
   const win = (a, b) => tl.filter((t) => t.start >= a && t.start < b);
   const morn = win(mins(p.wake), mins(p.lunch)), mid = win(mins(p.lunch), mins(p.dinner)), eve = win(mins(p.dinner), 1440);
-  const st = (arr) => (arr.length ? Math.round((100 * arr.filter((t) => t.done).length) / arr.length) + "% done" : "koi task nahi");
+  const st = (arr) => (arr.length ? Math.round((100 * arr.filter(done).length) / arr.length) + "% done" : "koi task nahi");
   const tile = (c, icn, name, tagl, time, arr) => '<div class="tile" style="--c:' + c + '"><span class="ticon">' + icon(icn) + '</span><div><b>' + name + '</b><br><small>' + tagl + " · " + time + " · " + st(arr) + "</small></div></div>";
   return '<div class="card"><span class="tag">' + icon("sunrise") + ' Day ritual</span><div class="rit">' +
     '<i class="dot" style="top:16px"></i>' + tile("var(--streak,#c2410c)", "sunrise", "MORNING · ACTIVATE", "utho, pose, pehla task", p.wake + "–" + p.lunch, morn) +
@@ -12973,7 +14106,8 @@ function ritualCard() {
     '<i class="dot" style="bottom:16px;background:var(--g3);box-shadow:0 0 10px var(--g3)"></i>' + tile("var(--ocean,#2563eb)", "moon", "EVENING · RELEASE", "wrap up, kal ka plan", p.dinner + "–" + p.bed, eve) +
     "</div></div>";
 }
-function balanceCard() {
+function balanceCard(){return balance41()}
+function oldBalance41() {
   const td = today(), ss = db.sessions.filter((x) => x.day === td);
   const by = {};
   ss.forEach((x) => { const k2 = x.subject || "Study"; by[k2] = (by[k2] || 0) + x.ms / 3600000; });
@@ -12988,6 +14122,7 @@ function balanceCard() {
   const segs = parts.map((pp) => { const g = '<path d="M24 96 A70 70 0 0 1 176 96" stroke="' + pp[1] + '" stroke-dasharray="' + Math.max(2, C * pp[0] - 8).toFixed(1) + ' ' + (C + 60).toFixed(1) + '" stroke-dashoffset="' + (-off * C - 4).toFixed(1) + '"/>'; off += pp[0]; return g; }).join("");
   return '<div class="card"><span class="tag">' + icon("gauge") + ' Aaj ka balance</span><svg class="arcg" viewBox="0 0 200 104" aria-hidden="true">' + segs + '</svg><div class="stat2">' + parts.map((pp) => '<div class="st"><i style="background:' + pp[1] + ";color:" + pp[1] + '"></i><small>' + pp[2] + '</small><b class="tnum">' + pp[3].toFixed(1) + "h</b></div>").join("") + "</div></div>";
 }
+/* == WAVE 43: Empty states scenes == */
 function nightScene() {
   return '<svg class="scene" viewBox="0 0 320 96" aria-hidden="true"><rect width="320" height="96" rx="14" fill="#141731"/><circle cx="272" cy="22" r="10" fill="#f5f3ce"/><circle cx="268" cy="19" r="9" fill="#141731"/><g fill="#ffffff" opacity=".8"><circle cx="40" cy="16" r="1.3"/><circle cx="90" cy="30" r="1"/><circle cx="150" cy="12" r="1.2"/><circle cx="210" cy="26" r="1"/><circle cx="300" cy="44" r="1.1"/></g><path d="M0 78c60-14 120-10 170-4s110 4 150-2v24H0z" fill="#1d2140"/><path d="M150 96l14-26h6l16 26z" fill="#2a2f52"/><path d="M168 96l8-18h4l9 18z" fill="#3b4170" opacity=".8"/><g stroke="#5eead4" stroke-width="3" stroke-linecap="round" fill="none"><path d="M52 78v-14M52 70c-6 0-8-4-8-8M52 68c6 0 8-4 8-8"/></g><g stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M250 80v-10M250 74c-4 0-6-3-6-6M250 72c4 0 6-3 6-6"/></g><rect x="120" y="52" width="26" height="18" rx="6" fill="#e8e4f4"/><circle cx="128" cy="60" r="2.6" fill="#141731"/><circle cx="138" cy="60" r="2.6" fill="#141731"/><path d="M129 65c2 2 6 2 8 0" stroke="#141731" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M133 52v-5M130 47h6" stroke="#e8e4f4" stroke-width="2" stroke-linecap="round"/></svg>';
 }
@@ -13072,8 +14207,938 @@ function rbseCard() {
     '<div class="row">' + b.units.map((u) => '<span class="chip" style="cursor:default">' + u[0] + " · " + u[1] + "</span>").join("") + "</div>" +
     "<p><small>Sabse zyada marks: " + b.top + " → pehle uska backlog. Practical file = 30 marks — experiments + viva revise karo. Source: BSER syllabus 2026-27 (Theory unit marks).</small></p></div>";
 }
-const HASHMAP = { "#skully":"Skelly", "#skelly":"Skelly", "#manager":"Skelly", "#lab":"Lab", "#guru":"Guru", "#focus": "Focus", "#day": "My Day", "#practice": "Practice", "#analytics": "Analytics", "#habits": "Habits", "#exams": "Exams" };
-function routeHash() { const m = HASHMAP[location.hash]; if (m && db.ready && !locked) { page = m; render(true); } }
+/* == WAVE 23: Focus Studio == */
+const seq41 = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
+const tag41 = (k, t, cls = "") =>
+  '<button type="button" class="' + cls + '" data-wave="' + esc(k) + '">' + t + "</button>";
+const fmt41 = (ms) => {
+  let s = Math.ceil(Math.max(0, ms) / 1000);
+  return pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+};
+let raf41,
+  lock41,
+  lastSec41,
+  group41 = 0;
+function dial41(t, p) {
+  return (
+    '<div class="orbit41"><canvas width="600" height="600"></canvas><svg viewBox="0 0 300 300" class="arc41"><defs><linearGradient id="tgrad"><stop stop-color="var(--brand)"/><stop offset="1" stop-color="var(--ice)"/></linearGradient></defs>' +
+    seq41(
+      60,
+      (i) =>
+        '<path transform="rotate(' +
+        i * 6 +
+        ' 150 150)" d="M150 5v' +
+        (i % 5 ? 5 : 10) +
+        '" stroke="' +
+        (i % 5 ? "var(--line)" : "var(--brand)") +
+        '" stroke-width="2"/>',
+    ) +
+    '<g fill="none" stroke-width="10" transform="rotate(-90 150 150)"><circle cx="150" cy="150" r="126" stroke="var(--line)"/><circle id="elapsed41" cx="150" cy="150" r="126" pathLength="100" stroke="url(#tgrad)" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/><circle cx="150" cy="150" r="113" stroke="var(--ice)" stroke-width="3" pathLength="100" stroke-dasharray="' +
+    (100 * p.short) / (p.focus + p.short) +
+    ' 100"/></g>' +
+    seq41(
+      3,
+      (i) =>
+        '<circle class="mile41" cx="276" cy="150" r="5" transform="rotate(' +
+        i * 90 +
+        ' 150 150)" fill="var(--muted)"/>',
+    ) +
+    '</svg><div class="clock41"><small>' +
+    (t ? modeName[t.mode] : "FOCUS") +
+    " · " +
+    (t?.round || 1) +
+    " / " +
+    p.cycles +
+    '</small><strong id="timer">' +
+    fmt41(p.focus * 60000) +
+    "</strong><small>" +
+    esc(t ? t.subject + " · " + t.label : "Break " + p.short + " min") +
+    "</small></div></div>"
+  );
+}
+/* == WAVE 45: Perf pass == */
+function live41() {
+  cancelAnimationFrame(raf41);
+  const t = db.timer,
+    ring = $("#elapsed41");
+  if (!t || locked) {
+    document.title = "StudySaathi v41";
+    return;
+  }
+  const ms = t.goalMs - elapsed(t),
+    fraction = 1 - ms / t.goalMs,
+    txt = fmt41(ms);
+  if (!recovery) document.title = txt + " · " + modeName[t.mode];
+  document.querySelectorAll(".mini41,#timer").forEach((el) => {
+    if (el.textContent !== txt) el.textContent = txt;
+  });
+  document.querySelectorAll(".mini41").forEach(el=>el.style.setProperty("--complete",fraction*360+"deg"))
+  if (!ring) return;
+  ring.style.strokeDashoffset = 100 * (1 - fraction);
+  document
+    .querySelectorAll(".mile41")
+    .forEach((c, i) => c.classList.toggle("passed", fraction >= (i + 1) / 4));
+  const orb = ring.closest(".orbit41");
+
+  orb.classList.toggle("paused", !t.startTimestamp);
+  orb.classList.toggle("final41", ms <= 60000);
+  if (!t.startTimestamp || recovery || document.hidden || document.querySelector("dialog[open]") || ms <= 0)
+    return;
+  if (ms <= 60000 && txt !== lastSec41 && ui.tick41===1 && db.productivity.prefs.sound) {
+    lastSec41 = txt;
+    try {
+      const ctx = (audioCtx ||= new AudioContext()),
+        o = ctx.createOscillator(),
+        g = ctx.createGain();
+      g.gain.value = 0.012;
+      o.frequency.value = 680;
+      o.connect(g).connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + 0.035);
+    } catch {}
+  }
+  if (reduced.matches || ui.anim === 0 || orb.getBoundingClientRect().bottom < 0 || orb.getBoundingClientRect().top>innerHeight) return;
+  const c = orb.querySelector("canvas").getContext("2d");
+  if (!c) return;
+  c.clearRect(0, 0, 600, 600);
+  c.fillStyle = getComputedStyle(orb).getPropertyValue(t.mode === "focus" ? "--brand" : "--ice");
+  c.globalAlpha = 0.23;
+  for (let i = 0; i < 60; i++) c.fillRect(i * 10, 320 + 90 * Math.sin(i * 0.12 + ms / 2300), 4, 4);
+  raf41 = requestAnimationFrame(live41);
+}
+async function zen41(on) {
+  document.body.classList.toggle("zen41", on);
+  if (!on) {
+    lock41?.release().catch(() => {});
+    lock41 = null;
+  } else
+    try {
+      lock41 = await navigator.wakeLock.request("screen");
+      if (!document.body.classList.contains("zen41")) zen41(false);
+    } catch {}
+}
+/* == WAVE 24: Session stats == */
+function totals41() {
+  let run = 0,
+    best = 0,
+    minutes = 0;
+  const list = db.sessions.filter((s) => s.day === today());
+  for (let s of list) {
+    minutes += s.ms / 60000;
+    run = s.complete ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return { minutes: Math.round(minutes), count: list.length, best, run };
+}
+function summary41() {
+  const { minutes, count, best } = totals41(),
+    a = weekDays().map((d) =>
+      Math.round(db.sessions.filter((s) => s.day === d).reduce((m, s) => m + s.ms, 0) / 60000),
+    );
+  return (
+    '<div class="card"><div class="spread">' +
+    ringChip(Math.min(1, minutes / 360), "Focus", "var(--brand)") +
+    "<b>" +
+    minutes +
+    " min</b><span>" +
+    count +
+    " sessions</span><span>Best × " +
+    best +
+    '</span></div><h3>Is hafte · min</h3><div class="week41">' +
+    a
+      .map(
+        (v, i) =>
+          "<div>" +
+          v +
+          '<i style="height:' +
+          Math.max(3, (v * 54) / Math.max(...a, 1)) +
+          'px"></i>' +
+          "MTWTFSS"[i] +
+          "</div>",
+      )
+      .join("") +
+    "</div></div>"
+  );
+}
+/* == WAVE 25: Break coach == */
+function suggestion41() {
+  const n = totals41().run;
+  return n >= 4 ? 15 : n === 3 ? 10 : 5;
+}
+/* == WAVE 06: Gradient pill CTA == */
+function studio41(t, p, controls, preferences, history) {
+  return (
+    '<div class="spread"><h1>Focus Studio</h1>' +
+    tag41("zen", "Zen mode") +
+    '</div><div class="studio41"><section class="card center41">' +
+    (!t
+      ? preferences +
+        "<label>Duration · <output>" +
+        p.focus +
+        '</output> min<input data-duration type="range" min="5" max="120" step="5" value="' +
+        p.focus +
+        '"></label>'
+      : "") +
+    dial41(t, p) +
+    controls +
+    (t && t.mode === "focus" && !recovery && p.focus <= 175 ? tag41("plus", "+5 min") : "") +
+    tag41("exit", "Zen se bahar") +
+    "</section><div>" +
+    (t && t.mode !== "focus"
+      ? '<section class="card"><h2>Break coach</h2><p>' +
+        (suggestion41() >= 15 ? "Lamba break lo. " : "") +
+        "Thoda stretch karo, paani piyo.</p>" +
+        (!t.startTimestamp
+          ? tag41("coach", suggestion41() + " min break shuru karo", "primary")
+          : "Break chal raha hai") +
+        "</section>"
+      : "") +
+    guruLine() +
+    summary41() +
+    '</div></div><section class="card history41"><h3>Session history</h3>' +
+    (history || emptyMessage("Pehla focus session shuru karo.", "timer")) +
+    "</section>"
+  );
+}
+/* == WAVE 19: Vector faces == */
+const faces41 =
+  "neutral happy excited laugh love sparkle cool wink content sleepy sleep think suspicious angry very-angry sad cry shock surprised confused dizzy nervous embarrassed blush tired charging low-battery loading idea error".split(
+    " ",
+  );
+const eyes41 =
+  "idle happy excited laugh delighted impressed pose wink relieved sleepy asleep thinking annoyed angry angry sad worried scared surprised confused dizzy worried embarrassed shy sick excited sleepy flat excited dizzy".split(
+    " ",
+  );
+const shapes41 =
+  "ghost mug book palette dog bull gamepad star cat bulb leaf plant cloud teapot magnifier shield speech wizard brain rabbit camera robot".split(
+    " ",
+  );
+const outlines41 = [
+  "M12 80V45A38 38 0 0 1 88 45V82L69 71 50 83 30 71Z",
+  "M16 22H77V76H16ZM77 33Q113 47 77 63",
+  "M5 17L50 25 95 17V77L50 85 5 77Z",
+  "M7 50C7 -5 97 -3 95 41Q68 42 84 73C42 98 7 78 7 50Z",
+  "M13 66Q-9 67 8 23L31 12H70L93 23Q110 67 87 66L69 83H31Z",
+  "M16 43Q0 34 4 8L27 23H73L96 8Q100 34 84 43L72 79H28Z",
+  "M4 72L16 20H84L96 72Q90 93 69 71H31Q10 93 4 72Z",
+  "M50 2L66 28 98 33 78 57 81 87 50 73 19 87 22 57 2 33 34 28Z",
+  "M10 78V5L34 21H66L90 5V78Z",
+  "M31 72A38 36 0 1 1 69 72V86H31Z",
+  "M10 80Q-2 3 90 10Q103 95 10 80Z",
+  "M13 25H87L78 83H22ZM50 25Q8 -6 50 8Q93 -6 50 25",
+  "M12 75Q-10 45 16 35Q30 0 60 20Q86 11 89 39Q109 70 87 75Z",
+  "M15 70L2 22 23 35Q51 -9 83 34Q109 42 83 65L70 79H30Z",
+  "M61 73A36 36 0 1 1 77 61L96 82 87 89Z",
+  "M10 20L50 5 90 20V58L50 88 10 58Z",
+  "M9 14H91V71H48L20 89 25 71H9Z",
+  "M9 76V32L63 1 87 35V76Z",
+  "M13 73Q-5 60 10 38Q5 10 37 14Q55 0 69 15Q99 12 90 41Q112 86 50 76Q29 88 13 73Z",
+  "M12 76V32Q17 -28 41 27H59Q84 -28 88 32V76Z",
+  "M5 22H31L38 10H62L69 22H95V78H5Z",
+  "M26 13H74Q93 13 93 36V60Q93 81 72 81H28Q7 81 7 60V36Q7 13 26 13Z",
+];
+/* == WAVE 20: Accessories == */
+const extras41 = [
+  "",
+  "M20 16Q50 -4 80 16Q50 26 20 16",
+  "M20 27L10 5 32 19M80 27L90 5 68 19",
+  "M23 21Q50 -8 77 21H94",
+  "M10 40H90M21 40L30 57H40L47 40M53 40L60 57H70L79 40",
+  "M29 57Q18 76 29 74Q40 76 29 57",
+  "M50 25Q23 2 50 10Q77 2 50 25",
+  "M8 32H32M62 68H96M70 22H87",
+  "M24 38H40V54H24ZM60 38H76V54H60Z",
+];
+function eyeArt41(mood){
+  const paths={
+   charging:"M-14 -30L-32 3H-4L-14 30 30 -5H4L18 -30Z",
+   "low-battery":"M-50 -21H42V-9H53V9H42V21H-50ZM-44 -15V15H36V-15ZM-39 -10H-27V10H-39Z",
+   loading:"M-51 -8H-34V9H-51ZM-8 -8H9V9H-8ZM34 -8H51V9H34Z",
+   error:"M-55 -18L-43 -26 -30 -10 -17 -26 -5 -18 -20 0 -5 18 -17 26 -30 10 -43 26 -55 18 -40 0ZM12 -26H32V8H12ZM12 14H32V29H12Z",
+   idea:"M-18 12A24 24 0 1 1 18 12L12 19H-12ZM-12 23H12V30H-12Z",
+   nervous:"M-50 0a12 24 0 1 0 24 0a12 24 0 1 0 -24 0M26 0a12 24 0 1 0 24 0a12 24 0 1 0 -24 0",
+   suspicious:"M-62 6L-12 -10V12L-62 18ZM10 -8H60V10H10Z",
+   blush:"M-61 0Q-36 -46 -11 0L-11 9Q-36 -22 -61 9ZM11 0Q36 -46 61 0V9Q36 -22 11 9Z"
+  }
+  return paths[mood]
+}
+function botFace(mood = "neutral", hue = ui.botHue, shape = ui.botShape, extra) {
+  const i = Math.max(0, faces41.indexOf(mood)),
+    path = eyeArt41(mood)||robotBadge(eyes41[i] === "flat" ? "bored" : eyes41[i]).match(/ d="([^"]+)"/)[1];
+  const col = /^#[0-9a-f]{6}$/i.test(hue) ? hue : "#7c3aed";
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" class="face41" viewBox="0 0 100 92"><path fill="' +
+    col +
+    '" d="' +
+    outlines41[Math.max(0, shapes41.indexOf(shape))] +
+    '"/><rect fill="#131628" x="17" y="28" width="66" height="39" rx="15"/><path transform="translate(50 47) scale(.36)" fill="#abfaff" d="' +
+    path +
+    '"/><path d="' +
+    extras41[extra ?? ({ cry: 5, love: 6, cool: 4, error: 7, idea: 1, "very-angry": 2 }[mood] || 0)] +
+    '" fill="none" stroke="#ffb966" stroke-width="4" stroke-linecap="round"/></svg>'
+  );
+}
+/* == WAVE 21: Bot studio == */
+const sw41 = "7c3aed 0891b2 b45309 059669 dc2626 0284c7 4338ca be185d 475569 0f766e 9333ea f59e0b"
+  .split(" ")
+  .map((x) => "#" + x);
+function bots41() {
+  return (
+    '<div class="show41">' +
+    botFace(ui.pose41) +
+    '</div><div class="row">' +
+    ["neutral", "think", "happy"]
+      .map((x, i) => tag41("pose41:" + x, ["Idle", "Thinking", "Happy"][i]))
+      .join("") +
+    '</div><div class="choices41">' +
+    shapes41
+      .map((s) => tag41("botShape:" + s, botFace("neutral", ui.botHue, s) + "<small>" + s + "</small>"))
+      .join("") +
+    "</div>" +
+    sw41.map((c) => tag41("botHue:" + c, '<span style="color:' + c + '">●</span>')).join("") +
+    tag41("png", "Export PNG") +
+    tag41("copy", "Copy JSON")
+  );
+}
+/* == WAVE 11: Palettes == */
+const palettes41 = [
+  "Cosmic Purple",
+  "Ocean Breeze",
+  "Sunset Horizon",
+  "Nature Fresh",
+  "Arctic Modern",
+  "Warm Minimal",
+  "Neon Future",
+  "Lavender Dream",
+  "Citrus Pop",
+  "Monochrome Edge",
+];
+const lines41 =
+  "Green Energy|Hard Core|Haze|Heat|Hot|Inferno|Kryptonite|Meteor|Myst|Narrow|Narrow Bright|Nebula|Neon|Patronus|Portal|Protocol|Proton|Pulse".split(
+    "|",
+  );
+function picker41(k, arr) {
+  return (
+    '<select data-pick="' +
+    k +
+    '">' +
+    arr.map((a) => "<option " + (ui[k] === a ? "selected" : "") + ">" + a + "</option>").join("") +
+    "</select>"
+  );
+}
+/* == WAVE 07: Glow switches == */
+function toggle41(k, label, flag) {
+  return (
+    '<label class="spread">' +
+    label +
+    '<input type="checkbox" data-pick="' +
+    k +
+    '" ' +
+    (flag ? "checked" : "") +
+    "></label>"
+  );
+}
+/* == WAVE 09: Theme studio == */
+/* == WAVE 12: Liquid glass kit == */
+function theme41() {
+  return (
+    '<section class="card"><h3>Live preview</h3>' +
+    botFace() +
+    " <b>" +
+    esc(ui.hex || "#7c3aed") +
+    '</b><hr class="glowline">Font ' +
+    picker41("font41", ["Inter", "Poppins", "System"]) +
+    "Glow line " +
+    picker41("gl41", lines41) +
+
+    toggle41("grid41", "8px grid", ui.grid41) +
+    '<div class="choices41 palettes41">' +
+    palettes41
+      .map((n, i) => {
+        let c = [0, 1, 2, 3].map((j) => sw41[(i + j) % 12]);
+        return tag41(
+          "palette:" + i,
+          c.map((h) => '<i style="background:' + h + '" title="' + h + '"></i>').join("") +
+            "<small>" +
+            n +
+            "</small>",
+        );
+      })
+      .join("") +
+    "</div></section>"
+  );
+}
+/* == WAVE 04: Settings groups == */
+function settings41(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  const [heading, profile, privacy, lang, look, models, ...bank] = Array.from(tmp.children);
+  const pin = privacy.querySelector('[data-a="pin"]');
+  pin.remove();
+  const panels = [
+    [
+      "Profile & PIN",
+      "Routine, language aur security",
+      "lock-keyhole",
+      profile.outerHTML + pin.outerHTML + lang.outerHTML,
+    ],
+    [
+      "Study & Exams",
+      "Syllabus, papers aur dates",
+      "book-open",
+      btn("Studies", "Studies") + btn("Exams", "Exams") + bank.map((n) => n.outerHTML).join(""),
+    ],
+    ["Appearance", "Rang, font aur spacing", "palette", look.outerHTML + theme41()],
+    ["Companions", "Guru aur Skully ka look", "sparkles", models.outerHTML + bots41()],
+    [
+      "Sound & Motion",
+      "Focus sound aur movement",
+      "timer",
+      soundRow() +
+        toggle41("anim", "Smooth animation", ui.anim !== 0) +
+        toggle41("tick41", "Last minute sound", ui.tick41===1 && db.productivity.prefs.sound),
+    ],
+    ["Data & Backup", "Apni copy sambhalo", "download", backup41(privacy.outerHTML)],
+    [
+      "About & Guide",
+      "StudySaathi v41",
+      "house",
+      btn("guide", "Guide") +
+        tag41("tour", "Tour dobara") +
+        '<h3>Logo PNG</h3><div class="choices41">' +
+        seq41(9, (i) => tag41("logo:" + i, logo41(i) + "PNG " + (i + 1))) +
+        "</div>",
+    ],
+  ];
+  return (
+    '<h1>Settings</h1><div class="settings41"><div>' +
+    panels
+      .map(([t, d, ic], i) =>
+        tag41(
+          "group:" + i,
+          icon(ic) + "<span><b>" + t + "</b><small>" + d + "</small></span> ›",
+          i === group41 ? "selected41" : "",
+        ),
+      )
+      .join("") +
+    '</div><div id="panels41">' +
+    panels
+      .map(
+        ([t, d, ic, body], i) =>
+          "<section " + (i === group41 ? "" : "hidden") + "><h2>" + t + "</h2>" + body + "</section>",
+      )
+      .join("") +
+    "</div></div>"
+  );
+}
+/* == WAVE 48: Backup controls == */
+function backup41(body) {
+ const tmp=document.createElement("div");tmp.innerHTML=body
+ const exp=tmp.querySelector('[data-a=export]');exp.remove()
+ tmp.querySelector('h3').textContent="Import JSON"
+ body='<section class="card"><h3>Export JSON</h3>'+exp.outerHTML+'</section>'+tmp.innerHTML
+  return (
+    '<div class="card">Last export · ' +
+    esc(localStorage.getItem("ss-export41") || "Abhi nahi") +
+    "</div>" +
+    body +
+    '<details class="card"><summary>Reset</summary><p>Sabhi study records mit jayenge. Pehle backup lo.</p>' +
+    btn("forgot", "Recovery & reset") +
+    "</details>"
+  );
+}
+/* == WAVE 47: Logo marks == */
+function logo41(i) {
+  return botFace(
+    faces41[i],
+    sw41[i],
+    ["book", "ghost", "star", "robot", "cloud", "wizard", "shield", "cat", "rabbit"][i],
+  );
+}
+function png41(svg) {
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 512;
+    const gx = c.getContext("2d"); if (!gx) return; gx.drawImage(img, 0, 20, 512, 472);
+    const a = document.createElement("a");
+    a.href = c.toDataURL();
+    a.download = "StudySaathi.png";
+    a.click();
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+/* == WAVE 15: Daily balance == */
+function balance41() {
+  const focus = totals41().minutes,
+    study = Math.max(
+      0,
+      tasks(today())
+        .filter(done)
+        .reduce((a, t) => a + t.duration, 0) - focus,
+    ),
+    br = db.timer && db.timer.mode !== "focus" ? Math.floor(elapsed(db.timer) / 60000) : 0;
+  const a = [focus, study, br, Math.max(0, minute() - mins(db.profile.wake) - focus - study - br)],
+    sum = a.reduce((x, y) => x + y, 0) || 1;
+  let start = 0;
+  return (
+    '<section class="card center41"><h2>Aaj ka balance</h2><svg style="width:min(100%,310px);height:auto" viewBox="0 0 240 132">' +
+    a
+      .map((v, i) => {
+        let n = (v / sum) * 100,
+          path =
+            '<path d="M16 120A104 104 0 0 1 224 120" fill="none" pathLength="100" stroke-width="18" stroke="var(--' +
+            ["brand", "ice", "brand2", "line"][i] +
+            ')" stroke-dasharray="' +
+            Math.max(0, n - 0.7) +
+            ' 105" stroke-dashoffset="-' +
+            start +
+            '"/>';
+        start += n;
+        return path;
+      })
+      .join("") +
+    '<text x="120" y="92" fill="currentColor" text-anchor="middle" font-size="28">' +
+    (focus + study) +
+    ' min</text><text x="120" y="117" fill="currentColor" text-anchor="middle">' +
+    Math.round(dayScore(today()) * 100) +
+    '% score</text></svg><div class="tiles41">' +
+    a
+      .map((v, i) => "<div>" + ["Focus", "Study", "Break abhi", "Idle estimate"][i] + " · " + v + "m</div>")
+      .join("") +
+    "</div></section>"
+  );
+}
+/* == WAVE 16: Smart break == */
+function smart41() {
+  const t = db.timer,
+    delay = t ? Math.ceil((t.goalMs - elapsed(t)) / 60000) : db.productivity.prefs.focus,
+    debt = tasks(today())
+      .filter((x) => !done(x) && x.start + x.duration < minute())
+      .reduce((a, x) => a + x.duration, 0);
+  return (
+    '<section class="card">' +
+    toggle41("smart41", "Smart break", ui.smart41 !== 0) +
+    (ui.smart41 === 0
+      ? ""
+      : "<h2>" +
+        (t ? (t.mode === "focus" ? "Next break " : "Break khatam ") : "Abhi shuru karo · break ") +
+        clock((minute() + delay) % 1440) +
+        "</h2><small>Day " +
+        (1 +
+          (Math.max(0, Math.floor((Date.parse(today()) - Date.parse(db.productivity.since)) / 86400000)) %
+            14)) +
+        "/14 · Pending " +
+        debt +
+        "m</small>" +
+        (debt ? btn("Skelly", "Kal ka plan dekho") : "")) +
+    "</section>"
+  );
+}
+/* == WAVE 32: Skully expressions == */
+const skClips41 =
+  "think angry sad shock confused cool wink tired loading idea error charging low-battery".split(" ");
+function skMood41() {
+  const k = skelStats();
+  return db.timer?.startTimestamp
+    ? "charging"
+    : k.od > 8
+      ? "tired"
+      : k.free < 30
+        ? "low-battery"
+        : k.od > 1
+          ? "angry"
+          : k.od
+            ? "sad"
+            : "think";
+}
+/* == WAVE 33: Day energy == */
+function energy41() {
+  const n = skelStats().free;
+  return (
+    '<div class="card"><div class="row">' +
+    botFace(skMood41()) +
+    ringChip(n > 120 ? 1 : n < 30 ? 0.12 : 0.5, "Energy", "var(--brand)") +
+    "<b>Day energy · " +
+    n +
+    " min free</b></div>" +
+    (n < 30 ? "Time kam hai. Ek hi priority rakho." : "") +
+    "<details><summary>Skully moods</summary>" +
+    skClips41.map((m) => tag41("sk:" + m, m)).join("") +
+    "</details></div>"
+  );
+}
+/* == WAVE 34: Cross reactions == */
+let skSignal41;
+function signalBots(m) {
+  signalGuru(m);
+  const mood =
+    { happy: "wink", encourage: "confused", proud: "cool", break: "cheer", idea: "idea" }[m] || m;
+  skSignal41 = { mood, until: Date.now() + 3200 };
+  document.querySelectorAll(".skScene,.skThumb canvas").forEach((c) => c.react?.(mood));
+}
+function skDraw41(ctx, w, h, clip, age, yaw, point) {
+  if (!point || !skClips41.includes(clip) || Math.cos(yaw) < 0.46 || age > 3) return;
+  const key = eyes41[faces41.indexOf(clip)] || "idle";
+  const path = new Path2D(eyeArt41(clip)||robotBadge(key === "flat" ? "bored" : key).match(/ d="([^"]+)"/)[1]);
+  ctx.save();
+  const [x,y,a,b,c,d]=point;ctx.transform(a*.67,-b*.67,-c*.4,d*.4,x,y);
+  ctx.fillStyle = "#ff57bd";
+  ctx.fill(path);
+  ctx.restore();
+}
+/* == WAVE 10: Colour meanings == */
+function colours41() {
+  return (
+    '<div class="tiles41">' +
+    [
+      "Red|Alert|risk stop urgent error",
+      "Orange|Action|warmth change speed start",
+      "Yellow|Attention|notice cheer energy reminder",
+      "Green|Success|growth done health progress",
+      "Teal|Balance|rest clarity breath renewal",
+      "Blue|Trust|help calm facts info",
+      "Purple|Focus|learning depth ideas purpose",
+      "Pink|Care|joy support play warmth",
+      "Black|Strength|contrast power impact structure",
+      "White|Space|light clean calm simplicity",
+      "Gray|Neutral|pause quiet secondary subtle",
+      "Gold|Reward|effort achievement value pride",
+    ]
+      .map((s) => {
+        let [c, t, k] = s.split("|");
+        return (
+          '<div><span style="color:' +
+          c +
+          '">' +
+          icon("palette") +
+          "</span>" +
+          c +
+          " · " +
+          t +
+          "<small>" +
+          k +
+          "</small></div>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+/* == WAVE 44: Guide == */
+function guide41() {
+  modal(
+    "Feature guide",
+    GUIDE.map(([t, d]) => '<details class="card"><summary>' + t + "</summary>" + d + "</details>").join(
+      "",
+    ) +
+      '<details class="card"><summary>Colour meanings</summary>' +
+      colours41() +
+      '</details><details class="card"><summary>36 expressions</summary><div class="choices41">' +
+      seq41(36, (i) => botFace(faces41[i % 30], undefined, undefined, i % 9)) +
+      "</div></details>",
+  );
+}
+/* == WAVE 13: Glow lines == */
+/* == WAVE 01: Palette law apply == */
+/* == WAVE 02: Radius law == */
+/* == WAVE 03: Spacing/density tokens == */
+/* == WAVE 39: Bold focus rings toggle == */
+/* == WAVE 40: Grid-lines dev toggle == */
+/* == WAVE 46: PWA polish == */
+function style41() {
+  let root = document.documentElement,
+    i = Math.max(0, lines41.indexOf(ui.gl41)),
+    v = root.style;
+  v.setProperty("--rad", Math.min(16, ui.rad || 16) + "px");
+  v.setProperty(
+    "--font41",
+    ui.font41 === "System" ? "system-ui" : ui.font41 === "Poppins" ? "Poppins" : "Inter",
+  );
+  v.setProperty("--gh", 1 + (i % 3) + "px");
+  v.setProperty("--gw", 35 + i * 3 + "%");
+  v.setProperty("--gl", "color-mix(in oklab,var(--brand) " + (18 + i * 4) + "%,var(--ice))");
+  if(ui.palette41!=null && sw41[ui.palette41]===ui.hex){
+ const n=Number(ui.palette41);v.setProperty("--brand2",sw41[(n+1)%12]);v.setProperty("--ice",sw41[(n+2)%12])
+}else{v.removeProperty("--brand2");v.removeProperty("--ice")}
+  root.dataset.grid41 = ui.grid41 ? "on" : "off";
+  root.dataset.focus = ui.focus === 0 ? "off" : "on";
+  if (/^#[0-9a-f]{6}$/i.test(ui.hex)) v.setProperty("--brand", ui.hex);
+  else v.removeProperty("--brand");
+  let meta = document.querySelector("meta[name=theme-color]");
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    document.head.append(meta);
+  }
+  meta.content = getComputedStyle(root).getPropertyValue("--brand").trim();
+}
+/* == WAVE 08: Shared loader == */
+function load41() {
+  const e = $("#load41");
+  e.hidden = false;
+  clearTimeout(e.t);
+  e.t = setTimeout(() => (e.hidden = true), 620);
+}
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest("button")?.dataset.a;
+  if (["plan", "apply", "export", "qznext"].includes(a)) load41();
+  const shortcut=e.target.closest("[data-float]")?.dataset.float
+  if(shortcut){document.querySelector('.bnav button[data-a="'+shortcut+'"]')?.click();return}
+  const action = e.target.closest("[data-wave]")?.dataset.wave;
+  if (!action || locked) return;
+  const [k, x] = action.split(":");
+  try {
+    if (k === "zen" || k === "exit") return zen41(k === "zen");
+    if (k === "group") {
+      group41 = +x;
+      render(true);
+      if (innerWidth < 900) $("#panels41").scrollIntoView();
+      return;
+    }
+    if (k === "sk") {
+      const scene=document.querySelector(".skScene");
+      if(scene){scene.scrollIntoView({block:"center"});scene.react(x)}else toast("3D mode on karo");
+      return;
+    }
+    if (k === "tour") {
+      localStorage.removeItem("ss-tour");
+      tourI = 0;
+      render();
+      return;
+    }
+    if (k === "logo" || k === "png") return png41(k === "logo" ? logo41(+x) : botFace(ui.pose41));
+    if (k === "copy") {
+      await navigator.clipboard.writeText(
+        JSON.stringify({
+          botShape: ui.botShape || "ghost",
+          botHue: ui.botHue || sw41[0],
+          pose: ui.pose41 || "neutral",
+        }),
+      );
+      toast("JSON copy ho gaya");
+      return;
+    }
+    if (k === "plus" || k === "coach") {
+      if(!db.timer || recovery)return
+      const previous=JSON.parse(localStorage.getItem('ss-session41')||'null')
+      if(previous?.id!==db.timer.id) localStorage.setItem('ss-session41',JSON.stringify({id:db.timer.id,minutes:db.productivity.prefs[db.timer.mode]}))
+      save((d) => {
+        let t = d.timer,
+          key = t.mode,
+          p = d.productivity.prefs;
+        p[key] = k === "coach" ? suggestion41() : Math.min(180, p.focus + 5);
+        t.goalMs = p[key] * 60000;
+        if (k === "coach") t.startTimestamp = Date.now();
+      });
+      lastBeat = Date.now();
+      render(true);
+      return;
+    }
+    if (k === "palette") {
+      ui.hex = sw41[+x];
+      ui.palette41 = +x;
+    } else if (["botShape", "botHue", "pose41"].includes(k)) ui[k] = x;
+    saveUI();
+    render(true);
+    toast("Theme updated");
+  } catch (err) {
+    toast("Action complete nahi hua. " + err.message);
+  }
+});
+document.addEventListener("input", (e) => {
+  let t = e.target;
+  if (t.hasAttribute("data-duration")) {
+    t.previousElementSibling.textContent = t.value;
+    $("#timer").textContent = fmt41(+t.value * 60000);
+  }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target,
+    k = t.dataset.pick;
+  if (t.type === "file") load41();
+  if (t.hasAttribute("data-duration") && !db.timer) {
+    save((d) => (d.productivity.prefs.focus = +t.value));
+    return;
+  }
+  if (!k) return;
+  if (k === "tick41") {ui.tick41=Number(t.checked);if(t.checked)save((d)=>d.productivity.prefs.sound=true)}
+  else ui[k] = t.type === "checkbox" ? Number(t.checked) : t.value;
+  saveUI();
+  render(true);
+  toast("Theme updated");
+});
+/* == WAVE 18: Lost route == */
+function lost41() {
+  return (
+    '<div class="card center41">' +
+    nightScene() +
+    botFace("confused") +
+    "<h1>404 · No portal here</h1>" +
+    btn("Home", "Home", "house", "primary") +
+    "</div>"
+  );
+}
+/* == WAVE 05: Liquid notch == */
+let prev41 = 0;
+/* == WAVE 27: Tablet 2-col Guru/Skelly == */
+/* == WAVE 28: Tablet 2-col Home/Analytics/Practice/Settings == */
+/* == WAVE 29: Touch & hover hygiene == */
+/* == WAVE 30: Tablet type/pad scale == */
+/* == WAVE 35: Home hero calm-down == */
+/* == WAVE 36: Card system unify == */
+function layout41() {
+  document.querySelectorAll(".studio41 .row .chip").forEach(el=>el.setAttribute("aria-pressed",String(el.classList.contains("on"))))
+  const tabs=document.querySelectorAll("#app>nav:not(.bnav) .brand")
+  tabs.forEach(el=>el.innerHTML=logo41(0))
+
+  const start=document.querySelector('.studio41 [data-a=start]');
+  if(start){
+   const host=start.closest(".center41"),dial=host.querySelector(".orbit41");
+   dial.after(start.parentElement);
+   const sound=host.querySelector('[data-a^="snd:"]')?.parentElement
+   if(sound)host.append(sound)
+  }
+  document.querySelectorAll('.ringrail').forEach(el=>{
+    el.tabIndex=0;el.role="button";el.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();el.click()}}
+  })
+
+if(page==="Home"&&location.hash&&!HASHMAP[location.hash])history.replaceState(null,"",location.pathname+location.search);
+  const main = document.querySelector("main");
+  if (!main) return;
+  main.dataset.view = page;
+  if (page !== "Focus") zen41(false);
+  const nav = document.querySelector(".bnav");
+  if (nav) {
+    const idx = Math.max(
+      0,
+      ["Home", "My Day", "Guru", "Skelly", "Focus", "More"].indexOf(
+        db.timer
+          ? "Focus"
+          : page === "Skelly"
+            ? "Skelly"
+            : ["Home", "My Day", "Guru", "Focus"].includes(page)
+              ? page
+              : "More",
+      ),
+    );
+    nav.style.setProperty("--nx", ((idx + 0.5) * 100) / 6 + "%");
+    nav.insertAdjacentHTML(
+      "beforeend",
+      '<button class="float41" aria-label="Quick access" data-float="' +
+        (db.timer ? "Focus" : nav.children[idx].dataset.a) +
+        '">' +
+        (db.timer ? '<b class="mini41"></b>' : botFace(page === "Guru" ? "think" : "happy")) +
+        "</button>",
+    );
+    if (!reduced.matches && ui.anim !== 0 && nav.lastChild.animate)
+      nav.lastChild.animate(
+        [{ translate: ((prev41 - idx) * nav.clientWidth) / 6 + "px 0" }, { translate: "0px 0" }],
+        { duration: 180, easing: "cubic-bezier(.2,.8,.4,1.2)" },
+      );
+    prev41 = idx;
+  }
+  document.querySelectorAll("#app>nav:not(.bnav) button[data-a]").forEach((b) => {
+    b.title = b.dataset.a;
+    b.setAttribute("aria-label", b.title);
+  });
+  const rail = document.querySelector(".rail");
+  if (rail)
+    rail.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="row">' +
+        botFace("happy") +
+        (db.timer ? btn("Focus", '<span class="mini41"></span>', "timer") : "") +
+        "</div>",
+    );
+  if (db.timer)
+    main
+      .querySelector(".robotTop")
+      ?.insertAdjacentHTML("afterend", '<button data-a="Focus" class="mini41"></button>');
+  if (page === "Home") {
+    main.querySelector(".wstrip")?.insertAdjacentHTML("afterend", smart41());
+    const nx = tasks(today()).find((t) => !done(t));
+    main
+      .querySelector("h1")
+      ?.insertAdjacentHTML(
+        "afterend",
+        '<div class="row">' + botFace() + "<b>" + esc(nx?.title || "Aaj ka plan banao") + "</b></div>",
+      );
+  }
+  if (page === "Skelly") main.querySelector(".skLayout")?.insertAdjacentHTML("afterend", energy41());
+  if (page === "Practice" && !qz)
+    main.insertAdjacentHTML(
+      "beforeend",
+      '<details class="card"><summary>Formula reference</summary>' +
+        Object.entries(FORMULAS)
+          .map(
+            ([s, a]) =>
+              "<details><summary>" +
+              esc(s) +
+              "</summary>" +
+              a.map((f) => "<p>" + esc(f.join(" · ")) + "</p>").join("") +
+              "</details>",
+          )
+          .join("") +
+        "</details>",
+    );
+  if (page === "Guru" || page === "Practice" || page === "Analytics") main.classList.add("pair41");
+  if (
+    (page === "My Day" && !tasks(day).length) ||
+    (page === "Practice" && !db.practice.quiz.length && !qz) ||
+    (page === "Habits" && !Object.keys(db.productivity.logs).length) ||
+    (page === "Exams" && !records("Exam").length)
+  )
+    main.insertAdjacentHTML(
+      "beforeend",
+      '<div class="card scene41">' +
+        nightScene() +
+        botFace("content") +
+        {
+          "My Day": "Pehla task add karo.",
+          Practice: "Chhota quiz try karo.",
+          Habits: "Aaj ki pehli habit tick karo.",
+          Exams: "Exam ki date check kar lo.",
+        }[page] +
+        "</div>",
+    );
+  main
+    .querySelectorAll(".card")
+    .forEach((c, i) => c.style.setProperty("--delay", Math.min(i, 5) * 40 + "ms"));
+  live41();
+}
+/* == WAVE 17: Ring popover == */
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".ringrail"))
+    modal(
+      "Aaj ka progress",
+      '<div class="card">' +
+        esc(db.timer?.label || "Session abhi shuru nahi hua") +
+        " · " +
+        totals41().minutes +
+        " min. Tasks aur Focus midnight par reset hote hain. Accuracy last 10 quizzes ki hai.</div>",
+    );
+  if (e.target.tagName === "DIALOG") {
+    const r = e.target.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      e.target.close();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") zen41(false);
+});
+
+function done41(t) {
+  return done(t);
+}
+
+/* == WAVE 50: QA == */
+// Check offline, layout shift, frame rate, touch sizes, reduced motion and keyboard access.
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&document.body.classList.contains("zen41")&&!locked&&(!lock41||lock41.released))zen41(true)
+})
+const HASHMAP = { "#home":"Home","#settings":"Settings","#studies":"Studies","#goals":"Goals","#rewards":"Rewards", "#skully":"Skelly", "#skelly":"Skelly", "#guru":"Guru", "#focus": "Focus", "#day": "My Day", "#practice": "Practice", "#analytics": "Analytics", "#habits": "Habits", "#exams": "Exams" };
+function routeHash() { const m = HASHMAP[location.hash]; if (location.hash && db.ready && !locked) { page = m||"Lost"; render(true); } }
 window.addEventListener("hashchange", routeHash);
 try { hi = localStorage.getItem("ss-lang") === "hi"; } catch (e) { }
       // auto-consume one freeze token for a single missed day (cap 3 uses)
@@ -13102,6 +15167,8 @@ setInterval(() => {
   } catch (e) { }
 }, 2000);
 if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname==="arbazx1407.github.io" && location.pathname.startsWith("/studysaathi/")) {
+  const manifest41=document.createElement("link")
+  manifest41.rel="manifest"; manifest41.href="manifest.webmanifest";document.head.append(manifest41)
   navigator.serviceWorker.register("sw.js").catch(() => { });
   // Activate on the next navigation to preserve active study sessions.
 }

@@ -154,3 +154,16 @@ User directive: **UI waves = ChatGPT, app-building/server/ops = Arena agent.** I
 - Test files ab target-aware hain (`SS_TARGET` env / argv[2]) — smoke/v40extra/render40/engine3d-v40.
 - Ingest demo (v40 export): NEW=0 LOST=0, gate 77/77 — sanitizer + gate production-ready.
 - **PENDING:** live deploy v40 — 4 local commits (`fda40b3` v39, `050376d` v40, `e08ff1b` docs, `671dff1` wave-prompt) push ke liye fresh PAT chahiye.
+
+## v41 — CHATGPT 50-WAVE MEGA MERGE (2026-12-31)
+Source: `index (9).html` (title v41, 1,745,118 B, md5 `0e148aa9d9044057c0105df6487a31cb`) — ChatGPT ne `PROMPT-V41-50WAVES.md` ki **saari 50 waves** implement kiye (file me `/* == WAVE nn == */` comments मौजूद, 50/50). CF artifacts is baar 0 (export discipline follow hui). LOST identifiers: sirf `cf` (unused var).
+- **W23-25 Focus Studio**: `.studio41` + `.orbit41` dial, `#elapsed41` SVG progress ring, 3× `.mile41` milestone dots, zen mode (`body.zen41`, `[data-wave="zen"/"exit"]`), `live41()` — document.title countdown + `.mini41` pills (bnav notch, rail, robotTop) + ring dashoffset rAF; `suggestion41()` break coach curve 5/5/5/10/15/15 (`totals41().run` se); `smart41()` Smart-break card.
+- **W5 liquid notch**: `.float41` button bnav me (7th, `data-float`), bot face ya mini timer; slide animation.
+- **W19-21 bots**: `botFace(mood,hue,shape)` 30 SVG faces (`faces41`), `extras41` accessories, customizer = 22 `shapes41` + 12 `sw41` hues + pose tabs + `png41()` export + Copy JSON; `ss-ui.botShape/botHue`.
+- **W4/W9/W11/W13**: Settings 7 groups (`group:0-6`), theme studio v2 (font/glow-line pickers, grid+tick toggles), `palettes41` 10 presets, `lines41` 18 glow-lines (`style41()` --gh/--gw/--gl vars set karta hai).
+- **W16/W18/W26-30/W37/W39-42**: Smart-break card, `lost41()` 404 mascot page, tablet icon-rail CSS (`#app > nav:not(.bnav)` 72px @900px, 2-col @1180px), emoji sweep (fx glyphs gaye), `data-grid41`/`data-focus` root attrs, toast v2 (`#notice.show` + undo ring), dialog::backdrop blur.
+- **Mere fixes (3 null-ctx guards — crash-proofing, design change nahi):** orbit41 ambient canvas, `confetti()` ctx, `png41()` export ctx (jsdom me getContext null hota hai; real browsers me defensive).
+- **Mere test updates (redesign-intent preserved):** dbsolve ✅-glyph → stat-flip assert; "Focus room" → "Focus Studio"; tour 3→6-step loop; bnav 6 nav + float41 notch; rail focus nav heading.
+- **Naya suite `tests/v41extra.js` (14)**: groups, arrays (10/18/30/22), dial structure, live timer title+pill+notch, zen, coach curve, botFace distinct+emoji-free, customizer persist, 404, smart card, tablet CSS, emoji sweep, a11y toggles, toast v2. **Gate ab 91 tests** (41+16+14+11+9).
+- manifest link restore (export me phir missing), sw `ss-v41-1`. Artwork PNGs unchanged (149KB+653KB precache).
+- **PENDING DEPLOY**: md5 `e93790f19807dda984989abfa5515ab7`, 1,745,239 B — fresh PAT chahiye.
