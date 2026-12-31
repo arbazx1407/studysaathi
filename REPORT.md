@@ -144,3 +144,13 @@ Source: `index (8).html` (title "StudySaathi v40", 1,684,474 chars) + `Guru-3D.h
 - Deploy fixes (mine): `<link rel="manifest">` wapas (v40 export me missing tha), HASHMAP `#manager` + `#lab`, sw `ss-v40-1`, naya `assets/guru-tutor.png`.
 - **Tests 77/77**: `tests/smoke-v40.js` 41 (3 assertions v40 markup par update: robotDesk/guruBot + "Guru se poochho" heading + deskMood thinking), `tests/v40extra.js` 16, `tests/render40.js` **11 new** (real-2D-context shim se dono software renderers: 48 moods × 3 zoom = 144 frames no-NaN, 700×834 frame 42 ms, skully 21 frames, desk mount, controls, iris persistence, chime guard, SS3D coexistence), `tests/engine3d-v40.js` 9. NO RUNTIME ERRORS.
 - **PENDING DEPLOY**: md5 `58bc7f47a0e32ed76c8eebc18cfa5627`, sw `ss-v40-1` — push ke liye fresh PAT chahiye.
+
+## OPS — apna build/server/deploy pipeline (2026-12-31)
+User directive: **UI waves = ChatGPT, app-building/server/ops = Arena agent.** Isliye `tools/` banaya (repo me versioned):
+- **`tools/devserver.js`** — zero-dep Node dev server (port 8000, 0.0.0.0): workspace app serve karta hai; html/sw/manifest `no-store`, png/woff2 immutable cache, `Service-Worker-Allowed: /`, sahi MIME (manifest = application/manifest+json), `/healthz` JSON (bytes+md5), extension-less routes par SPA fallback, path-traversal guard. Live preview isi se chalta hai.
+- **`tools/check.sh [target.html]`** — test gate: structural sanity (single inline script, no CDN/Cloudflare artifacts, manifest link, 0 raw emoji) → `node --check` → 4 suites (smoke 41 + extras 16 + renderers 11 + engine 9 = **77**) → ALL GREEN. jsdom on-demand install (snapshot me node_modules persist nahi hota). `SS_TARGET`/`SS_ENG` env se kisi bhi candidate file par gate chalta hai (target alag ho to SS3D span `tools/_extract_engine.py` se extract).
+- **`tools/ingest-cg.sh <export>`** — ChatGPT export intake: rocket-loader/cdn-cgi sanitize, manifest link restore, md5 pair, identifier diff (NEW/LOST + engine markers), phir poora gate sanitized file par. Promote nahi karta — decision mera.
+- **`tools/deploy.sh <PAT> [msg]`** — gate → workspace sync → commit → push (PAT sirf inline push URL me, error logs se scrub) → live poll 8×15s md5 + sw cache → LIVE ✅ line.
+- Test files ab target-aware hain (`SS_TARGET` env / argv[2]) — smoke/v40extra/render40/engine3d-v40.
+- Ingest demo (v40 export): NEW=0 LOST=0, gate 77/77 — sanitizer + gate production-ready.
+- **PENDING:** live deploy v40 — 4 local commits (`fda40b3` v39, `050376d` v40, `e08ff1b` docs, `671dff1` wave-prompt) push ke liye fresh PAT chahiye.
