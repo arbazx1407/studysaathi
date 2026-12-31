@@ -219,5 +219,5 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 - **`tests/v43extra.js`** — 6 tests: token ratios, dark on-colours, CTA scrim math, `--brand` text usage, sw.js contract, SW plumbing + version consistency.
 - Gate ab: struct + node --check + 41 + 16 + 14 + 12 + 9 + 4 + 6 = **102 tests + 2 gates**.
 
-### PENDING DEPLOY
-- md5 `18a20272d882b40d05abd537fc1ac65f`, sw `ss-v43-1`, 1,976,609 B (gzip 1,200,716 B).
+### LIVE
+- md5 \`18a20272d882b40d05abd537fc1ac65f\`, sw \`ss-v43-1\`, 1,976,609 B (gzip 1,200,716 B) — commit \`8aa8d77\`, poll 3/8, https://arbazx1407.github.io/studysaathi/
