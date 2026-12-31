@@ -239,6 +239,6 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 - `tests/v44extra.js` (11): no png data-URI left · 2 webp blobs · art ≤400 KB decoded · webp mirrors on disk & png gone · PRE hygiene · CACHE bump · type scale (10 tokens, 0 px, exceptions codified) · 4 weights (+@font-face variable-range descriptor exempt) · z −1…100 · lang hi-Latn · manifest icons.
 - `v43extra` version-consistency test ab **sw CACHE se version derive** karta hai (hardcoded v43 string hataya) — future bumps pe test patch nahi karna padega.
 - `smoke-v40` fallback-art + `v40extra` artwork contract ab **magic-byte validate** karte hain (`RIFF…WEBP` ya `\x89PNG`) — format-agnostic, truncation-safe.
-- Test-engine bug fix: `String.match(/…(…)/g)` groups nahi deta (`m[1]` =字符 #2) → `matchAll`; ye bug pehle silently 'o' values compare kar raha tha.
+- Test-engine bug fix: `String.match(/…(…)/g)` groups nahi deta (`m[1]` =char #2) → `matchAll`; ye bug pehle silently 'o' values compare kar raha tha.
 
 **Perf snapshot (v44):** bytes 1,019,348 · gzip 479,131 · art 82,212 (8 %) · fontFaces 10 · pxSizes 0/116 · distinct 10 · sub14 30 · weights 4 · hex 625/236u · zMax 100 · IO 0.
