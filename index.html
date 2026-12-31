@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- StudySaathi v42 -->
+<!-- StudySaathi v43 -->
 <!-- Offline typography update · Poppins and Inter -->
 <!-- Cup intro, stationary busy feedback and manual turntable reset. -->
 <!--
@@ -59,7 +59,7 @@ W50 · Final QA wave
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
     <link rel="manifest" href="manifest.webmanifest">
-    <title>StudySaathi v42 · Study & practice</title>
+    <title>StudySaathi v43 · Study & practice</title>
     <style>
       /* == EMBEDDED TYPEFACES == */
 /* Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
@@ -2810,26 +2810,26 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
         --rose-pressed: #9d174d;
         --sunset: #c2410c;
         --sunset-pressed: #9a3412;
-        --success: #15803d;
+        --success: #137536;
         --success-bg: #dcfce7;
         --warning: #a16207;
         --warning-bg: #fef3c7;
-        --error: #dc2626;
+        --error: #c92222;
         --error-bg: #fee2e2;
         --info: #1d4ed8;
         --info-bg: #dbeafe;
-        --now: #e11d48;
-        --xp: #a16207;
+        --now: #c81e43;
+        --xp: #9b5e07;
         --streak: #c2410c;
         --physics: #7c3aed;
         --chemistry: #2563eb;
-        --biology: #15803d;
+        --biology: #137536;
         --hindi: #c2410c;
         --english: #be185d;
-        --pw: #a16207;
+        --pw: #9b5e07;
         --revision: #0f766e;
-        --ice: #087eaa;
-        --bone: #b45309;
+        --ice: #0c7691;
+        --bone: #b05109;
         --personal: #526078;
         --label: #ffffff;
       }
@@ -3394,9 +3394,9 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
         --border: #e6e8f2;
         --divider: #eef0f7;
         --tint2: #f1f2fa;
-        --success: #15803d;
-        --error: #dc2626;
-        --now: #e11d48;
+        --success: #137536;
+        --error: #c92222;
+        --now: #c81e43;
         --violet: #7c3aed;
         --violet-pressed: #5b21b6;
         --ocean: #1d4ed8;
@@ -3569,6 +3569,13 @@ S7amDmmFqc20TQ/HZaxZu/Fka8WxEt9ysXZ2dW9ayyj3zBDud/T/x5QZvbP/H/zSZgsAAA==") forma
         box-shadow: var(--sh1);
       }
       :root[data-mode="Dark"] .primary {
+        color: #fff;
+      }
+      /* W640: on-colour per theme — white on light-green/light-violet fails 1.74/2.72 */
+      :root[data-mode="Dark"] .dot.on {
+        color: #0f111a;
+      }
+      :root[data-mode="Dark"] #app > nav:not(.bnav) .active {
         color: #0f111a;
       }
       .primary:active {
@@ -4031,7 +4038,7 @@ input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#
 .slot .stage{margin:2px auto 6px;width:96px}
 .slot .stage img{width:96px;height:auto;display:block;margin:0 auto;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%}
 .slot b{display:block;font-size:14px}
-.mchip{display:inline-block;margin:4px 0 6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--accent,#7c3aed) 18%,transparent);color:var(--accent,#7c3aed);border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 40%,transparent)}
+.mchip{display:inline-block;margin:4px 0 6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--accent,#7c3aed) 18%,transparent);color:var(--brand,#7c3aed);border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 40%,transparent)}
 .rstats{display:flex;flex-direction:column;gap:2px;margin:6px 0}
 .rstats small{color:var(--secondary,#b0b8cc);font-size:11.5px;text-align:left}
 .slot .bub{font-size:12px;color:var(--secondary,#b0b8cc);text-align:left;background:var(--input,#151927);border-radius:12px;padding:8px 10px;margin:6px 0;min-height:44px}
@@ -4051,7 +4058,7 @@ input[type="color"].uicol{width:44px;height:34px;border:1px solid var(--border,#
 @keyframes floaty{50%{transform:translateY(-8px)}}
 
 .tour{position:fixed;left:12px;right:12px;bottom:86px;z-index:80;background:var(--card,#1c2030);border:1px solid color-mix(in srgb,var(--accent,#7c3aed) 50%,transparent);border-radius:18px;padding:14px 16px;box-shadow:var(--sh3);animation:cin .3s ease both}
-.tour b{color:var(--accent,#7c3aed)}
+.tour b{color:var(--brand,#7c3aed)}
 .tour .row{margin-top:8px}
 @media(min-width:901px){.tour{left:auto;right:18px;max-width:380px;bottom:18px}}
 
@@ -4063,7 +4070,7 @@ button:active{transform:scale(.96)}
 .pal{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
 .pal button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--divider,#2b3043);background:var(--input,#151927);color:var(--text,#f8fafc);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14px}
 .pal button small{color:var(--muted,#94a3b8)}
-.pal button:hover,.pal button.sel{border-color:var(--accent,#7c3aed);background:color-mix(in srgb,var(--accent,#7c3aed) 12%,var(--input,#151927))}
+.pal button:hover,.pal button.sel{border-color:var(--brand,#7c3aed);background:color-mix(in srgb,var(--accent,#7c3aed) 12%,var(--input,#151927))}
 .lvlup{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .lvlup div{background:linear-gradient(135deg,var(--accent,#7c3aed),#000c);border:2px solid #fff3;border-radius:24px;padding:26px 44px;text-align:center;box-shadow:0 0 60px color-mix(in srgb,var(--accent,#7c3aed) 70%,transparent);animation:lvp 1.8s ease both}
 .lvlup b{display:block;font-size:44px;font-weight:900;color:#fff;letter-spacing:-1px}
@@ -4083,8 +4090,8 @@ button:active{transform:scale(.96)}
 .wstrip button{min-width:48px;border-radius:14px;border:1px solid var(--divider,#2b3043);background:var(--card,#1c2030);color:var(--muted,#94a3b8);padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:600;cursor:pointer}
 .wstrip button b{font-size:16px;font-weight:800;color:var(--text,#f8fafc)}
 .wstrip button.past{opacity:.5}
-.wstrip button.today{border-color:var(--accent,#7c3aed);background:color-mix(in srgb,var(--accent,#7c3aed) 16%,var(--card,#1c2030))}
-.wstrip button.today b{color:var(--accent,#7c3aed)}
+.wstrip button.today{border-color:var(--brand,#7c3aed);background:color-mix(in srgb,var(--accent,#7c3aed) 16%,var(--card,#1c2030))}
+.wstrip button.today b{color:var(--brand,#7c3aed)}
 .climb{position:relative;margin:14px 0 6px;border-radius:16px;transform:skew(-5deg);background:linear-gradient(100deg,var(--accent,#7c3aed),color-mix(in srgb,var(--accent,#7c3aed) 35%,#000));padding:14px 20px;box-shadow:var(--sh2,0 2px 6px #0008);overflow:hidden}
 .climb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,transparent 0 14px,#ffffff0d 14px 16px)}
 .climb>*{position:relative;transform:skew(5deg)}
@@ -4604,10 +4611,10 @@ body.printing-parent nav,body.printing-parent button,body.printing-parent .sprea
   --inactive:#eef0f8; --track:#e5e8f2; --overlay:#1b1f3366; --skeleton:#e2e6f0;
   --violet:#7c3aed; --violet-pressed:#6d28d9; --ocean:#2563eb; --ocean-pressed:#1d4ed8;
   --mint:#0f766e; --mint-pressed:#115e59; --rose:#be185d; --rose-pressed:#9d174d; --sunset:#c2410c; --sunset-pressed:#9a3412;
-  --success:#15803d; --success-bg:#dcfce7; --warning:#a16207; --warning-bg:#fef3c7; --error:#dc2626; --error-bg:#fee2e2;
-  --info:#2563eb; --info-bg:#dbeafe; --now:#e11d48; --xp:#a16207; --streak:#c2410c;
-  --physics:#7c3aed; --chemistry:#2563eb; --biology:#15803d; --hindi:#c2410c; --english:#be185d; --pw:#a16207; --revision:#0f766e;
-  --ice:#087eaa; --bone:#b45309; --personal:#4c5470; --label:#ffffff;
+  --success:#137536; --success-bg:#dcfce7; --warning:#a16207; --warning-bg:#fef3c7; --error:#c92222; --error-bg:#fee2e2;
+  --info:#2563eb; --info-bg:#dbeafe; --now:#c81e43; --xp:#9b5e07; --streak:#c2410c;
+  --physics:#7c3aed; --chemistry:#2563eb; --biology:#137536; --hindi:#c2410c; --english:#be185d; --pw:#9b5e07; --revision:#0f766e;
+  --ice:#0c7691; --bone:#b05109; --personal:#4c5470; --label:#ffffff;
   --ring:0 0 0 1px rgba(124,58,237,.16),0 10px 30px -14px rgba(76,60,160,.28),0 2px 10px -4px rgba(120,90,220,.10);
 }
 :root[data-mode="Dark"]{ --g1:#f472b6; --g2:#a78bfa; --g3:#22d3ee;
@@ -4653,7 +4660,7 @@ h1 svg,h2 svg,h3 svg,.tag svg{color:var(--g2);-webkit-text-fill-color:initial}
 /* buttons: gradient primary + shine sweep */
 button{border-radius:14px;transition:transform .16s ease,box-shadow .2s ease,background .2s ease}
 button:active{transform:scale(.97)}
-.primary{background:linear-gradient(100deg,var(--g1),var(--g2) 52%,var(--g3));color:#fff;border:none;position:relative;overflow:hidden;
+.primary{background:linear-gradient(rgba(15,17,26,.18),rgba(15,17,26,.18)),linear-gradient(100deg,var(--g1),var(--g2) 52%,var(--g3));color:#fff;border:none;position:relative;overflow:hidden;
   box-shadow:0 8px 22px -8px color-mix(in srgb,var(--g2) 60%,transparent),0 2px 8px -2px color-mix(in srgb,var(--g1) 40%,transparent)}
 .primary::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:44%;transform:skewX(-18deg);
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transition:left .55s ease}
@@ -5244,8 +5251,8 @@ main:has(.skLayout) .card {overflow-wrap:anywhere;max-width:100%}
 :root {
   --brand: #7c3aed;
   --brand2: #a78bfa;
-  --ice: #0891b2;
-  --bone: #b45309;
+  --ice: #0c7691;
+  --bone: #b05109;
   --ok: #059669;
   --warn: #d97706;
   --danger: #dc2626;
@@ -10578,7 +10585,7 @@ function model3dRow() {
         });
         check(ok, "Incorrect PIN");
       }
-      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v42";
+      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v43";
         if (!db.pin) return;
         document.querySelector(".skDialog")?.close();
         document.querySelector(".robotModal")?.close();
@@ -16623,7 +16630,7 @@ function live41() {
   const t = db.timer,
     ring = $("#elapsed41");
   if (!t || locked) {
-    document.title = "StudySaathi v42";
+    document.title = "StudySaathi v43";
     return;
   }
   const ms = t.goalMs - elapsed(t),
@@ -16963,7 +16970,7 @@ function settings41(html) {
     ["Data & Backup", "Apni copy sambhalo", "download", backup41(privacy.outerHTML)],
     [
       "About & Guide",
-      "StudySaathi v42",
+      "StudySaathi v43",
       "house",
       btn("guide", "Guide") +
         tag41("tour", "Tour dobara") +
@@ -17906,8 +17913,32 @@ setInterval(() => {
 if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname==="arbazx1407.github.io" && location.pathname.startsWith("/studysaathi/")) {
   const manifest41=document.createElement("link")
   manifest41.rel="manifest"; manifest41.href="manifest.webmanifest";document.head.append(manifest41)
-  navigator.serviceWorker.register("sw.js").catch(() => { });
-  // Activate on the next navigation to preserve active study sessions.
+  // W843: updateViaCache none — the SW script must never be served from HTTP cache.
+  const hadController43 = !!navigator.serviceWorker.controller;
+  let swRefreshing43 = false, swUpdatePending43 = false, swReg43 = null;
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+    swReg43 = reg;
+  }).catch(() => { });
+  // W841/W850: the new SW takes over (skipWaiting+claim), but the *page* keeps running old
+  // JS until reload. Reload at once when idle; defer while a focus session is running.
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (swRefreshing43) return;
+    if (!hadController43) return;              // first-ever claim, not an update
+    const busy = !!(typeof db !== "undefined" && db && db.timer);
+    if (busy) {
+      swUpdatePending43 = true;
+      try { if (typeof toast === "function") toast("Naya version ready — session khatam hone par update ho jayega"); } catch (e) { }
+      return;
+    }
+    swRefreshing43 = true; location.reload();
+  });
+  // W844: a long-lived SPA may never navigate, so re-check for updates when it becomes visible.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    try { if (swReg43) swReg43.update(); } catch (e) { }
+    const busy = !!(typeof db !== "undefined" && db && db.timer);
+    if (swUpdatePending43 && !busy) { swUpdatePending43 = false; swRefreshing43 = true; location.reload(); }
+  });
 }
 
       render();

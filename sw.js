@@ -1,4 +1,4 @@
-const CACHE = 'ss-v42-1';
+const CACHE = 'ss-v43-1';
 const PRE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './assets/guru-tutor.png', './assets/skelly-manager.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -20,8 +20,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       try {
         const net = await fetch(req);
-        const c = await caches.open(CACHE);
-        c.put('./index.html', net.clone());
+        // W857: fetch() resolves for 404/500 too — never cache a non-OK navigation response.
+        if (net && net.ok) {
+          const c = await caches.open(CACHE);
+          c.put('./index.html', net.clone());
+        }
         return net;
       } catch (err) {
         const hit = await caches.match('./index.html');

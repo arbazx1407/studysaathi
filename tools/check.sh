@@ -53,6 +53,12 @@ run "v41 wave features"      tests/v41extra.js     14 || rc=1
 run "software-3D renderers"  tests/render40.js     12 || rc=1
 run "SS3D engine"            tests/engine3d-v40.js  9 || rc=1
 run "v42 extras"             tests/v42extra.js      4 || rc=1
+run "v43 a11y/SW contract"   tests/v43extra.js      6 || rc=1
+
+# quality gates (academy-backed, tools/baseline.json = ratchet)
+if node tools/contrast.js "$TARGET"; then echo "[check] PASS: WCAG contrast gate"; else echo "[check] FAIL: WCAG contrast gate"; rc=1; fi
+if node tools/perf.js "$TARGET"; then echo "[check] PASS: size/budget ratchet"; else echo "[check] FAIL: size/budget ratchet"; rc=1; fi
+
 echo "[check] target: $TARGET"
-if [ $rc -eq 0 ]; then echo "[check] ALL GREEN (96 tests)"; else echo "[check] GATE FAILED"; fi
+if [ $rc -eq 0 ]; then echo "[check] ALL GREEN (102 tests + 2 gates)"; else echo "[check] GATE FAILED"; fi
 exit $rc

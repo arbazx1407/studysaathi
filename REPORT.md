@@ -178,3 +178,46 @@ Source: `index (10).html` (title v42, 1,974,818 B, md5 `957c765a7ffb40e8f014a130
 - **Tests:** `tests/v42extra.js` (4: intro dismiss, fonts+picker+report, skFX42 present, clean removals) + render40 me Skully sound-toggle test (real-ctx harness; jsdom null-ctx par onclick attach hi nahi hota) → **gate 96** (41+16+14+12+9+4).
 - manifest link restore (teeesri baar), sw `ss-v42-1`. Artwork PNGs unchanged.
 - **LIVE**: md5 `fb44c8a771926eca5a5a2488e509904d`, sw `ss-v42-1`, poll 5/8 · commit `030193b` · https://arbazx1407.github.io/studysaathi/
+
+## v43 — MERI BUILD: academy-driven a11y/contrast fixes + SW update plumbing + CI gates (2026-12-31)
+Source: v42 `index.html` (`fb44c8a7…`) + `academy/` (1000 waves, 12 tracks). ChatGPT unavailable (limit) → yeh round poora mera: research → training → measured audit → fixes → gates.
+
+### Academy (training)
+`academy/README.md` + T01–T12 = **1000 waves** (contiguous, 0 dupes, verified by script). Har wave: rule + number/mechanism + `SS:` application. Sources: WCAG 2.2 + WAI, W3C DTCG, OKLCH/Radix material, web.dev Core Web Vitals 2026, feature-flag production literature, OpenPWA/Workbox, learning-science RCTs, aur GitHub se clone karke padhe: `samber/cc-skills` (frontend-design-deslop) + `LottieFiles/motion-design-skill`.
+
+### Measured audit (`APPLY-V43.md`)
+v42 ko script se measure kiya: 623 hex literals / 317 unique / 0 oklch; 109 of 116 font-size px (29 distinct sizes, 68 sub-14px, 13 weights, 15 line-heights); z-index max 2147483646; 56 keyword `ease` vs 3 cubic-bezier; 5 layout-prop transitions; art = 801,582 B (41%); 0 IntersectionObserver; DOM 307 nodes ✅. Score 9 green / 15 partial / 12 defect → 55-item wave-cited backlog.
+
+### Fixes shipped (har ek numerically verified, WCAG 2.2 AA)
+| # | Defect | Before | After | Rule |
+|---|---|---|---|---|
+| 1 | CTA `.primary` white label on gradient | worst stop **3.54:1** | 18% scrim `rgba(15,17,26,.18)` → **5.01:1** | W038 W037 |
+| 2 | Dark CTA label `#0f111a` on same gradient | **3.30:1** | `#fff` + scrim → **5.01:1** | W640 |
+| 3 | `.dot.on` dark: white on `--success` #4ade80 | **1.74:1** | `#0f111a` → **10.80:1** | W640 |
+| 4 | Rail `.active` dark: white on `--brand` #a78bfa | **2.72:1** | `#0f111a` → **6.92:1** | W640 |
+| 5 | Small text `color:var(--accent,#7c3aed)` ×5 | dark **2.49:1** | `var(--brand)` → light 5.05 / dark 5.22 (light me pixel-identical) | W617 W012 |
+| 6 | `--now` #e11d48 | 4.14:1 | #c81e43 → **4.98** | W021 |
+| 7 | `--error` #dc2626 | 4.26 | #c92222 → **4.96** | W021 |
+| 8 | `--success`/`--biology` #15803d | 4.43 | #137536 → **5.11** | W021 |
+| 9 | `--ice` #0891b2 / #087eaa (13px text) | 3.25 / 4.05 | #0c7691 → **4.61** | W021 |
+| 10 | `--pw`/`--xp` #a16207 | 4.34 | #9b5e07 → **4.63** | W021 |
+| 11 | `--bone` #b45309 ×2 | 4.43 | #b05109 → **4.60** | W021 |
+
+Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme). Koi hue change nahi — sirf lightness, identity same.
+
+### SW / update plumbing (real user-facing bug: installed PWA purane version par atka rehta tha)
+- `register("sw.js", { updateViaCache: "none" })` — SW script HTTP cache se serve nahi hoga [W843]
+- `controllerchange` → idle ho to turant reload; **focus session chal rahi ho to defer** + toast "Naya version ready — session khatam hone par update ho jayega" [W841 W850]
+- first-claim guard (`hadController43`) → pehli install par page reload nahi hota
+- `visibilitychange` → `registration.update()` (long-lived SPA din tak navigate nahi karta) [W844]
+- sw.js navigation handler: `if (net && net.ok)` — 404/500 response cache me nahi jayega [W857]
+- sw cache `ss-v43-1`; version string 5 jagah bump (comment, title, document.title ×2, About row) [W947]
+
+### Naye gates (ab har deploy par)
+- **`tools/contrast.js`** — theme-aware WCAG gate: dono themes (light default + `[data-mode="Dark"]`) me har `color:` declaration ko resolved tokens + own/ancestor background ke against test karta hai; cascade specificity se loser rules suppress; disabled/placeholder exempt (W026); gradient/art panels "unverifiable". Result: **31 fails → 0** (125 pass, 86 unverifiable, 15 cascade-superseded). Baseline = 0 (zero tolerance).
+- **`tools/perf.js`** — 33-metric size/budget **ratchet** (bytes, gzip, art, font-faces, px sizes, sub-14, weights, hex count, z-index, layout-prop transitions, easing tokens, observers, intervals, unguarded getContext, manifest link, CDN artifacts, emoji). Metrics sirf improve ho sakte hain; hard invariants (unguarded getContext / missing manifest / CDN / emoji) hamesha fail.
+- **`tests/v43extra.js`** — 6 tests: token ratios, dark on-colours, CTA scrim math, `--brand` text usage, sw.js contract, SW plumbing + version consistency.
+- Gate ab: struct + node --check + 41 + 16 + 14 + 12 + 9 + 4 + 6 = **102 tests + 2 gates**.
+
+### PENDING DEPLOY
+- md5 `18a20272d882b40d05abd537fc1ac65f`, sw `ss-v43-1`, 1,976,609 B (gzip 1,200,716 B).
