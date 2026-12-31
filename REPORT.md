@@ -224,7 +224,7 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 
 ---
 
-## v44 — Art compression + type-scale completion (2026-11-25, PENDING DEPLOY)
+## v44 — Art compression + type-scale completion (2026-11-25, **LIVE** — commit 5068f4d, poll 3/8, md5 585185de0e20174c9cb0bf1e1cb6abf4, sw ss-v44-1, wire gzip 482,942 B)
 
 **Headline:** single-file weight **1,976,609 B → 1,019,348 B (−48.4 %)**; wire gzip **1,200,716 → 479,131 B (−60.1 %)**; inline art **801,582 B (41 % of file) → 82,212 B (8 %)** — P4 budget (≤400 KB) cleared with 5× headroom.
 
