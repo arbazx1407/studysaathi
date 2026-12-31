@@ -166,4 +166,4 @@ Source: `index (9).html` (title v41, 1,745,118 B, md5 `0e148aa9d9044057c0105df64
 - **Mere test updates (redesign-intent preserved):** dbsolve ✅-glyph → stat-flip assert; "Focus room" → "Focus Studio"; tour 3→6-step loop; bnav 6 nav + float41 notch; rail focus nav heading.
 - **Naya suite `tests/v41extra.js` (14)**: groups, arrays (10/18/30/22), dial structure, live timer title+pill+notch, zen, coach curve, botFace distinct+emoji-free, customizer persist, 404, smart card, tablet CSS, emoji sweep, a11y toggles, toast v2. **Gate ab 91 tests** (41+16+14+11+9).
 - manifest link restore (export me phir missing), sw `ss-v41-1`. Artwork PNGs unchanged (149KB+653KB precache).
-- **PENDING DEPLOY**: md5 `e93790f19807dda984989abfa5515ab7`, 1,745,239 B — fresh PAT chahiye.
+- **LIVE**: md5 `e93790f19807dda984989abfa5515ab7`, sw `ss-v41-1`, poll 3/8 · commit `73cd8a1` · https://arbazx1407.github.io/studysaathi/ (2026-12-31 02:44 UTC)
