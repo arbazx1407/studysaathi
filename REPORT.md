@@ -245,7 +245,7 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 
 ---
 
-## v45 — Skelly 132-reaction port + W760 offscreen freeze + P0/P3 motion (2026-11-25, PENDING DEPLOY)
+## v45 — Skelly 132-reaction port + W760 offscreen freeze + P0/P3 motion (2026-11-25, **LIVE** — commit 8ee98ba, poll 3/8, md5 1940ad6e0fa3998e04ecc4e0aed1beb3, sw ss-v45-1)
 
 **Source:** user-uploaded `index (11).html` (v43-base export, 1,984,483 B). Export me naye Skelly features the par **8 regressions** bhi: manifest link deleted, saare v43 contrast tokens reverted, CTA scrim removed, dark `.dot.on` override removed, `document.fonts` guards removed (v42 boot-killer), 3 null-ctx guards removed, SW update plumbing deleted. Standing ingest law follow kiya: **file promote nahi ki — sirf features surgical port kiye** (14 hunks, content-anchor splices, pure v43 base se diff karke).
 
