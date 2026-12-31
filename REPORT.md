@@ -177,3 +177,4 @@ Source: `index (10).html` (title v42, 1,974,818 B, md5 `957c765a7ffb40e8f014a130
 - **Mere fixes:** `document.fonts?.addEventListener?.` + `Array.from(document.fonts || [])` guards (jsdom/purane WebViews me FontFaceSet undefined → boot crash), 3 null-ctx guards re-apply (confetti/orbit/png41 — GPT ne apne base se rebuild kiya tha isliye v41 guards kho gaye the).
 - **Tests:** `tests/v42extra.js` (4: intro dismiss, fonts+picker+report, skFX42 present, clean removals) + render40 me Skully sound-toggle test (real-ctx harness; jsdom null-ctx par onclick attach hi nahi hota) → **gate 96** (41+16+14+12+9+4).
 - manifest link restore (teeesri baar), sw `ss-v42-1`. Artwork PNGs unchanged.
+- **LIVE**: md5 `fb44c8a771926eca5a5a2488e509904d`, sw `ss-v42-1`, poll 5/8 · commit `030193b` · https://arbazx1407.github.io/studysaathi/
