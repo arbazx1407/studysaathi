@@ -1,5 +1,5 @@
 const fs = require('fs');
-const src = fs.readFileSync(__dirname + '/eng3d-v40-src.js', 'utf8');
+const src = fs.readFileSync(process.env.SS_ENG || (__dirname + '/eng3d-v40-src.js'), 'utf8');
 global.offlineArt = { guru: 'data:image/png;base64,GURU', manager: 'data:image/png;base64,MGR' };
 global.window = { devicePixelRatio: 1, innerHeight: 900 };
 global.document = { hidden: false, createElement: () => ({ style: {} }) };

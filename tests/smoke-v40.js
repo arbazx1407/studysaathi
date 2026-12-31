@@ -1,6 +1,6 @@
 const { JSDOM, VirtualConsole } = require('jsdom');
 const fs = require('fs');
-const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const html = fs.readFileSync(process.env.SS_TARGET || process.argv[2] || (__dirname + '/../index.html'), 'utf8');
 const { webcrypto } = require('crypto');
 const errors = [];
 const vc = new VirtualConsole();
@@ -81,8 +81,10 @@ setTimeout(async () => {
     d.getElementById('dbq').value = 'Test doubt question?';
     click('button[data-a="dbadd"]');
     if (!/Test doubt question\?/.test(txt())) throw new Error('doubt not listed');
+    const before = w.eval('db.practice.doubts.find(x=>x.q==="Test doubt question?").stat');
     d.querySelector('button[data-a^="dbsolve:"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-    if (!/✅/.test(txt())) throw new Error('solve toggle failed');
+    const after = w.eval('db.practice.doubts.find(x=>x.q==="Test doubt question?").stat');
+    if (after === before) throw new Error('solve toggle failed (stat unchanged, v41 emoji-sweep removed the ✅ glyph)');
   });
   await T('attendance flow', () => {
     click('button[data-a="pt:Attendance"]');
@@ -128,7 +130,7 @@ setTimeout(async () => {
     w.location.hash = '#focus';
     w.dispatchEvent(new w.Event('hashchange'));
     await sleep(60);
-    if (!/Focus room/.test(txt())) throw new Error('hash route failed');
+    if (!/Focus Studio|Focus room/.test(txt())) throw new Error('hash route failed');
     w.location.hash = '';
   });
   await T('persistence schema 6', () => {
@@ -352,8 +354,9 @@ setTimeout(async () => {
     click('[data-a="Home"]');
     await sleep(120);
     if (!/class="wave/.test(txt())) throw new Error('wave missing in focus card');
-    const bn = d.querySelectorAll('.bnav button').length;
-    if (bn !== 6) throw new Error('bnav items ' + bn);
+    const navB = d.querySelectorAll('.bnav button[data-a]').length;
+    if (navB !== 6) throw new Error('bnav nav items ' + navB);
+    if (!d.querySelector('.bnav .float41')) throw new Error('W5 float notch missing in bnav');
   });
   await T('v28 look & feel customisation', async () => {
     click('[data-a="Settings"]');
@@ -421,8 +424,13 @@ setTimeout(async () => {
     click('[data-a="Home"]');
     await sleep(150);
     if (!d.querySelector('.tour')) throw new Error('tour missing on fresh install');
-    for (let i = 0; i < 3; i++) { const nb = d.querySelector('[data-a="tour:next"]'); if (!nb) throw new Error('next missing step ' + i); nb.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await sleep(120); }
-    const db2 = d.querySelector('[data-a="tour:done"]');
+    let db2 = null;
+    for (let i = 0; i < 8; i++) {
+      db2 = d.querySelector('[data-a="tour:done"]');
+      if (db2) break;
+      const nb = d.querySelector('[data-a="tour:next"]'); if (!nb) throw new Error('next missing step ' + i);
+      nb.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await sleep(120);
+    }
     if (!db2) throw new Error('done missing');
     db2.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(150);
@@ -447,7 +455,7 @@ setTimeout(async () => {
     if (!fb) throw new Error('focus btn in rail missing');
     fb.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(150);
-    if (!/Focus room/.test(txt())) throw new Error('rail focus nav failed');
+    if (!/Focus Studio|Focus room/.test(txt())) throw new Error('rail focus nav failed');
   });
   await T('v33 Guru page: stage + doubt engine', async () => {
     click('[data-a="Guru"]');
@@ -517,9 +525,11 @@ setTimeout(async () => {
     await sleep(150);
   });
   await T('v34 mobile nav reaches companions', async () => {
-    const items = w.eval("[...document.querySelectorAll('.bnav button')].map(b=>b.dataset.a)");
+    const items = w.eval("[...document.querySelectorAll('.bnav button[data-a]')].map(b=>b.dataset.a)");
     if (items.indexOf('Guru') < 0 || items.indexOf('Skelly') < 0) throw new Error('bnav: ' + items.join(','));
     if (items.length !== 6) throw new Error('bnav count ' + items.length);
+    const fl = d.querySelector('.bnav .float41');
+    if (!fl || !fl.dataset.float) throw new Error('float notch missing data-float');
     click('.bnav button[data-a="Guru"]');
     await sleep(200);
     if (!/Guru se poochho/.test(txt())) throw new Error('bnav guru failed');

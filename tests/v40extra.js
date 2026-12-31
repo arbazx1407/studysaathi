@@ -1,6 +1,6 @@
 const { JSDOM, VirtualConsole } = require('jsdom');
 const fs = require('fs');
-const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+const html = fs.readFileSync(process.env.SS_TARGET || process.argv[2] || (__dirname + '/../index.html'), 'utf8');
 const { webcrypto } = require('crypto');
 const errors = [];
 const vc = new VirtualConsole();

@@ -4,7 +4,7 @@
 const { JSDOM, VirtualConsole } = require('jsdom');
 const fs = require('fs');
 const { webcrypto } = require('crypto');
-const html = fs.readFileSync(process.argv[2] || (__dirname + '/../index.html'), 'utf8');
+const html = fs.readFileSync(process.env.SS_TARGET || process.argv[2] || (__dirname + '/../index.html'), 'utf8');
 const errors = [];
 const vc = new VirtualConsole();
 vc.on('jsdomError', e => errors.push('jsdomError: ' + e.message));
