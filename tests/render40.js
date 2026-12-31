@@ -176,6 +176,20 @@ setTimeout(async () => {
     console.log('   skelly frames=' + sf.length + ' guruBot frames on page=' + frames.filter(f => f.cls.includes('guruBot')).length);
   });
 
+  await T('Scully sound toggle (skSound42) + guarded notes with real ctx', async () => {
+    click('[data-a="Skelly"]'); await sleep(500);
+    const sb = d.querySelector('[data-sk="sound"]');
+    if (!sb) throw new Error('sound button missing on skStage');
+    const s0 = w.eval('skSound42');
+    sb.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await sleep(200);
+    if (w.eval('skSound42') === s0) throw new Error('skSound42 did not toggle');
+    if (sb.getAttribute('aria-pressed') !== String(w.eval('skSound42'))) throw new Error('aria-pressed out of sync');
+    w.eval('try{skNote42("wave")}catch(e){throw e}');   // jsdom: no AudioContext — try/catch guard chahiye
+    const sb2 = d.querySelector('[data-sk="sound"]');
+    sb2.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await sleep(150);
+    if (w.eval('skSound42') !== false) throw new Error('sound should restore to off');
+  });
+
   await T('SS3D engine still present alongside new renderers', () => {
     if (w.eval('typeof SS3D') !== 'object') throw new Error('SS3D missing');
     if (w.eval('Object.keys(SS3D.POSE).length') < 9) throw new Error('SS3D poses missing');

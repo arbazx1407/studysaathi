@@ -50,8 +50,9 @@ rc=0
 run "smoke (E2E jsdom)"      tests/smoke-v40.js    41 || rc=1
 run "v40 feature extras"     tests/v40extra.js     16 || rc=1
 run "v41 wave features"      tests/v41extra.js     14 || rc=1
-run "software-3D renderers"  tests/render40.js     11 || rc=1
+run "software-3D renderers"  tests/render40.js     12 || rc=1
 run "SS3D engine"            tests/engine3d-v40.js  9 || rc=1
+run "v42 extras"             tests/v42extra.js      4 || rc=1
 echo "[check] target: $TARGET"
-if [ $rc -eq 0 ]; then echo "[check] ALL GREEN (91 tests)"; else echo "[check] GATE FAILED"; fi
+if [ $rc -eq 0 ]; then echo "[check] ALL GREEN (96 tests)"; else echo "[check] GATE FAILED"; fi
 exit $rc

@@ -167,3 +167,13 @@ Source: `index (9).html` (title v41, 1,745,118 B, md5 `0e148aa9d9044057c0105df64
 - **Naya suite `tests/v41extra.js` (14)**: groups, arrays (10/18/30/22), dial structure, live timer title+pill+notch, zen, coach curve, botFace distinct+emoji-free, customizer persist, 404, smart card, tablet CSS, emoji sweep, a11y toggles, toast v2. **Gate ab 91 tests** (41+16+14+11+9).
 - manifest link restore (export me phir missing), sw `ss-v41-1`. Artwork PNGs unchanged (149KB+653KB precache).
 - **LIVE**: md5 `e93790f19807dda984989abfa5515ab7`, sw `ss-v41-1`, poll 3/8 · commit `73cd8a1` · https://arbazx1407.github.io/studysaathi/ (2026-12-31 02:44 UTC)
+
+## v42 — CHATGPT POLISH PASS: intro splash + display fonts + Skully audio (2026-12-31)
+Source: `index (10).html` (title v42, 1,974,818 B, md5 `957c765a7ffb40e8f014a13081b6118c`), CF artifacts 0, 50 WAVE comments refine pass. CSS +181 KB (embedded display typefaces).
+- **Intro splash** `#teaIntro`: boot par overlay, click/keydown/error/timeout se dismiss (ek baar).
+- **10 @font-face embedded**: Poppins/Inter/PoppinsHindi + display **Ethnocentric** (fallback **Orbitron**) — theme studio font picker 6 options, `#activeType43` live region `reportType43()` se active font report karta hai (`document.fonts` check).
+- **Scully audio feedback** (opt-in, default OFF): `skSound42` + `skNote42(m)` WebAudio tones per mood (angry/spell/wave…), skStage par sound/mute glyph button (`robotGlyph`), `skFX42`/`skMotion42`/`skPanel42`/`skBook` (mood book panel) — Skelly stage ab richer.
+- `load41` loader cleanly removed (0 dangling refs).
+- **Mere fixes:** `document.fonts?.addEventListener?.` + `Array.from(document.fonts || [])` guards (jsdom/purane WebViews me FontFaceSet undefined → boot crash), 3 null-ctx guards re-apply (confetti/orbit/png41 — GPT ne apne base se rebuild kiya tha isliye v41 guards kho gaye the).
+- **Tests:** `tests/v42extra.js` (4: intro dismiss, fonts+picker+report, skFX42 present, clean removals) + render40 me Skully sound-toggle test (real-ctx harness; jsdom null-ctx par onclick attach hi nahi hota) → **gate 96** (41+16+14+12+9+4).
+- manifest link restore (teeesri baar), sw `ss-v42-1`. Artwork PNGs unchanged.
