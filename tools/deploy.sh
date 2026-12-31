@@ -25,8 +25,8 @@ for f in index.html sw.js manifest.webmanifest REPORT.md PROMPT-CHATGPT.md PROMP
 done
 cp -r assets/. "$REPO/assets/" 2>/dev/null
 mkdir -p "$REPO/tests" "$REPO/tools"
-cp tests/smoke-v40.js tests/v40extra.js tests/render40.js tests/engine3d-v40.js tests/eng3d-v40-src.js "$REPO/tests/" 2>/dev/null
-cp tools/devserver.js tools/check.sh tools/ingest-cg.sh tools/deploy.sh tools/_struct.py tools/_extract_engine.py "$REPO/tools/" 2>/dev/null
+cp tests/*.js "$REPO/tests/" 2>/dev/null
+cp tools/devserver.js tools/check.sh tools/ingest-cg.sh tools/deploy.sh tools/_struct.py tools/_extract_engine.py tools/contrast.js tools/perf.js tools/baseline.json tools/contrast-allowlist.json "$REPO/tools/" 2>/dev/null
 cd "$REPO"
 git add -A
 if git diff --cached --quiet; then echo "[deploy] nothing to commit (tree clean)"; else

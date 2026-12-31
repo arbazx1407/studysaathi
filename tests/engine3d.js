@@ -1,6 +1,5 @@
 const fs = require('fs');
 const src = fs.readFileSync('/tmp/e3/eng3d.js', 'utf8');
-global.offlineArt = { guru: 'data:image/png;base64,GURU', manager: 'data:image/png;base64,MGR' };
 global.window = { devicePixelRatio: 1, innerHeight: 900 };
 global.document = { hidden: false, createElement: () => ({ style: {} }) };
 global.requestAnimationFrame = () => 0;
@@ -11,9 +10,6 @@ function stubCtx() {
   return {
     calls,
     setTransform() { }, clearRect() { }, beginPath() { }, closePath() { }, fill() { }, fillText() { },
-    save() { }, restore() { }, stroke() { }, arc() { }, rect() { }, translate() { }, rotate() { },
-    set strokeStyle(v) { }, get strokeStyle() { return '#000'; },
-    set lineWidth(v) { }, get lineWidth() { return 1; },
     _pts: [],
     moveTo(x, y) { this._pts.push([x, y]); if (!isFinite(x) || !isFinite(y)) calls.nan++; },
     lineTo(x, y) { this._pts.push([x, y]); if (!isFinite(x) || !isFinite(y)) calls.nan++; },
@@ -141,7 +137,7 @@ T('fallback to PNG when no 2d context', () => {
   const r = SS3D.mount(c, 'g', {});
   if (r !== null) throw new Error('should return null');
   if (!parent.swapped) throw new Error('no img fallback');
-  if (!/^data:image\/png;base64,/.test(img.src) && img.src.indexOf('guru-tutor.png') < 0) throw new Error('wrong src ' + img.src);
+  if (img.src.indexOf('guru-tutor.png') < 0) throw new Error('wrong src ' + img.src);
 });
 
 console.log(fail ? 'FAILURES: ' + fail : 'ALL ENGINE TESTS PASS (' + pass + ')');

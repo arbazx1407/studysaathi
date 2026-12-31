@@ -221,3 +221,24 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 
 ### LIVE
 - md5 \`18a20272d882b40d05abd537fc1ac65f\`, sw \`ss-v43-1\`, 1,976,609 B (gzip 1,200,716 B) — commit \`8aa8d77\`, poll 3/8, https://arbazx1407.github.io/studysaathi/
+
+---
+
+## v44 — Art compression + type-scale completion (2026-11-25, PENDING DEPLOY)
+
+**Headline:** single-file weight **1,976,609 B → 1,019,348 B (−48.4 %)**; wire gzip **1,200,716 → 479,131 B (−60.1 %)**; inline art **801,582 B (41 % of file) → 82,212 B (8 %)** — P4 budget (≤400 KB) cleared with 5× headroom.
+
+**Kya kiya**
+1. **PNG → WebP inline art.** Guru blob: q95, 27,684 B, PSNR **51.45 dB** composited on white / app-dark / card-light (meanΔ 0.45/255, 0.36 % pixels >8Δ); alpha channel byte-exact (180,321 transparent pixels identical). Skelly blob: q92, 54,528 B, PSNR **48.16 dB** (meanΔ 1.19, 0.26 % >8Δ). 2×-zoom side-by-side inspection: indistinguishable (flat-color low-poly art compresses ideally). PIL-only pipeline (sandbox me pngquant/oxipng/cwebp nahi).
+2. **Dead precache removed.** `assets/guru-tutor.png` + `assets/skelly-manager.png` (801 KB) were precached by sw.js but referenced **zero** times by index.html (art lives inline). Files re-saved as `.webp` mirrors, fat PNGs deleted, `PRE` list trimmed to the 6 entries the app actually fetches. First-install cache fill −801 KB.
+3. **sw.js `ss-v43-1` → `ss-v44-1`**; version strings bumped in all five anchors (comment/title×2/manifest-name/house tuple).
+4. **Type-scale completion:** 3 `clamp()` font-sizes ke literal px bounds (12/15, 10/13, 8/10 px) → rem tokens (≤2 px snap); CSS me ab **zero literal px font-size**, 116/116 decls tokenized ya documented fluid exceptions (`font-size:0` icon-only hack ×2, `cqw` container-clock ×2).
+5. **`<html lang="en">` → `lang="hi-Latn"`** — Hinglish copy ka sahi tag (manifest already `hi-Latn`); SR pronunciation fix.
+
+**Gate:** 102 → **113 tests** + contrast (0 failing pairs) + perf ratchet (re-baselined at v44 numbers).
+- `tests/v44extra.js` (11): no png data-URI left · 2 webp blobs · art ≤400 KB decoded · webp mirrors on disk & png gone · PRE hygiene · CACHE bump · type scale (10 tokens, 0 px, exceptions codified) · 4 weights (+@font-face variable-range descriptor exempt) · z −1…100 · lang hi-Latn · manifest icons.
+- `v43extra` version-consistency test ab **sw CACHE se version derive** karta hai (hardcoded v43 string hataya) — future bumps pe test patch nahi karna padega.
+- `smoke-v40` fallback-art + `v40extra` artwork contract ab **magic-byte validate** karte hain (`RIFF…WEBP` ya `\x89PNG`) — format-agnostic, truncation-safe.
+- Test-engine bug fix: `String.match(/…(…)/g)` groups nahi deta (`m[1]` =字符 #2) → `matchAll`; ye bug pehle silently 'o' values compare kar raha tha.
+
+**Perf snapshot (v44):** bytes 1,019,348 · gzip 479,131 · art 82,212 (8 %) · fontFaces 10 · pxSizes 0/116 · distinct 10 · sub14 30 · weights 4 · hex 625/236u · zMax 100 · IO 0.

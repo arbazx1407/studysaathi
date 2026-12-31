@@ -1,0 +1,48 @@
+{
+ "perf": {
+  "bytes": 1019348,
+  "gzipBytes": 479131,
+  "artBytes": 82212,
+  "artImages": 2,
+  "fontFaces": 10,
+  "fontSizeDecls": 116,
+  "fontSizePx": 0,
+  "fontSizeTokenized": 116,
+  "fontSizeClamp": 0,
+  "distinctPxSizes": 10,
+  "sub14px": 30,
+  "sub16px": 80,
+  "distinctFontWeights": 4,
+  "lineHeightDecls": 15,
+  "hexLiterals": 625,
+  "hexUnique": 236,
+  "oklchUses": 0,
+  "zMax": 100,
+  "zIndexOver9999": 0,
+  "layoutPropTransitions": 3,
+  "cubicBeziers": 3,
+  "keywordEase": 36,
+  "backdropFilters": 12,
+  "reducedMotionBlocks": 10,
+  "hoverMediaGates": 1,
+  "intersectionObservers": 0,
+  "resizeObservers": 0,
+  "setIntervals": 4,
+  "unguardedGetContext": 0,
+  "manifestLinked": 1,
+  "cdnArtifacts": 0,
+  "swCacheInIndex": null,
+  "emojiGlyphs": 0
+ },
+ "contrast": {
+  "failPairs": 0
+ },
+ "_meta": {
+  "created": "2026-12-31",
+  "target": "index.html v43",
+  "rules": "academy/ (1000 waves)",
+  "perf": "ratchet \u2014 metrics may only improve",
+  "contrast": "absolute \u2014 0 failing text pairs",
+  "note": "v44: webp art 82 KB, rem type scale (10 tokens), 4 weights, z<=100, lang hi-Latn, clamp px bounds tokenized"
+ }
+}

@@ -558,7 +558,7 @@ setTimeout(async () => {
     // jsdom has no 2d canvas context -> engine must fall back to PNG art
     const cv = cs.querySelector('canvas.c3d'), img = cs.querySelector('img');
     if (!cv && !img) throw new Error('neither 3D canvas nor fallback art');
-    if (!cv && !/^data:image\/png;base64,/.test(img.src)) throw new Error('wrong fallback art ' + img.src.slice(0, 40));
+    if (!cv && !/^data:image\/(png|webp);base64,/.test(img.src)) throw new Error('wrong fallback art ' + img.src.slice(0, 40));
     click('[data-a="Settings"]');
     await sleep(200);
     if (!/3D companions/.test(txt())) throw new Error('3D settings card missing');

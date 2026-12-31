@@ -1,0 +1,112 @@
+const { JSDOM, VirtualConsole } = require('jsdom');
+const fs = require('fs');
+const html = fs.readFileSync('/home/user/StudySaathi/index-v4.html', 'utf8');
+const { webcrypto } = require('crypto');
+const errors = [];
+const vc = new VirtualConsole();
+vc.on('jsdomError', e => errors.push('jsdomError: ' + e.message));
+vc.on('error', (...a) => errors.push('console.error: ' + a.join(' ')));
+const dom = new JSDOM(html, {
+  url: 'https://arbazx1407.github.io/studysaathi/',
+  runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
+  beforeParse(w) {
+    Object.defineProperty(w, 'crypto', { value: webcrypto, configurable: true });
+    Object.defineProperty(w, 'isSecureContext', { value: true, configurable: true });
+    if (!w.structuredClone) w.structuredClone = w.eval('(x)=>JSON.parse(JSON.stringify(x))');
+    w.HTMLCanvasElement.prototype.getContext = () => null;
+  w.HTMLDialogElement.prototype.close = function(){ this.open = false; };
+  w.HTMLDialogElement.prototype.showModal = function(){ this.open = true; };
+
+    if (!w.matchMedia) w.matchMedia = (q) => ({ matches: false, media: q, addListener(){}, removeListener(){}, addEventListener(){}, removeEventListener(){}, onchange: null });
+  }
+});
+const w = dom.window, d = w.document;
+const click = (sel) => { const b = d.querySelector(sel); if (!b) throw new Error('no element ' + sel); b.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); return b; };
+const txt = () => (d.getElementById('app') || d.body).innerHTML;
+const T = async (name, fn) => { try { await fn(); console.log('PASS', name); } catch (e) { console.log('FAIL', name, '-', e.message); process.exitCode = 1; } };
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+setTimeout(async () => {
+  await T('onboarding hero + 5 steps', async () => {
+    const nx = d.querySelector('button[data-a="next"]');
+    if (nx) nx.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    for (let i = 0; i < 6; i++) {
+      const f = d.getElementById('setup');
+      if (!f) break;
+      f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+      await sleep(120);
+    }
+    if (d.getElementById('setup')) throw new Error('stuck on setup: ' + (d.querySelector('output')||{}).textContent);
+  });
+  await T('home renders with Skelly + gauge', () => {
+    const h = txt();
+    if (!/Skelly/.test(h)) throw new Error('no Skelly');
+    const lines = d.querySelectorAll('.gwrap line');
+    if (lines.length !== 52) throw new Error('gauge ticks ' + lines.length);
+  });
+  await T('nav has Analytics+Practice', () => {
+    if (!d.querySelector('button[data-a="Analytics"]')) throw new Error('no analytics nav');
+    if (!d.querySelector('button[data-a="Practice"]')) throw new Error('no practice nav');
+  });
+  await T('analytics view', () => {
+    click('button[data-a="Analytics"]');
+    const h = txt();
+    if (!/WEEK SCORE/.test(h)) throw new Error('no gauge label');
+    if (d.querySelectorAll('.bcard').length < 4) throw new Error('bento missing');
+    if (!d.querySelector('.hm')) throw new Error('heatmap missing');
+    if (!/Readiness predictor/.test(h)) throw new Error('predictor missing');
+  });
+  await T('practice quiz flow', () => {
+    click('button[data-a="Practice"]');
+    click('button[data-a="qzs:-1"]');
+    if (!/Q1\/8/.test(txt())) throw new Error('quiz not started');
+    for (let i = 0; i < 8; i++) {
+      const opt = d.querySelector('button[data-a^="qz:"]');
+      if (!opt) throw new Error('no option at q' + i);
+      opt.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+      click('button[data-a="qznext"]');
+    }
+    if (!/Recent attempts/.test(txt())) throw new Error('no result list');
+  });
+  await T('flashcards flow', () => {
+    click('button[data-a="pt:Cards"]');
+    click('button[data-a="cnew"]');
+    if (!/Flip/.test(txt())) throw new Error('no card');
+    click('button[data-a="cflip"]');
+    click('button[data-a="cd:1"]');
+    if (!/khatam|Naya card/.test(txt())) throw new Error('card not graded');
+  });
+  await T('doubts flow', () => {
+    click('button[data-a="pt:Doubts"]');
+    d.getElementById('dbq').value = 'Test doubt question?';
+    click('button[data-a="dbadd"]');
+    if (!/Test doubt question\?/.test(txt())) throw new Error('doubt not listed');
+    d.querySelector('button[data-a^="dbsolve:"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    if (!/✅/.test(txt())) throw new Error('solve toggle failed');
+  });
+  await T('attendance flow', () => {
+    click('button[data-a="pt:Attendance"]');
+    d.querySelector('button[data-a^="att:"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    if (!d.querySelector('button.chip.on')) throw new Error('att chip not on');
+  });
+  await T('focus guru + sounds guard', () => {
+    click('button[data-a="Focus"]');
+    if (!/Guru · Tutor/.test(txt())) throw new Error('no Guru line');
+    click('button[data-a="snd:brown"]');
+    if (!/Brown noise/.test(txt())) throw new Error('sound row gone');
+  });
+  await T('exams view no crash', () => {
+    click('button[data-a="Exams"]');
+    if (!/Exams/.test(txt())) throw new Error('exams broken');
+  });
+  await T('persistence schema 4', () => {
+    const keys = Object.keys(w.localStorage);
+    const raw = w.localStorage.getItem(keys[0]);
+    const db = JSON.parse(raw);
+    if (db.schemaVersion !== 4) throw new Error('schema ' + db.schemaVersion);
+    for (const k of ['practice','att','ritual','refl','sounds','say']) if (!db[k]) throw new Error('missing ' + k);
+    if (db.practice.quiz.length !== 1) throw new Error('quiz record missing');
+  });
+  console.log(errors.length ? 'RUNTIME ERRORS:\n' + errors.slice(0, 6).join('\n') : 'NO RUNTIME ERRORS');
+  if (errors.length) process.exitCode = 1;
+  w.close();
+}, 1200);

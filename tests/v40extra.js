@@ -46,13 +46,15 @@ setTimeout(async () => {
     if (!/@font-face/.test(html)) throw new Error('embedded fonts missing');
     if (/cdn\.|unpkg|jsdelivr|googleapis/.test(html)) throw new Error('CDN reference found');
   });
-  await T('v39 embedded artwork is valid PNG', () => {
+  await T('v39 embedded artwork is a valid decodable image (PNG→WebP v44)', () => {
     const art = w.eval('offlineArt');
     for (const k of ['guru', 'manager']) {
-      if (!/^data:image\/png;base64,[A-Za-z0-9+/=\s]{1000,}$/.test(art[k])) throw new Error(k + ' art not a png data uri');
+      if (!/^data:image\/(png|webp);base64,[A-Za-z0-9+/=\s]{1000,}$/.test(art[k])) throw new Error(k + ' art not a png/webp data uri');
       const bin = w.eval("atob(offlineArt." + k + ".split(',')[1].replace(/\\s/g,''))");
-      if (bin.charCodeAt(0) !== 0x89 || bin.substr(1, 3) !== 'PNG') throw new Error(k + ' not a real PNG');
-      if (bin.length < 100000) throw new Error(k + ' art suspiciously small: ' + bin.length);
+      const isPng = bin.charCodeAt(0) === 0x89 && bin.substr(1, 3) === 'PNG';
+      const isWebp = bin.substr(0, 4) === 'RIFF' && bin.substr(8, 4) === 'WEBP';
+      if (!isPng && !isWebp) throw new Error(k + ' not a real PNG/WebP (bad magic bytes)');
+      if (bin.length < 10000) throw new Error(k + ' art suspiciously small: ' + bin.length);
     }
   });
   await T('v39 manifest + PWA shell intact', () => {
