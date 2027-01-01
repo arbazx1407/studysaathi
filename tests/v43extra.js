@@ -59,7 +59,7 @@ T('v43 small-text accent uses --brand (theme-aware) not the raw violet fallback'
 
 T('v43 service worker: cache bumped, navigation guarded by net.ok, no stale caches', () => {
   assert(/const CACHE = 'ss-v\d+-\d+'/.test(sw), 'sw.js CACHE pattern broken (expected ss-vNN-N)');
-  assert(/if \(net && net\.ok\)/.test(sw), 'navigation handler must not cache non-OK responses (W857)');
+  assert(/if \(net && net\.ok\b[^)]*\)/.test(sw), 'navigation handler must not cache non-OK responses (W857)');
   assert(/c\.put\('\.\/index\.html', net\.clone\(\)\)/.test(sw), 'navigation precache write missing');
   assert(/for \(const k of await caches\.keys\(\)\) if \(k !== CACHE\) await caches\.delete\(k\)/.test(sw), 'activate must delete old caches (W848)');
   assert(/self\.skipWaiting\(\)/.test(sw) && /clients\.claim\(\)/.test(sw), 'skipWaiting/claim pair missing');

@@ -265,3 +265,19 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 **Metrics:** bytes 1,019,348 → **1,030,549** (+11.2 KB feature growth, justified re-baseline); gzip 479,131 → **483,365**; art 82,212 (8%); layoutTrans **0**; IO **0→3**; beziers 3→5 (do curve tokens); hex metric ab **split**: `hexUniqueCss 194` (ratcheted theme surface) vs `hexUniqueJs 122` (informational art data — skScores tones content hain, theme nahi; T01 intent).
 
 **Gate:** 113 → **123 tests** (`tests/v45extra.js` 10: port locks, ink-type lock, IO freeze wiring, motion tokens, zero layout transitions, export-regression locks, tokenized ported CSS) + contrast 0 fail + perf ratchet (v45 baseline).
+
+---
+
+## v46 + Pahaadi Truck game (2026-11-25, PENDING DEPLOY)
+
+**v46 (app):** sw.js navigate handler ab **shell-scoped** — `isShell` predicate (scope pathname ya uska index.html) gate karta hai shell-cache put aur offline fallback ko. Wajah: `/truck/` sub-app host karna tha; purana handler kisi bhi navigation (yahan tak ki `/academy/`, `/truck/`) ka response `./index.html` cache key me daal deta → offline app shell ki jagah game HTML milta. W857 ka natural extension. CACHE `ss-v46-1`, version strings v46.
+
+**Pahaadi Truck · Offroad Risk Run** (`truck/index.html`, 28 KB single file + `truck/sw.js`):
+- **Concept:** user ka brief — offroad pahadi, bekaar/risk bhari sadak. Top-down winding cliff road: khai dono taraf, tang pul (edge posts), rocks/logs/oil-slicks, fuel+cargo tension, seeded procedural terrain (har run nayi sadak, pehle 150 m ramp-in).
+- **Controls:** keyboard (arrows/WASD, Space brake, P pause, M mute, R restart) + touch pad (SVG arrows, GAS toggle, BRAKE hold) — sab real `<button>`, aria-labels, `aria-pressed`.
+- **Discipline:** koi CDN/external asset/emoji nahi (pad arrows bhi inline SVG); canvas art 100% procedural; token palette + 6-step rem type scale + 4 weights; transform-only motion; reduced-motion par shake/particles/fog off; single rAF + dt clamp + `document.hidden` freeze + particle cap 60 + DPR cap 2; apna SW scope `/truck/` cache `truck-v1`, `updateViaCache:"none"`.
+- **Audio:** WebAudio engine hum (speed-pitch) + crash/pickup blips, gesture ke baad start, M se mute persist.
+- **Tests:** `tests/truck-game.js` (10) — jsdom headless gameplay with **spec-validating canvas stub** (addColorStop invalid color par browser-jaisa SyntaxError — isi ne port-stage par numeric-ink bug class pakda tha); boot/SW/start/physics/cliff-fall/fuel-exhaust/visibility-pause/mute/best-score/600-frame soak.
+- **Bugs jo test ne pakde:** negative dt (clock-jump) clamp; jsdom `prerender` visibility shim; stuck-key test hygiene; curve ramp-in balance (no-input run 5 s me na mare).
+
+**Gate:** 123 → **137 tests** (truck 10 + v46extra 4) + contrast 0 + perf ratchet (v46 baseline; +1 B gzip = version-string entropy, justified).

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10141f">
+<title>Pahaadi Truck · Offroad Risk Run</title>
+<!-- StudySaathi academy se bana game: T01 tokens, T02 type scale, T05 motion,
+     T06 a11y, T09 perf (single rAF, particle cap), T10 offline SW. Koi CDN nahi. -->
+<style>
+:root{
+  /* T01 · semantic token palette — mountain dusk */
+  --bg:#10141f; --panel:#181e2e; --card:#1d2436; --line:#2c3550;
+  --text:#eef2ff; --muted:#9aa7c7; --label:#0f111a;
+  --brand:#f59e0b; --brand-deep:#b45309; --risk:#e11d48; --ok:#22c55e; --ice:#38bdf8;
+  --fuel:#fbbf24; --cargo:#a78bfa;
+  /* T02 · type scale (rem, 6 steps) + 4 weights */
+  --fs-12:.75rem; --fs-14:.875rem; --fs-16:1rem; --fs-20:1.25rem; --fs-28:1.75rem; --fs-40:2.5rem;
+  --fw-regular:400; --fw-semibold:600; --fw-bold:700; --fw-display:800;
+  /* T05 · motion tokens */
+  --dur-2:.15s; --dur-3:.2s; --dur-4:.3s; --ease-out:cubic-bezier(.16,1,.3,1);
+  /* stacking scale */
+  --z-hud:10; --z-pad:20; --z-overlay:40;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font:var(--fw-regular) var(--fs-16)/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex; flex-direction:column; align-items:center; overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+header{
+  width:min(560px,100%); display:flex; align-items:center; gap:10px;
+  padding:10px 14px; color:var(--muted); font-size:var(--fs-14);
+}
+header b{color:var(--text); font-weight:var(--fw-display); font-size:var(--fs-16); letter-spacing:.02em}
+header .best{margin-left:auto; font-variant-numeric:tabular-nums}
+header .best strong{color:var(--brand); font-weight:var(--fw-bold)}
+#wrap{position:relative; width:min(560px,100%); flex:1; min-height:0; display:flex; justify-content:center}
+canvas{
+  height:100%; max-height:100%; aspect-ratio:540/960; max-width:100%;
+  background:#0b0e17; border-radius:14px; display:block; touch-action:none;
+  box-shadow:0 18px 50px -18px #000c, 0 0 0 1px var(--line);
+}
+/* HUD — DOM me, taaki screen-reader padh sake (T06) */
+#hud{
+  position:absolute; inset:10px 10px auto 10px; z-index:var(--z-hud);
+  display:flex; gap:8px; align-items:center; pointer-events:none;
+  font-size:var(--fs-12); font-weight:var(--fw-semibold); color:var(--text);
+  text-shadow:0 1px 3px #000a; font-variant-numeric:tabular-nums;
+}
+#hud .cell{background:#0f1322b8; border:1px solid #ffffff1f; border-radius:10px; padding:5px 9px; backdrop-filter:blur(4px)}
+#hud .big{font-size:var(--fs-20); font-weight:var(--fw-display); line-height:1}
+#hud .bar{width:74px; height:8px; border-radius:99px; background:#ffffff26; overflow:hidden; margin-top:4px}
+#hud .bar i{display:block; height:100%; border-radius:99px; transform-origin:left; transform:scaleX(1); transition:transform var(--dur-3) var(--ease-out)}
+#fuelbar i{background:var(--fuel)} #cargobar i{background:var(--cargo)}
+#hud .warn{color:var(--risk); animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+/* touch pad */
+#pad{
+  position:absolute; inset:auto 8px 8px 8px; z-index:var(--z-pad);
+  display:grid; grid-template-columns:1fr 1fr auto auto; gap:8px;
+}
+#pad button{
+  min-height:56px; border-radius:14px; border:1px solid #ffffff24;
+  background:#141a2acc; color:var(--text); font:var(--fw-bold) var(--fs-16) system-ui;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+#pad button:active{background:#232c44cc}
+#pad button[aria-pressed="true"]{background:var(--brand); color:var(--label); border-color:transparent}
+button:focus-visible, [tabindex]:focus-visible{outline:3px solid var(--ice); outline-offset:2px; border-radius:12px}
+/* overlays */
+.ovl{
+  position:absolute; inset:0; z-index:var(--z-overlay); border-radius:14px;
+  background:#0b0e17e6; backdrop-filter:blur(6px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  padding:26px; text-align:center;
+}
+.ovl[hidden]{display:none}
+.ovl h1{font-size:var(--fs-40); font-weight:var(--fw-display); letter-spacing:-.02em; line-height:1.05}
+.ovl h1 span{color:var(--brand)}
+.ovl h2{font-size:var(--fs-28); font-weight:var(--fw-display)}
+.ovl p{color:var(--muted); font-size:var(--fs-14); max-width:38ch}
+.ovl .keys{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; color:var(--muted); font-size:var(--fs-12)}
+.ovl .keys b{background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:7px; padding:3px 8px; font-weight:var(--fw-semibold)}
+.cta{
+  min-height:52px; padding:0 26px; border:none; border-radius:14px; cursor:pointer;
+  background:linear-gradient(rgba(15,17,26,.2),rgba(15,17,26,.2)),linear-gradient(100deg,var(--brand),#f97316);
+  color:#fff; font:var(--fw-display) var(--fs-16) system-ui; letter-spacing:.01em;
+  box-shadow:0 10px 26px -10px #f59e0b99;
+}
+.ghost{
+  min-height:46px; padding:0 18px; border-radius:12px; cursor:pointer;
+  background:transparent; border:1px solid var(--line); color:var(--muted);
+  font:var(--fw-semibold) var(--fs-14) system-ui;
+}
+.stat{display:flex; gap:22px; font-size:var(--fs-14); color:var(--muted)}
+.stat b{display:block; font-size:var(--fs-28); font-weight:var(--fw-display); color:var(--text); font-variant-numeric:tabular-nums}
+#tip{color:var(--muted); font-size:var(--fs-12); padding:8px 0 10px; text-align:center}
+@media (prefers-reduced-motion: reduce){
+  #hud .warn{animation:none}
+  #hud .bar i{transition:none}
+}
+@media (hover:hover) and (pointer:fine){ #pad{opacity:.55} #pad:hover{opacity:1} }
+</style>
+</head>
+<body>
+<header>
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 17V9h11v8" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><path d="M13 11h5l4 4v2h-9z" fill="#f59e0b"/><circle cx="7" cy="19" r="2.6" fill="#10141f" stroke="#eef2ff" stroke-width="1.6"/><circle cx="18" cy="19" r="2.6" fill="#10141f" stroke="#eef2ff" stroke-width="1.6"/></svg>
+  <b>Pahaadi Truck</b>
+  <span>Offroad Risk Run</span>
+  <span class="best">Best <strong id="best">0</strong> m</span>
+</header>
+<div id="wrap">
+  <canvas id="cv" width="540" height="960" aria-label="Pahaadi Truck game canvas: truck ko cliff road par chalayein"></canvas>
+  <div id="hud" aria-live="off">
+    <div class="cell"><span id="speed" class="big">0</span> km/h</div>
+    <div class="cell"><span id="dist" class="big">0</span> m</div>
+    <div class="cell" id="fuelcell">Fuel<div class="bar" id="fuelbar"><i></i></div></div>
+    <div class="cell">Cargo<div class="bar" id="cargobar"><i></i></div></div>
+  </div>
+  <div id="pad">
+    <button id="bl" type="button" aria-label="Bayein muden"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3 6 10l7.5 7z" fill="currentColor"/></svg></button>
+    <button id="br" type="button" aria-label="Dayein muden"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 3 14 10l-7.5 7z" fill="currentColor"/></svg></button>
+    <button id="bg" type="button" aria-label="Gear: accelerator" aria-pressed="true">GAS</button>
+    <button id="bb" type="button" aria-label="Brake" aria-pressed="false">BRAKE</button>
+  </div>
+
+  <div class="ovl" id="start">
+    <h1>Pahaadi <span>Truck</span></h1>
+    <p>Kanchan-pass ki tooti sadak: khai ke kinare, akhrot-size gaddhe, patle pul aur sasta fuel gauge. Cargo zinda pahunchao.</p>
+    <div class="keys">
+      <b>&#8592; &#8594; steer</b><b>&#8593; gas</b><b>&#8595; / Space brake</b><b>P pause</b><b>M mute</b><b>R restart</b>
+    </div>
+    <button class="cta" id="go" type="button">Engine start karo</button>
+    <p id="seedline" style="font-size:var(--fs-12)">Har run ki sadak nayi hoti hai.</p>
+  </div>
+
+  <div class="ovl" id="pause" hidden>
+    <h2>Chai break</h2>
+    <p>Game ruka hua hai. Saans lo, phir chaloo.</p>
+    <button class="cta" id="resume" type="button">Wapas chalo</button>
+    <button class="ghost" id="quit" type="button">Run chhodo</button>
+  </div>
+
+  <div class="ovl" id="over" hidden>
+    <h2 id="why">Truck khai me gir gayi!</h2>
+    <div class="stat">
+      <div><b id="fdist">0</b>metre</div>
+      <div><b id="fscore">0</b>score</div>
+      <div><b id="fbest">0</b>best</div>
+    </div>
+    <p id="quip"></p>
+    <button class="cta" id="again" type="button">Phir se chalo (R)</button>
+  </div>
+</div>
+<p id="tip">Tip: curve se pehle brake — pahadi ka rule #1.</p>
+<script>
+"use strict";
+/* ================= Pahaadi Truck · single-file offline game =================
+ * Academy cites: W021 contrast, W112 type scale, W405 transform-only motion,
+ * W455 particle cap, W760 visibility freeze, W843 SW updateViaCache none.
+ * Koi external asset/font/CDN nahi — sab procedural canvas art.
+ * ============================================================================ */
+const $ = (s) => document.querySelector(s);
+const cv = $("#cv"), ctx = cv.getContext("2d");
+if (!ctx) {   // canvas-unsupported browser: graceful Hinglish fallback, crash nahi
+  document.querySelector("#start").innerHTML = '<h2>Arre!</h2><p>Is browser me canvas 2D nahi hai — game ke liye naya browser chahiye (Chrome, Firefox, Safari).</p>';
+}
+const W = 540, H = 960;                 // logical units
+const Q = Math.min(window.devicePixelRatio || 1, 2);
+cv.width = W * Q; cv.height = H * Q; ctx.scale(Q, Q);
+
+const RM = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false, addEventListener() {}, removeEventListener() {} };
+const store = {
+  get best() { return +localStorage.getItem("truck.best") || 0; },
+  set best(v) { localStorage.setItem("truck.best", String(v)); },
+  get runs() { return +localStorage.getItem("truck.runs") || 0; },
+  set runs(v) { localStorage.setItem("truck.runs", String(v)); },
+  get mute() { return localStorage.getItem("truck.mute") === "1"; },
+  set mute(v) { localStorage.setItem("truck.mute", v ? "1" : "0"); },
+};
+$("#best").textContent = store.best;
+
+/* ---------- procedural road: seeded, har run naya ---------- */
+let seed = 1, rnd = () => 0;
+function mulberry(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+let amps = [0, 0, 0], freq = [0, 0, 0], phase = [0, 0, 0];
+const ramp = (d) => Math.min(1, Math.max(0, d / 1500));   // pehle 150 m seedhi sadak — player settle ho
+const C = (d) => { const r = ramp(d); return W / 2 + r * (amps[0] * Math.sin(d * freq[0] + phase[0]) + amps[1] * Math.sin(d * freq[1] + phase[1]) + amps[2] * Math.sin(d * freq[2] + phase[2])); };
+const halfW = (d) => { const b = bridge(d); return b ? 66 : 118 + 22 * Math.sin(d * 0.0016 + phase[1]); };
+const bridge = (d) => { const m = ((d % 2600) + 2600) % 2600; return m > 2380 ? m - 2380 : 0; };   // 220px lamba pula har 2600px
+const curve = (d) => C(d + 70) - 2 * C(d) + C(d - 70);
+
+/* ---------- obstacles / pickups: chunk-wise lazy ---------- */
+let chunks = new Map(), obs = [], picks = [];
+function genChunk(ci) {
+  if (chunks.has(ci)) return;
+  chunks.set(ci, 1);
+  const base = ci * 420, r = mulberry(seed + ci * 7919);
+  if (base < 900) return;                                   // shuruaat saaf
+  const n = base < 2600 ? 1 : (r() < 0.72 ? 2 : 1);
+  for (let i = 0; i < n; i++) {
+    const d = base + 60 + r() * 320;
+    if (bridge(d)) continue;                                 // pul par rock nahi
+    const kind = r() < 0.62 ? "rock" : (r() < 0.6 ? "log" : "oil");
+    const ox = (r() * 2 - 1) * (halfW(d) - 34);
+    obs.push({ d, ox, kind, hit: 0 });
+  }
+  if (r() < 0.62) picks.push({ d: base + 120 + r() * 260, ox: (r() * 2 - 1) * 70, kind: r() < 0.68 ? "fuel" : "fix", got: 0 });
+}
+
+/* ---------- state ---------- */
+const G = {
+  st: "menu", d: 0, v: 0, ox: 0, steer: 0, grip: 1, slip: 0,
+  fuel: 100, cargo: 100, score: 0, shake: 0, fall: 0, fallSpin: 0,
+  gas: true, brake: false, t: 0, dust: [], msg: "", msgT: 0,
+};
+const QUIPS = [
+  "Pahadi rule #2: khai sabki leti hai, bas der se.",
+  "Cargo gir gaya, par himmat nahi. Phir se!",
+  "Mechanic bola tha: brake pad 80% bache hain the. The.",
+  "Dhaba wale bhaiya ne kaha tha seedha mat bhagna.",
+  "Agli baar curve se pehle brake. Pakka.",
+];
+
+/* ---------- audio: gesture ke baad, default mutable ---------- */
+let AC = null, eng = null;
+function audio() {
+  if (AC || store.mute) return;
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+    o1.type = "sawtooth"; o2.type = "square"; f.type = "lowpass"; f.frequency.value = 420;
+    g.gain.value = 0; o1.connect(f); o2.connect(f); f.connect(g); g.connect(AC.destination);
+    o1.start(); o2.start(); eng = { o1, o2, g };
+  } catch (e) { AC = null; }
+}
+function engUpdate() { if (!eng) return; const on = G.st === "run"; eng.g.gain.value = on && !store.mute ? 0.028 + G.v / 26000 : 0; eng.o1.frequency.value = 52 + G.v * 0.16; eng.o2.frequency.value = 26 + G.v * 0.081; }
+function blip(freq, dur, type, vol) {
+  if (!AC || store.mute) return;
+  try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || "triangle"; o.frequency.value = freq; g.gain.value = vol || 0.06; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + (dur || 0.12)); o.stop(AC.currentTime + (dur || 0.12) + 0.02); } catch (e) {}
+}
+const crashSnd = () => { blip(90, 0.3, "sawtooth", 0.12); blip(48, 0.42, "square", 0.1); };
+
+/* ---------- input ---------- */
+const keys = {};
+addEventListener("keydown", (e) => {
+  const k = e.key;
+  if (k === "p" || k === "P" || k === "Escape") { togglePause(); return; }
+  if (k === "m" || k === "M") { toggleMute(); return; }
+  if (k === "r" || k === "R") { if (G.st === "over") start(); return; }
+  if (k === "Enter" && G.st === "menu") { start(); return; }
+  keys[k] = true;
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(k)) e.preventDefault();
+});
+addEventListener("keyup", (e) => { keys[e.key] = false; });
+function hold(el, set) {
+  const on = (e) => { e.preventDefault(); set(true); el.setAttribute("aria-pressed", "true"); };
+  const off = () => { set(false); el.setAttribute("aria-pressed", el.id === "bg" ? String(G.gas) : "false"); };
+  el.addEventListener("pointerdown", on); el.addEventListener("pointerup", off);
+  el.addEventListener("pointercancel", off); el.addEventListener("pointerleave", off);
+}
+hold($("#bl"), (v) => { keys.padL = v; });
+hold($("#br"), (v) => { keys.padR = v; });
+$("#bg").addEventListener("pointerdown", (e) => { e.preventDefault(); G.gas = !G.gas; $("#bg").setAttribute("aria-pressed", String(G.gas)); });
+hold($("#bb"), (v) => { G.brake = v; $("#bb").setAttribute("aria-pressed", String(v)); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && G.st === "run") togglePause(true); });
+addEventListener("blur", () => { if (G.st === "run") togglePause(true); });
+
+function togglePause(force) {
+  if (G.st === "run" || force) { if (G.st !== "run") return; G.st = "pause"; $("#pause").hidden = false; engUpdate(); }
+  else if (G.st === "pause") { G.st = "run"; $("#pause").hidden = true; last = performance.now(); engUpdate(); }
+}
+function toggleMute() { store.mute = !store.mute; if (store.mute && eng) eng.g.gain.value = 0; say(store.mute ? "Mute" : "Audio on"); }
+function say(m) { G.msg = m; G.msgT = 1.4; }
+
+/* ---------- run lifecycle ---------- */
+function start() {
+  seed = (Math.random() * 1e9) | 0; rnd = mulberry(seed);
+  amps = [86 + rnd() * 40, 46 + rnd() * 26, 20 + rnd() * 12];
+  freq = [0.0011 + rnd() * 0.0005, 0.0027 + rnd() * 0.0011, 0.0061 + rnd() * 0.002];
+  phase = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
+  chunks = new Map(); obs = []; picks = [];
+  Object.assign(G, { st: "run", d: 0, v: 0, ox: 0, steer: 0, grip: 1, slip: 0, fuel: 100, cargo: 100, score: 0, shake: 0, fall: 0, dust: [], gas: true, brake: false });
+  $("#bg").setAttribute("aria-pressed", "true"); $("#bb").setAttribute("aria-pressed", "false");
+  $("#start").hidden = true; $("#over").hidden = true; $("#pause").hidden = true;
+  store.runs = store.runs + 1;
+  audio(); engUpdate(); say("Chalo!");
+  last = performance.now();
+}
+function gameOver(why) {
+  G.st = "over"; engUpdate();
+  const m = Math.floor(G.d / 10);
+  G.score = m + Math.floor((100 - G.fuel) * 0 + pickupsGot * 25);
+  if (m > store.best) { store.best = m; $("#best").textContent = m; }
+  $("#why").textContent = why;
+  $("#fdist").textContent = m; $("#fscore").textContent = G.score; $("#fbest").textContent = store.best;
+  $("#quip").textContent = QUIPS[(Math.random() * QUIPS.length) | 0];
+  $("#over").hidden = false; $("#again").focus({ preventScroll: true });
+}
+let pickupsGot = 0;
+
+/* ---------- update ---------- */
+function update(dt) {
+  G.t += dt;
+  if (G.msgT > 0) G.msgT -= dt;
+  if (G.st === "fall") {
+    G.fall += dt; G.fallSpin += dt * 5; G.v *= 1 - dt * 1.4;
+    if (G.fall > 1.15) gameOver("Truck khai me gir gayi!");
+    return;
+  }
+  if (G.st !== "run") return;
+  const left = keys.ArrowLeft || keys.a || keys.A || keys.padL, right = keys.ArrowRight || keys.d || keys.D || keys.padR;
+  const gas = G.gas || keys.ArrowUp || keys.w || keys.W, brake = G.brake || keys.ArrowDown || keys.s || keys.S || keys[" "];
+  G.steer += ((right ? 1 : 0) - (left ? 1 : 0) - G.steer) * Math.min(1, dt * 9);
+  // speed
+  const up = 620, dn = 780;
+  if (brake) G.v -= dn * dt; else if (gas && G.fuel > 0) G.v += (up - G.v * 0.62) * dt * 0.9; else G.v -= 190 * dt;
+  G.v = Math.max(0, Math.min(940, G.v));
+  // fuel
+  if (G.fuel > 0) { G.fuel -= dt * (0.55 + G.v * 0.0016); if (G.fuel <= 0) { G.fuel = 0; say("Fuel khatam!"); } }
+  if (G.fuel === 0 && G.v < 12) { gameOver("Fuel khatam — pahad beech me atke."); return; }
+  // lateral: road moves under truck + steering + centrifugal drift
+  const d0 = G.d; G.d += G.v * dt;
+  G.ox -= C(G.d) - C(d0);
+  G.ox += G.steer * (150 + G.v * 0.3) * G.grip * dt;
+  G.ox += curve(G.d) * G.v * dt * 0.0016 * (2 - G.grip);
+  // grip recovery / oil slip
+  if (G.slip > 0) { G.slip -= dt; G.grip = 0.22; } else G.grip = Math.min(1, G.grip + dt * 1.6);
+  // road bounds
+  const hw = halfW(G.d), onBridge = bridge(G.d);
+  const edge = hw - 20;
+  if (Math.abs(G.ox) > edge) {                                  // shoulder / rumble
+    G.v *= 1 - dt * 1.1; G.shake = Math.min(9, G.shake + dt * 26);
+    if (!RM.matches && G.dust.length < 60 && Math.random() < 0.5) G.dust.push({ x: W / 2 + G.ox + (Math.random() * 30 - 15), y: H - 150, vx: Math.random() * 40 - 20, vy: 60 + Math.random() * 60, a: 0.5, r: 3 + Math.random() * 5 });
+    if (Math.abs(G.ox) > hw + (onBridge ? 4 : 30)) { G.st = "fall"; crashSnd(); return; }
+  }
+  if (onBridge && Math.abs(G.ox) > hw - 6 && Math.abs(G.ox) < hw + 8) {  // pul ka khamba
+    G.cargo -= 10; G.ox *= 0.82; G.v *= 0.6; G.shake = 12; crashSnd(); say("Khambe se lage!");
+  }
+  G.shake = Math.max(0, G.shake - dt * 22);
+  // chunks + collisions
+  const ci = Math.floor(G.d / 420); for (let k = ci; k <= ci + 3; k++) genChunk(k);
+  for (const o of obs) {
+    if (o.hit || Math.abs(o.d - G.d) > 34) continue;
+    if (Math.abs(o.ox - G.ox) < (o.kind === "log" ? 62 : o.kind === "oil" ? 46 : 40)) {
+      if (o.kind === "oil") { o.hit = 1; G.slip = 1.15; say("Phislan!"); blip(220, 0.2, "sine", 0.05); continue; }
+      o.hit = 1; G.cargo -= o.kind === "log" ? 24 : 17; G.v *= 0.45; G.shake = 14; crashSnd();
+      say(o.kind === "log" ? "Log se takkar!" : "Patthar! Cargo gaya.");
+      if (G.cargo <= 0) { G.cargo = 0; gameOver("Cargo phoot gaya — seth ji naraz."); return; }
+    }
+  }
+  for (const p of picks) {
+    if (p.got || Math.abs(p.d - G.d) > 30 || Math.abs(p.ox - G.ox) > 44) continue;
+    p.got = 1; pickupsGot++;
+    if (p.kind === "fuel") { G.fuel = Math.min(100, G.fuel + 34); say("+Fuel"); blip(660, 0.12); }
+    else { G.cargo = Math.min(100, G.cargo + 22); say("+Cargo repair"); blip(880, 0.12); }
+  }
+  obs = obs.filter((o) => o.d > G.d - 300); picks = picks.filter((p) => p.d > G.d - 300);
+  // dust physics
+  for (const p of G.dust) { p.x += p.vx * dt; p.y += p.vy * dt; p.a -= dt * 0.9; }
+  G.dust = G.dust.filter((p) => p.a > 0);
+  engUpdate();
+}
+
+/* ---------- render ---------- */
+function render() {
+  const sh = RM.matches ? 0 : G.shake;
+  const sx = sh ? (Math.random() * 2 - 1) * sh * 0.6 : 0, sy = sh ? (Math.random() * 2 - 1) * sh * 0.4 : 0;
+  ctx.save(); ctx.translate(sx, sy);
+  // valley background
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#141a2b"); g.addColorStop(0.5, "#0e1322"); g.addColorStop(1, "#0a0d18");
+  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+  const camX = C(G.d + 300);
+  // cliff walls (parallax by depth row)
+  for (let y = 0; y < H; y += 12) {
+    const d = G.d + (H - y) * 1.0;
+    const cx = W / 2 + (C(d) - camX);
+    const hw = halfW(d), br = bridge(d);
+    // void + cliff shade
+    ctx.fillStyle = br ? "#05070d" : (y % 24 ? "#0b0f1b" : "#0d1120");
+    ctx.fillRect(cx - hw - 90, y, 90, 12); ctx.fillRect(cx + hw, y, 90, 12);
+    if (!br) { ctx.fillStyle = "#161c2e"; ctx.fillRect(cx - hw - 26, y, 26, 12); ctx.fillRect(cx + hw, y, 26, 12); }
+    // shoulder
+    ctx.fillStyle = br ? "#3d2f1d" : "#4a3a26";
+    ctx.fillRect(cx - hw - (br ? 4 : 16), y, br ? 4 : 16, 12); ctx.fillRect(cx + hw, y, br ? 4 : 16, 12);
+    // road
+    ctx.fillStyle = br ? "#6b4a26" : (((d | 0) % 90) < 45 ? "#3a3f4d" : "#363b48");
+    ctx.fillRect(cx - hw, y, hw * 2, 12);
+    if (br) { ctx.fillStyle = "#54371c"; for (let px = cx - hw; px < cx + hw; px += 22) ctx.fillRect(px, y, 3, 12); }
+    // centre line
+    if (!br && ((d | 0) % 120) < 56) { ctx.fillStyle = "#d9a441"; ctx.fillRect(cx - 3, y, 6, 12); }
+    // edge posts on bridges
+    if (br && ((d | 0) % 44) < 10) { ctx.fillStyle = "#e8e2d2"; ctx.fillRect(cx - hw - 5, y, 6, 12); ctx.fillRect(cx + hw - 1, y, 6, 12); }
+    // milestone signs
+    if (!br && ((d | 0) % 2500) < 14) { ctx.fillStyle = "#f2f5ff"; ctx.fillRect(cx + hw + 30, y, 26, 12); ctx.fillStyle = "#1d2436"; ctx.font = "600 9px system-ui"; ctx.fillText(Math.floor(d / 10) + "m", cx + hw + 32, y + 10); }
+  }
+  // obstacles & pickups
+  for (const o of obs) { const y = H - (o.d - G.d); if (y < -40 || y > H + 40) continue; const x = W / 2 + (C(o.d) - camX) + o.ox;
+    if (o.kind === "rock") { ctx.fillStyle = o.hit ? "#4a4f5c" : "#7d8494"; ctx.beginPath(); ctx.moveTo(x - 24, y + 16); ctx.lineTo(x - 10, y - 16); ctx.lineTo(x + 12, y - 12); ctx.lineTo(x + 24, y + 14); ctx.closePath(); ctx.fill(); ctx.fillStyle = "#9aa2b4"; ctx.beginPath(); ctx.moveTo(x - 10, y - 16); ctx.lineTo(x + 2, y - 6); ctx.lineTo(x - 4, y + 4); ctx.closePath(); ctx.fill(); }
+    else if (o.kind === "log") { ctx.fillStyle = o.hit ? "#4a3524" : "#6d4b2c"; ctx.fillRect(x - 58, y - 9, 116, 18); ctx.fillStyle = "#8a6238"; ctx.beginPath(); ctx.arc(x + 58, y, 9, 0, 7); ctx.fill(); }
+    else { ctx.fillStyle = "#1b1d24cc"; ctx.beginPath(); ctx.ellipse(x, y, 44, 20, 0.3, 0, 7); ctx.fill(); ctx.fillStyle = "#38bdf822"; ctx.beginPath(); ctx.ellipse(x - 8, y - 3, 24, 9, 0.3, 0, 7); ctx.fill(); }
+  }
+  for (const p of picks) { if (p.got) continue; const y = H - (p.d - G.d); if (y < -40 || y > H + 40) continue; const x = W / 2 + (C(p.d) - camX) + p.ox; const bob = RM.matches ? 0 : Math.sin(G.t * 4 + p.d) * 3;
+    if (p.kind === "fuel") { ctx.fillStyle = "#fbbf24"; ctx.fillRect(x - 11, y - 14 + bob, 22, 26); ctx.fillStyle = "#7c4a03"; ctx.fillRect(x - 4, y - 19 + bob, 8, 6); ctx.fillStyle = "#7c4a03"; ctx.font = "800 13px system-ui"; ctx.fillText("F", x - 4, y + 5 + bob); }
+    else { ctx.fillStyle = "#a78bfa"; ctx.fillRect(x - 13, y - 9 + bob, 26, 18); ctx.fillStyle = "#fff"; ctx.fillRect(x - 2, y - 6 + bob, 4, 12); ctx.fillRect(x - 7, y - 1 + bob, 14, 4); }
+  }
+  // dust
+  for (const p of G.dust) { ctx.fillStyle = "rgba(196,168,120," + p.a.toFixed(2) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+  // truck
+  drawTruck(W / 2 + G.ox, H - 150);
+  // fog bands
+  if (!RM.matches) { for (let i = 0; i < 2; i++) { const fy = ((G.t * 26 + i * 480) % (H + 240)) - 120; const fg = ctx.createLinearGradient(0, fy, 0, fy + 130); fg.addColorStop(0, "#9fb4d800"); fg.addColorStop(0.5, "#9fb4d814"); fg.addColorStop(1, "#9fb4d800"); ctx.fillStyle = fg; ctx.fillRect(0, fy, W, 130); } }
+  // vignette
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.74);
+  vg.addColorStop(0, "#0000"); vg.addColorStop(1, "#0009"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  // toast msg
+  if (G.msgT > 0) { ctx.fillStyle = "rgba(238,242,255," + Math.min(1, G.msgT).toFixed(2) + ")"; ctx.font = "800 30px system-ui"; ctx.textAlign = "center"; ctx.fillText(G.msg, W / 2, 210); ctx.textAlign = "left"; }
+  ctx.restore();
+}
+function drawTruck(x, y) {
+  ctx.save(); ctx.translate(x, y);
+  if (G.st === "fall") { const k = 1 - G.fall / 1.15; ctx.scale(Math.max(0.12, k), Math.max(0.12, k)); ctx.rotate(G.fallSpin); }
+  else ctx.rotate(G.steer * 0.16 + curve(G.d) * 0.0009);
+  const bump = RM.matches ? 0 : Math.sin(G.t * 21) * (G.shake > 1 ? 1.6 : 0.5);
+  ctx.translate(0, bump);
+  // shadow
+  ctx.fillStyle = "#0007"; ctx.beginPath(); ctx.ellipse(0, 46, 34, 12, 0, 0, 7); ctx.fill();
+  // wheels
+  ctx.fillStyle = "#0c0e14";
+  for (const [wx, wy] of [[-26, -30], [26, -30], [-27, 18], [27, 18], [-27, 36], [27, 36]]) { ctx.fillRect(wx - 5, wy - 9, 10, 18); }
+  // cargo bed
+  ctx.fillStyle = "#8a5a2b"; ctx.fillRect(-24, -18, 48, 62);
+  ctx.fillStyle = "#a9713a"; ctx.fillRect(-24, -18, 48, 10);
+  ctx.fillStyle = "#6d4620"; for (let i = 0; i < 4; i++) ctx.fillRect(-24, -4 + i * 13, 48, 3);
+  // tarp straps
+  ctx.fillStyle = "#e11d48"; ctx.fillRect(-24, 6, 48, 3); ctx.fillRect(-24, 30, 48, 3);
+  // cab
+  ctx.fillStyle = "#f59e0b"; ctx.fillRect(-22, -52, 44, 36);
+  ctx.fillStyle = "#b45309"; ctx.fillRect(-22, -52, 44, 7);
+  ctx.fillStyle = "#cfe8ff"; ctx.fillRect(-16, -46, 32, 12);           // windshield
+  ctx.fillStyle = "#0f111a"; ctx.fillRect(-16, -34, 32, 4);
+  // headlights
+  ctx.fillStyle = G.v > 40 ? "#fff7cc" : "#d9d2a8"; ctx.fillRect(-19, -56, 8, 5); ctx.fillRect(11, -56, 8, 5);
+  // damage smoke
+  if (G.cargo < 45 && !RM.matches && Math.random() < 0.4) { ctx.fillStyle = "#00000055"; ctx.beginPath(); ctx.arc(Math.random() * 20 - 10, -60 - Math.random() * 16, 6 + Math.random() * 6, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+/* ---------- HUD ---------- */
+const elSpeed = $("#speed"), elDist = $("#dist"), elFuel = $("#fuelbar i"), elCargo = $("#cargobar i"), elFuelCell = $("#fuelcell");
+function hud() {
+  elSpeed.textContent = Math.round(G.v / 6.2);
+  elDist.textContent = Math.floor(G.d / 10);
+  elFuel.style.transform = "scaleX(" + (G.fuel / 100).toFixed(3) + ")";
+  elCargo.style.transform = "scaleX(" + (G.cargo / 100).toFixed(3) + ")";
+  elFuelCell.classList.toggle("warn", G.fuel < 22);
+}
+
+/* ---------- main loop: single rAF, hidden-tab freeze (W760) ---------- */
+let last = performance.now(), raf = 0;
+function frame(t) {
+  raf = 0;
+  if (document.hidden) return;
+  const dt = Math.max(0, Math.min(0.033, (t - last) / 1000)); last = t;   // clock-jump safe
+  update(dt); render(); hud();
+  raf = requestAnimationFrame(frame);
+}
+function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+new MutationObserver(kick).observe(document.body, { childList: true, subtree: true, attributes: true });
+kick(); setInterval(() => { if (!raf && !document.hidden) kick(); }, 400);   // belt-and-braces resume
+
+/* ---------- buttons ---------- */
+$("#go").addEventListener("click", start);
+$("#again").addEventListener("click", start);
+$("#resume").addEventListener("click", () => togglePause());
+$("#quit").addEventListener("click", () => { G.st = "menu"; $("#pause").hidden = true; $("#start").hidden = false; engUpdate(); });
+/* ---------- offline ---------- */
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+</script>
+</body>
+</html>

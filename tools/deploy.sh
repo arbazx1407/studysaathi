@@ -24,6 +24,8 @@ for f in index.html sw.js manifest.webmanifest REPORT.md PROMPT-CHATGPT.md PROMP
   [ -f "$f" ] && cp "$f" "$REPO/$f"
 done
 cp -r assets/. "$REPO/assets/" 2>/dev/null
+mkdir -p "$REPO/truck"
+for f in truck/index.html truck/sw.js truck/README.md; do [ -f "$f" ] && cp "$f" "$REPO/truck/"; done
 mkdir -p "$REPO/tests" "$REPO/tools"
 cp tests/*.js "$REPO/tests/" 2>/dev/null
 cp tools/devserver.js tools/check.sh tools/ingest-cg.sh tools/deploy.sh tools/_struct.py tools/_extract_engine.py tools/contrast.js tools/perf.js tools/baseline.json tools/contrast-allowlist.json "$REPO/tools/" 2>/dev/null

@@ -1,7 +1,7 @@
 {
  "perf": {
   "bytes": 1030549,
-  "gzipBytes": 483365,
+  "gzipBytes": 483366,
   "artBytes": 82212,
   "artImages": 2,
   "fontFaces": 10,
@@ -45,6 +45,6 @@
   "rules": "academy/ (1000 waves)",
   "perf": "ratchet \u2014 metrics may only improve",
   "contrast": "absolute \u2014 0 failing text pairs",
-  "note": "v45: Skelly 132-reaction port (+9.7 KB feature), P3 motion tokens (2 extra beziers justified: enter/exit curves), W760 IO freeze; hex metric split css-vs-art-data"
+  "note": "v46: shell-scoped navigate cache, version string; truck game hosted separately (truck/)"
  }
 }

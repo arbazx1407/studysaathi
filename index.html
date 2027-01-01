@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- StudySaathi v45 -->
+<!-- StudySaathi v46 -->
 <!-- Offline typography update · Poppins and Inter -->
 <!-- Cup intro, stationary busy feedback and manual turntable reset. -->
 <!--
@@ -59,7 +59,7 @@ W50 · Final QA wave
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
     <link rel="manifest" href="manifest.webmanifest">
-    <title>StudySaathi v45 · Study & practice</title>
+    <title>StudySaathi v46 · Study & practice</title>
     <style>
       /* ===== v43 design tokens (academy W101/W105/W112/W117/W139/W275) =====
          Type scale: 10 steps, ratio ~1.2, rem-based so the user's browser font-size is respected.
@@ -10615,7 +10615,7 @@ function model3dRow() {
         });
         check(ok, "Incorrect PIN");
       }
-      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v45";
+      function lock() { zen41(false);cancelAnimationFrame(raf41);document.title="StudySaathi v46";
         if (!db.pin) return;
         document.querySelector(".skDialog")?.close();
         document.querySelector(".robotModal")?.close();
@@ -16690,7 +16690,7 @@ function live41() {
   const t = db.timer,
     ring = $("#elapsed41");
   if (!t || locked) {
-    document.title = "StudySaathi v45";
+    document.title = "StudySaathi v46";
     return;
   }
   const ms = t.goalMs - elapsed(t),
@@ -17031,7 +17031,7 @@ function settings41(html) {
     ["Data & Backup", "Apni copy sambhalo", "download", backup41(privacy.outerHTML)],
     [
       "About & Guide",
-      "StudySaathi v45",
+      "StudySaathi v46",
       "house",
       btn("guide", "Guide") +
         tag41("tour", "Tour dobara") +
