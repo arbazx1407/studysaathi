@@ -268,7 +268,7 @@ Worst-case surface set = `--sidebar/--bg/--card/--input/--elevated` (light theme
 
 ---
 
-## v46 + Pahaadi Truck game (2026-11-25, PENDING DEPLOY)
+## v46 + Pahaadi Truck game (2026-11-25, **LIVE** — commit dcfd9e2, poll 5/8, app md5 38c2ea00d6d05cb7caa7e9cf7254c8ba, sw ss-v46-1; game: /truck/ 200, truck-sw truck-v1)
 
 **v46 (app):** sw.js navigate handler ab **shell-scoped** — `isShell` predicate (scope pathname ya uska index.html) gate karta hai shell-cache put aur offline fallback ko. Wajah: `/truck/` sub-app host karna tha; purana handler kisi bhi navigation (yahan tak ki `/academy/`, `/truck/`) ka response `./index.html` cache key me daal deta → offline app shell ki jagah game HTML milta. W857 ka natural extension. CACHE `ss-v46-1`, version strings v46.
 
